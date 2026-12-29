@@ -155,3 +155,20 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Nhãn hiệu "DrHuy" (`hieu.js`), mỗi ứng dụng chỉ hai chỗ theo ý Dr Huy: app chính ở cửa tủ dụng cụ và mặt trước xe thuốc; VR nội soi ở chân màn hình và tay nắm dụng cụ tay phải; VR khâu ở chân màn hình và gói chỉ.
 - Màn hình chọn chia hai nhánh theo ý Dr Huy: OSCE (Nhi khoa, Sản khoa, Ngoại khoa) và Huấn luyện kỹ năng, HLKN (Khâu vết thương). Ngoại khoa và Khâu vết thương mở sang trang `VRnoisoi.html`, `VRkhau.html`.
 - Dòng cuối màn hình vào của cả ba trang đổi thành: "Sản phẩm được thiết kế bởi ThS. BSNT. Trần Quốc Huy đến từ Bệnh Viện Tiền Lâm Sàng và TT HLKN Y Khoa - Trường KHSK - DNC". Dòng cũ "đang chờ duyệt, chưa dùng để thi" đã bỏ theo yêu cầu của Dr Huy.
+
+## VR khâu: thêm xử lý vết thương và kiểu khâu (29/12/2026, chờ duyệt)
+- Bỏ chữ "bản đang phát triển" và "có rung" trên màn hình chọn và hai trang VR.
+- Bảy bước: cầm máu, gây tê, rửa (50 mL cho mỗi cm, tức 200 mL cho vết 4 cm, theo Forsch 2017), thăm dò, khâu, băng, dặn dò. Khay dụng cụ bên phải: gạc, bơm tiêm thuốc tê, bơm rửa, kìm kẹp kim, băng.
+- Ba kiểu khâu: mũi rời đơn, đệm dọc, đệm ngang. App tự nhận ra kiểu đã khâu và so với kiểu đã chọn. Nhíp tay trái đỡ được kim; kẹp lại thân kim ở lượt 2 thì kim quay ngược đầu.
+- Bài làm mẫu chạy trọn quy trình trên máy: ba mũi đúng kiểu, mép khít 85%, tới bước dặn dò, không tuột chỉ. CHƯA thử trong kính.
+- Số do nhóm dựng đặt, chưa có nguồn: thời gian ép gạc, số điểm tiêm tê, thời gian tiêm, tốc độ bơm rửa, ngưỡng mép khít 80%.
+- Chưa làm: khâu vắt, đệm nửa vùi, khâu trong da, mũi vùi; cắt lọc; chọn chỉ và kim; bốn vết thương còn lại; chấm điểm.
+
+## VR khâu: đủ bảy kiểu khâu, năm vết thương, cắt lọc, chọn chỉ, chấm điểm (29/12/2026, chờ duyệt)
+- Năm vết thương chọn ở màn hình vào (`?vt=1..5`): cẳng tay, da đầu, đùi sâu, má, dập bẩn đến muộn. Mỗi vết thương có kích thước, bề dày lớp, mức chảy máu, chỉ phù hợp và ngày cắt chỉ riêng.
+- Bảy kiểu khâu: rời đơn, đệm dọc, đệm ngang, đệm nửa vùi, mũi vùi lớp bì, khâu vắt, khâu trong da. Chỉ đi theo đường mũi kim sau khi kim được rút về phía mũi; rút lui thì không tính. App tự nhận kiểu đã khâu.
+- Cắt lọc: gắp dị vật bằng nhíp, cắt mô dập bằng kéo; cắt vào da lành bị trừ điểm. Sáu gói chỉ ở khay trái (nylon 3-0, 4-0, 5-0; polyglactin 3-0, 4-0; lụa 3-0 kim tròn).
+- Chấm điểm 100, hiện ở bước cuối. Vết thương 5 chấm quyết định không khâu kín.
+- Bài làm mẫu (`?mau=a|b|c|d`) chạy trọn trên máy: cả năm vết thương tới bảng điểm; bốn kiểu khâu mới đều được nhận đúng; không tuột chỉ. Khoảng 62 lệnh vẽ, 13.000 tam giác, 1 mili giây tính mỗi khung hình. CHƯA thử trong kính.
+- Do nhóm dựng đặt, chưa có nguồn: kích thước và bề dày lớp của từng vết thương, trọng số điểm, các ngưỡng (mép khít 80%, lệch mép 1,5 mm, lực siết), cách xử trí vết thương 5.
+- Giản lược: buộc nút bằng nút A; đường khâu liên tục có đầu chỉ neo sẵn (khâu trong da) hoặc neo sau mũi đầu (khâu vắt); kim đi xuyên mô không bị cản.
