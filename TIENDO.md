@@ -125,4 +125,15 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Chạy tự động trọn hai ca so với bản cũ: Nhi 100/100, Sản 91/100, điểm từng mục giống nhau; tim thai lệch 1 đơn vị ở một vài thời điểm. Có một lượt thử ra 77 vì trình duyệt bị ẩn, tụt còn 1 hình/giây nên kịch bản tự động bấm hụt bước magnesi duy trì; tái hiện được y hệt ở bản cũ. Đã sửa `choiThu.js` tự giữ nhịp hình, chạy lại ra 91 và 100.
 - Đối chiếu Bộ Y tế: `BANGSANGIAT.md`, 6 điểm lệch hoặc chưa rõ, chưa sửa.
 - Còn hạn chế: tóc chưa rủ theo trọng lực khi nằm nghiêng; điện cực tim nằm dưới áo nên không thấy; bóp bóng ở ca Sản chưa có hình.
-- Dựng lại: `blender/ma/lamSp.sh` và `dungChi.py`. Dr Huy duyệt giai đoạn 7 và cho đẩy lên GitHub (29/12/2026). Số hình/giây trên Quest 3 chưa đo; 6 điểm trong `BANGSANGIAT.md` chờ quyết định.
+- Dựng lại: `blender/ma/lamSp.sh` và `dungChi.py`. Dr Huy duyệt giai đoạn 7 và cho đẩy lên GitHub (29/12/2026). Số hình/giây trên Quest 3 chưa đo; 6 điểm trong `BANGSANGIAT.md`: Dr Huy quyết định giữ nguyên (29/12/2026).
+
+## Ca cắt ruột thừa nội soi, chặng 1: kịch bản (29/12/2026, Dr Huy đã duyệt cùng các đề xuất A đến E)
+- `BANGRUOTTHUA.md`: 9 bước, 100 điểm, thông số có nguồn, 5 điểm các nguồn không thống nhất. Chưa dựng hình, chưa viết mã.
+- Chặng sau: bản thử thô một trocar, một ống soi, màn hình trực tiếp, để thử trong kính trước khi dựng đẹp.
+
+## Ca cắt ruột thừa nội soi, chặng 2: bản thử thao tác (29/12/2026, Dr Huy cho đẩy lên để thử trong kính)
+- Trang riêng `thuNoiSoi.html`, không có đường dẫn từ app chính, không sửa tệp nào của app. Tệp: `noiSoi.js` (ống soi, dụng cụ, màn hình, tay cầm), `oBung.js` (ổ bụng đơn giản), `moMem.js` (ruột thừa, mạc treo). Hình tự dựng bằng mã, không tải thêm tài nguyên.
+- Đã có: ống soi 30 độ hiện hình trực tiếp, người phụ ảo giữ camera hoặc tự cầm; hai dụng cụ xoay quanh trocar; kẹp, nâng, đốt tách mạc treo; báo tuột kẹp, đốt gần manh tràng, dụng cụ khuất hình; đếm hình/giây.
+- Đo trên máy: màn hình nội soi 26 lệnh vẽ, 23.000 tam giác; phòng 32 lệnh vẽ, 14.000 tam giác (kính vẽ hai mắt); tính mô mềm 0,3 mili giây mỗi khung hình; tải 0,9 MB.
+- Đã thử: chạy trọn chuỗi 3 lượt; giả lập tay cầm (hướng đảo quanh trocar, giữ nút bên, đổi người cầm camera, nâng hạ bàn). CHƯA thử trong kính thật.
+- Chưa làm: đặt trocar, buộc và cắt gốc, túi bệnh phẩm, chảy máu, chấm điểm, kíp mổ, phòng mổ đẹp.

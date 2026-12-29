@@ -17,7 +17,7 @@ Văn bản: Quyết định 1154/QĐ-BYT ngày 04/5/2024, thay Quyết định 1
 | Sau sinh giữ magnesi 24–48 giờ | mục 4.3 |
 | Thai trên 34 tuần: chấm dứt thai kỳ sớm khi mẹ ổn định, không mổ chỉ vì sản giật | mục 4.2.2 |
 
-## Điểm lệch hoặc chưa rõ, CHƯA SỬA, chờ Dr Huy và bộ môn Sản quyết định
+## Điểm lệch hoặc chưa rõ: Dr Huy quyết định GIỮ NGUYÊN nội dung ca (29/12/2026)
 | # | Trong ca | Quyết định 1154 |
 |---|---|---|
 | 1 | Mục tiêu huyết áp chỉ ghi dưới 160/105 mmHg | Mục 4 ghi như ca. Mục 3.2.2 (tiền sản giật nặng) ghi ngưỡng dùng thuốc từ 160/110 và mục tiêu dưới 150/100 mmHg; mục 4 lại dẫn "mục tiêu tương tự tiền sản giật nặng". Văn bản tự lệch nhau |
