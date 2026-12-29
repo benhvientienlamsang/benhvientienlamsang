@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>VR cấp cứu nhi, ca suy hô hấp</title>
+<meta name="claude:search" content="Mô phỏng thực tế ảo (WebXR) phòng cấp cứu nhi: bé trai 4 tuổi suy hô hấp. Người học nhìn quanh phòng, chọn dụng cụ và thuốc, xử trí theo ABCDE, theo dõi monitor và nhận bảng điểm cuối ca. Chạy trên kính VR hoặc bằng chuột trên máy tính.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dr Huy">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4a4f'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='%23ffd45e' stroke-width='2.6'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:BVP;font-weight:500;src:url(lib/be-vietnam-pro-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:BVP;font-weight:700;src:url(lib/be-vietnam-pro-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:BVPV;font-weight:500;src:url(lib/be-vietnam-pro-vietnamese-500-normal.woff2) format("woff2")}
+@font-face{font-family:BVPV;font-weight:700;src:url(lib/be-vietnam-pro-vietnamese-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#0b4a4f;color:#fff;color-scheme:dark;font:500 16px/1.5 BVP,BVPV,"Segoe UI",Roboto,sans-serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas#c.hot{cursor:pointer}
+button{font:700 16px/1.2 BVP,BVPV,"Segoe UI",Roboto,sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:8px;cursor:pointer;background:#ff6b57;color:#2a0a05}
+button.alt{background:#fff;color:#0b4a4f}
+button:disabled{background:#5d8588;color:#d5e3e2;cursor:default}
+button:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}
+#intro{position:fixed;left:0;top:0;bottom:0;width:min(430px,100%);background:#0b4a4f;padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:auto}
+#intro h1{font-size:34px;line-height:1.12;margin:0;text-wrap:balance}
+#intro p{margin:0;color:#dcebe9}
+#intro .row{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}
+#intro small{font-size:14px;color:#b9d3d0}
+#bar{position:fixed;right:12px;top:12px;display:none;gap:8px}
+#bar button{min-height:44px;padding:8px 16px;font-size:15px}
+#hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#0b4a4fe6;padding:8px 16px;border-radius:8px;font-size:15px;display:none;width:max-content;max-width:min(760px,94vw);text-align:center}
+body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) #hint{display:block}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){#intro{padding:20px;top:auto;max-height:78%}#intro h1{font-size:28px}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Phòng cấp cứu nhi 3D. Dùng phím mũi tên trái phải để chuyển mục, Enter để chọn."></canvas>
+<section id="intro">
+<h1>Bé trai 4 tuổi khó thở ở phòng cấp cứu</h1>
+<p>Bạn có vài phút để đánh giá theo ABCDE, cho oxy, chọn thuốc và theo dõi đáp ứng. Cuối ca có bảng điểm và phân tích.</p>
+<div class="row"><button id="vr" disabled>Đang kiểm tra kính</button><button id="flat" class="alt">Chạy trên màn hình</button></div>
+<p id="why"></p>
+<small>Trong kính: chĩa tay cầm vào vật, bóp cò để chọn. Cần gạt trái phải để xoay, lên xuống để chỉnh độ cao.<br>Trên máy tính: kéo chuột để nhìn quanh, bấm để chọn.</small>
+<small>Bản thử của BV Tiền lâm sàng. Nội dung chuyên môn và thang điểm đang chờ duyệt, chưa dùng để thi.</small>
+</section>
+<div id="bar"><button id="vr2" class="alt" hidden>Vào VR</button><button id="snd" class="alt" aria-pressed="true">Tắt tiếng</button><button id="again" class="alt">Làm lại</button></div>
+<div id="hint">Kéo để nhìn quanh, bấm vào vật có nhãn để dùng</div>
+<div id="live" aria-live="polite"></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
