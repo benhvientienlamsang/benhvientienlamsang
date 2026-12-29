@@ -7,10 +7,10 @@ export const BRIEF = {
   title: 'Sản phụ 26 tuổi, thai 35 tuần', go: 'Bắt đầu ca',
   text: ['Con so, 68 kg. Nhức đầu, nhìn mờ từ sáng, chị gái đưa vào cấp cứu. Vừa nằm lên giường thì trợn mắt, co cứng rồi co giật toàn thân.',
     'Xe bên trái: dụng cụ khám. Xe bên phải: thuốc và đường truyền. Tủ kính sát tường trái: dụng cụ hô hấp, thông tiểu, xét nghiệm.',
-    'Cầm một vật rồi chọn sản phụ để dùng. Trên giường có sẵn hai thao tác: nghiêng trái và chèn gối giữ an toàn.']
+    'Cầm một vật rồi chọn sản phụ để dùng. Trên giường có sẵn hai thao tác: đổi tư thế và chèn gối giữ an toàn.']
 };
 export const POINTS = [
-  ['help', 'Gọi hỗ trợ', 4], ['side', 'Nằm nghiêng trái', 8], ['prot', 'Bảo vệ khỏi chấn thương', 5], ['o2', 'Oxy qua mask 8–10 L/phút', 10],
+  ['help', 'Gọi hỗ trợ', 4], ['side', 'Tư thế nghiêng trái', 8], ['prot', 'Bảo vệ khỏi chấn thương', 5], ['o2', 'Oxy qua mask 8–10 L/phút', 10],
   ['mon', 'Monitor, đo huyết áp', 5], ['iv', 'Đường truyền tĩnh mạch', 4], ['suc', 'Hút đờm dãi sau cơn', 2], ['mg', 'Magnesi sulfat tấn công', 15],
   ['bp', 'Hạ áp đúng ngưỡng, đúng thuốc', 10], ['ref', 'Khám phản xạ gân xương', 5], ['mnt', 'Magnesi sulfat duy trì', 6], ['lab', 'Xét nghiệm, thông tiểu', 6],
   ['fet', 'Đánh giá tim thai', 4], ['hx', 'Hỏi bệnh sử', 3], ['tox', 'Xử trí ngộ độc magnesi', 10], ['dispo', 'Quyết định chấm dứt thai kỳ', 3]
@@ -19,16 +19,23 @@ export const MG_FAST = 300; // giây tới khi bắt đầu magnesi: đủ đi�
 
 export const FIND = {
   help: () => ['Đã gọi hỗ trợ', 'Bác sĩ sản, gây mê hồi sức, nữ hộ sinh và kíp sơ sinh đang tới.'],
-  A: v => ['A. Đường thở', v.sz ? 'Hàm cắn chặt, sùi bọt mép. Không cố nhét vật gì vào miệng trong cơn, giữ nghiêng trái để dịch tự chảy ra.' : v.stage ? 'Đường thở thông, nói chuyện được.' : 'Hết co giật, còn thở khò khè do đờm dãi, lưỡi không tụt khi nằm nghiêng.'],
-  side: () => ['Đã nằm nghiêng trái', 'Giảm chèn ép tĩnh mạch chủ dưới, cải thiện tuần hoàn tử cung và rau, giảm nguy cơ hít sặc.'],
+  A: v => ['A. Đường thở', v.sz ? 'Hàm cắn chặt, sùi bọt mép. Không cố nhét vật gì vào miệng trong cơn.' : v.pose === 'flat' && !v.stage ? 'Hết co giật, còn thở ngáy, lưỡi tụt ra sau, đờm dãi đọng ở họng. Cần đổi tư thế ngay.' : v.stage ? 'Đường thở thông, nói chuyện được.' : 'Hết co giật, còn thở khò khè do đờm dãi, chưa tụt lưỡi.'],
   prot: () => ['Đã giữ an toàn', 'Kéo hai thành giường, chèn gối quanh người, bỏ vật cứng. Không ghì chặt tay chân.'],
   mon: v => ['Sinh hiệu', `Huyết áp ${n(v.sys)}/${n(v.dia)} mmHg, SpO2 ${n(v.spo2)}%, nhịp thở ${n(v.rr)} lần/phút, tim ${n(v.hr)} lần/phút.`],
   B: v => ['Nghe tim phổi', v.sz ? 'Đang co giật, không nghe được phế âm rõ. Tim nhanh, đều.' : 'Phế âm hai bên rõ, không ran ẩm, chưa có dấu hiệu phù phổi. Tim đều, không âm thổi.'],
   ref: v => ['Phản xạ gân xương', v.sz ? 'Đang co giật, chưa khám được phản xạ. Khám lại ngay sau cơn.' : v.tox ? 'Phản xạ gối mất hai bên. Đây là dấu hiệu sớm của quá liều magnesi, thường xuất hiện trước liệt hô hấp.' : v.stage > 2 ? 'Phản xạ gối đã trở lại, một cộng hai bên.' : v.stage ? 'Phản xạ gối hai cộng hai bên, không còn rung giật bàn chân.' : 'Phản xạ gối tăng, rung giật bàn chân hai bên. Đây là mốc nền để theo dõi khi dùng magnesi.'],
   D: v => ['Tri giác, đường huyết', v.sz ? 'Không đáp ứng gọi. Mắt trợn ngược, đồng tử hai bên bằng nhau. Đường huyết 5,8 mmol/L.' : v.tox ? 'Lừ đừ, nói chậm, yếu cơ. Đồng tử hai bên bằng nhau.' : v.stage ? 'Tỉnh, trả lời đúng. Còn nhức đầu nhẹ, hết nhìn mờ. Không liệt khu trú.' : 'Lơ mơ sau cơn, đáp ứng khi gọi to. Đồng tử đều, không liệt khu trú, cổ mềm. Đường huyết 5,8 mmol/L.'],
-  fet: v => ['Tim thai', v.sz ? `Tim thai chậm ${n(v.fhr)} lần/phút trong cơn. Ưu tiên ổn định mẹ, tim thai thường hồi phục sau cơn.` : `Tim thai ${n(v.fhr)} lần/phút, ${v.fhr >= 110 ? 'dao động nội tại trung bình, không có nhịp giảm muộn' : 'còn chậm, tiếp tục nghiêng trái, thở oxy cho mẹ'}. Chưa có cơn co tử cung.`],
+  fet: v => ['Tim thai', v.sz ? `Tim thai chậm ${n(v.fhr)} lần/phút trong cơn. Ưu tiên ổn định mẹ, tim thai thường hồi phục sau cơn.` : `Tim thai ${n(v.fhr)} lần/phút, ${v.fhr >= 110 ? 'dao động nội tại trung bình, không có nhịp giảm muộn' : 'còn chậm, xem lại tư thế và oxy của mẹ'}. Chưa có cơn co tử cung.`],
   hx: () => ['Bệnh sử từ chị gái', 'Con so, thai 35 tuần. Hai tuần nay phù mặt và tay, tăng cân nhanh. Hai ngày nhức đầu, sáng nay nhìn mờ và đau thượng vị. Không động kinh, không dị ứng, không bệnh thận.']
 };
+// tư thế: [mã, tên, hàm trả về tiêu đề, lời giải thích, điểm trừ]. Mức điểm nghiêng phải và điểm trừ do nhóm biên soạn đặt
+export const POSE = [
+  ['flat', 'Nằm ngửa, đầu bằng', S => S.stage ? ['Đang nằm ngửa, đầu bằng', 'Đã tỉnh nên ít nguy cơ hít sặc hơn, nhưng tử cung vẫn đè tĩnh mạch chủ dưới, giảm máu về tim và giảm tưới máu rau. Nên nằm nghiêng.'] : ['Nằm ngửa, đầu bằng khi chưa tỉnh', 'Lưỡi dễ tụt, đờm dãi và chất nôn đọng ở họng nên dễ hít sặc. Tử cung 35 tuần đè tĩnh mạch chủ dưới, giảm máu về tim và giảm tưới máu rau.', 4]],
+  ['right', 'Nằm nghiêng phải', () => ['Đã nằm nghiêng phải', 'Ít hít sặc hơn nằm ngửa. Nhưng tĩnh mạch chủ dưới nằm bên phải cột sống, nghiêng phải giảm chèn ép kém hơn. Quyết định 1154 ghi nghiêng trái.']],
+  ['left', 'Nằm nghiêng trái', () => ['Đã nằm nghiêng trái', 'Đúng Quyết định 1154. Tử cung rời khỏi tĩnh mạch chủ dưới, máu về tim và tưới máu rau tốt hơn. Đờm dãi tự chảy ra, giảm hít sặc.']],
+  ['fowler', 'Nằm ngửa, đầu cao 30 độ', S => S.stage ? ['Đang nằm ngửa, đầu cao', 'Đã tỉnh nên dễ thở hơn, nhưng tử cung vẫn đè tĩnh mạch chủ dưới. Nên kê lệch sang trái.'] : ['Vẫn nằm ngửa, đầu cao', 'Đầu cao không ngăn được hít sặc khi chưa tỉnh, đầu dễ gập làm hẹp đường thở. Tử cung vẫn đè tĩnh mạch chủ dưới.', 2]]
+];
+
 export const HX = [
   ['Hôm nay em có triệu chứng gì trước khi co giật?', 'Dạ, em nó nhức đầu hai ngày nay, sáng nay than nhìn mờ với đau trên rốn.'],
   ['Thai mấy tuần rồi, có khám thai đều không?', 'Dạ ba mươi lăm tuần, con đầu lòng. Lần khám trước người ta nói huyết áp hơi cao, hẹn mà chưa đi lại.'],
