@@ -385,12 +385,12 @@ const live = t => { $('live').textContent = t; };
 const frame = (p, g, W, H, title) => { p.rr(0, 0, W, H, 28, C.white); g.save(); g.beginPath(); g.roundRect(0, 0, W, H, 28); g.clip(); g.fillStyle = C.deep; g.fillRect(0, 0, W, 104); g.restore(); p.text(title, 48, 68, W - 96, 42, { b: true, c: '#fff' }); };
 
 /* ---------- trạng thái ca ---------- */
-let S;
+let S, THU = null; // THU: nhân vật mới và bộ điều khiển chung, chỉ có khi địa chỉ có ?thu
 const fresh = () => ({ on: false, over: false, t: 0, done: {}, pts: {}, pen: {}, lost: {}, rounds: 0, wait: false, nebOn: false, gas: 'oxy', cup: {}, lastCup: null, nebT: 0, dev: null, hold: null, iv: false, sev: 1, worse: 0, sed: 0, hrx: 0, o2At: 0, find: ['Chưa có kết quả', CA === 'san' ? 'Sản phụ đang co giật. Giữ an toàn trước, rồi thở oxy, lập đường truyền, dùng thuốc. Dụng cụ khám ở xe trái.' : 'Khám: chọn đầu trẻ, dụng cụ ở xe trái hoặc hỏi mẹ. Điều trị: mở tủ hoặc ngăn thuốc, cầm vật rồi dùng cho trẻ.'], v: CA === 'san' ? { spo2: 88, rr: 6, hr: 138, sys: 186, dia: 120, fhr: 92 } : { spo2: 87, rr: 52, hr: 156, sys: 98, dia: 62, fhr: 0 }, sz: CA === 'san' ? 75 : 0, ended: 0, re: false, stage: 0, tox: false, toxT: 0, side: false, pose: 'fowler', mg: false, mnt: false, rate: 0, bp: false, bpAt: 0, calci: false, apnea: false, late: false, ctg: false });
 const fio2 = () => S.nebOn ? (S.gas === 'oxy' ? .5 : .21) : S.dev ? S.dev.fi : .21;
-const goalSp = (s, w) => { const base = 87 + 6.5 * (1 - s) - w * 6, f = fio2(); return base + (98.6 - base) * .8 * (1 - Math.exp(-(f - .21) / .18)) - (S.nebOn && S.gas !== 'oxy' ? 2 : 0); };
+const goalSp = (s, w) => { if (THU) return THU.dk.spo2(S, s, w, fio2()); const base = 87 + 6.5 * (1 - s) - w * 6, f = fio2(); return base + (98.6 - base) * .8 * (1 - Math.exp(-(f - .21) / .18)) - (S.nebOn && S.gas !== 'oxy' ? 2 : 0); };
 const goal = () => CA === 'san' ? goalSan() : goalNhi();
-const goalNhi = () => {
+const goalNhi = () => { if (THU) return THU.dk.dich(S, fio2());
   const s = S.sev, w = S.worse; let sp = goalSp(s, w), rr = 28 + 24 * s + w * 5 - (S.dev?.rr || 0), hr = 120 + 36 * s + S.rounds * 4 + w * 8 + S.hrx;
   if (S.sed > 0) { const k = clamp(S.sed / 5, 0, 1); sp -= 14 * k; rr -= 32 * k; }
   return { spo2: clamp(sp, 60, 99), rr: Math.max(10, rr), hr };
@@ -411,12 +411,13 @@ function drawBoard() {
   });
 }
 const tell = (a, b, pre) => { S.find = [a, b]; drawBoard(); drawTag(); $('hint').textContent = a + '. ' + b; live(a + '. ' + b); if (pre !== false) speak([...(pre || []), ...N(a, b)]); };
-const found = (id, a, pre) => tell(...Q.FIND[id](a), pre);
+const demo = () => CA === 'nhi' && THU?.gv.demo; // đang trình diễn ba mức, không chấm điểm
+const found = (id, a, pre) => tell(...(demo() && THU.gv.loi(id, a) || Q.FIND[id](a)), demo() ? [] : pre);
 const T = id => targets.find(t => t.id === id && alive(t));
 const mark = id => { S.done[id] = true; const t = T(id); if (t && !t.label.done) { t.label.done = true; t.label.draw(); } };
-const score = (id, n) => { if (!(id in S.pts) && maxOf(id)) S.pts[id] = Math.max(0, n); };
+const score = (id, n) => { if (!demo() && !(id in S.pts) && maxOf(id)) S.pts[id] = Math.max(0, n); };
 const maxOf = id => Q.POINTS.find(p => p[0] === id)?.[2] ?? 0;
-const penal = (id, n, why) => { if (n && !(id in S.pen)) { S.pen[id] = [n, why]; return ` Trừ ${n} điểm.`; } return ''; };
+const penal = (id, n, why) => { if (n && !demo() && !(id in S.pen)) { S.pen[id] = [n, why]; return ` Trừ ${n} điểm.`; } return ''; };
 
 function ask(key, then) {
   const q = Q.ASK[key]; let lost = 0; const max = maxOf(key), tried = new Set();
@@ -442,7 +443,7 @@ function goTo(x, z, lx, lz, ly = 1.25) {
 
 /* ---------- cầm, cất, dùng ---------- */
 let inHand = null;
-function carry() { inHand?.removeFromParent(); inHand = null; const t = S.hold; if (!t) return; inHand = t.body.clone(); inHand.visible = true; inHand.scale.setScalar(1); inHand.traverse(o => { o.frustumCulled = false; }); if (renderer.xr.isPresenting) { ctrls[last].add(inHand); inHand.position.set(0, -.01, -.13); } else { camera.add(inHand); inHand.position.set(.2, -.17, -.5); inHand.rotation.set(.55, -.25, 0); } }
+function carry() { inHand?.removeFromParent(); inHand = null; const t = S.hold; if (!t) return; inHand = t.body.clone(); inHand.visible = true; inHand.scale.setScalar(1); inHand.traverse(o => { o.frustumCulled = false; if (o.userData.gom) o.layers.set(0); }); if (renderer.xr.isPresenting) { ctrls[last].add(inHand); inHand.position.set(0, -.01, -.13); } else { camera.add(inHand); inHand.position.set(.2, -.17, -.5); inHand.rotation.set(.55, -.25, 0); } }
 function take(t) { if (S.hold) putBack(true); S.hold = t; t.body.visible = false; t.label.setText('Cất lại'); aimLabels(); carry(); beep(520, .05); const n = t.def.n.replace('|', ' '); tell('Đang cầm ' + n, t.def.to === 'neb' ? 'Chọn máy khí dung trên xe để bỏ thuốc vào bầu. Chọn lại chỗ cũ để cất.' : `Chọn ${WHO()} để dùng rồi chỉnh liều hay lưu lượng. Chọn lại chỗ cũ để cất.`, false); speak(N('Đang cầm ' + n)); }
 function putBack(quiet) { const t = S.hold; if (!t) return; S.hold = null; t.body.visible = true; t.label.setText(t.def.n); aimLabels(); carry(); if (!quiet) { beep(400, .05); tell('Đã cất', t.def.n.replace('|', ' ') + ' về đúng chỗ.', false); } }
 const aimLabels = () => { T('kid').label.mesh.visible = !!S.hold && S.hold.def.to !== 'neb'; const n = T('neb')?.label; if (!n) return; n.setText(S.hold?.def.to === 'neb' ? 'Bỏ thuốc vào đây' : 'Máy khí dung'); };
@@ -472,7 +473,7 @@ function apply(t) {
   setup(d, NAME(d), `${CA === 'san' ? 'Sản phụ 68 kg' : 'Trẻ 16 kg'}. ${d.f ? 'Chỉnh mức bằng nút trừ và cộng, sau đó xác nhận.' : 'Xác nhận để thực hiện.'}`, 'Dùng cho ' + WHO(), (v, ix) => result(t, v, ix));
 }
 function result(t, v, ix) {
-  const d = t.def, q = d.use(v, S); audio();
+  const d = t.def; if (demo() && d.id === 'bvm') { audio(); putBack(true); return THU.gv.bopBong(true); } const q = d.use(v, S); audio();
   if (q.lost) { const lk = CA === 'san' ? d.id : 'ster'; S.lost[lk] = (S.lost[lk] || 0) + q.lost; beep(180, .25); return info(q.t, [q.m, 'Thuốc chưa được dùng. Hãy chỉnh lại liều.'], 'Chỉnh lại', () => apply(t)); }
   if (q.bad) { beep(180, .25); return info(q.t, [q.m], 'Chỉnh lại', () => apply(t)); }
   putBack(true); mark(d.id); const cost = penal(d.id, q.pen, q.t);
@@ -513,13 +514,14 @@ function runNeb() {
   const end = 'Chọn đồng hồ trên tường để tới lần đánh giá sau.', ti = `Khí dung lần ${S.rounds}`; tell(ti, (r.m.length ? r.m.join(' ') : r.good) + ' ' + end, false);
   if (r.m.length) info(ti + ': cần chỉnh', [...r.m, 'Lượt này vẫn chạy. ' + end], 'Đã hiểu'); else speak(N(ti, r.good, end));
 }
-function startRound(cup, gas) { S.rounds++; S.wait = true; S.nebT = S.t; S.nebOn = gas !== 'mdi'; S.next = S.sev * (cup.salb < 2.5 ? .9 : cup.ipra === 250 ? .72 : .8) * (S.done.ster ? .97 : 1); if (gas === 'mdi') { score('neb', 7); } mark(gas === 'mdi' ? 'mdi' : 'neb'); T('neb').label.done = false; T('neb').label.draw(); dress(); }
+function startRound(cup, gas) { S.rounds++; S.wait = true; S.nebT = S.t; S.nebOn = gas !== 'mdi'; S.next = THU ? THU.dk.sauThuoc(S, cup) : S.sev * (cup.salb < 2.5 ? .9 : cup.ipra === 250 ? .72 : .8) * (S.done.ster ? .97 : 1); if (gas === 'mdi') { score('neb', 7); } mark(gas === 'mdi' ? 'mdi' : 'neb'); T('neb').label.done = false; T('neb').label.draw(); dress(); }
 
 /* ---------- hành động ---------- */
 function act(id) {
   if (!S.on || modal.mesh.visible) return;
   audio(); const t = T(id), first = !S.done[id];
   if (t.opens) return toggle(t.opens);
+  if (demo() && THU.gv.chan(id, t)) return;
   if (t.def) return S.hold === t ? putBack() : take(t);
   if (id === 'neb') return nebPanel();
   if (CA === 'san' && !(S.hold && (id === 'kid' || id === 'A')) && actSan(id, first)) return;
@@ -558,7 +560,7 @@ function stetho() {
     if (CA === 'san') p.text('Tìm ran ẩm ở hai đáy phổi. Phù phổi cấp là biến chứng nặng của tiền sản giật.', x, y + 20, w, 30, { c: '#35615c' }); else {
     y = p.text('Tách tiếng để nhận biết', x, y + 14, w, 28, { c: '#35615c' }) - 10;
     for (const [k, n] of [['all', 'Nghe đầy đủ'], ['w', 'Chỉ ran rít'], ['g', 'Chỉ ran ngáy']]) y = p.button(x, y, w, (on === k ? '✓ ' : '') + n, () => { audio(); on = k; play(); modal.draw(); }, { alt: on !== k }) + 12;
-    p.text({ all: 'Trên trẻ này hai loại ran có cùng lúc.', w: 'Ran rít: âm cao như tiếng huýt, rõ ở thì thở ra, do đường thở nhỏ hẹp.', g: 'Ran ngáy: âm trầm, rung như tiếng ngáy, do dịch nhầy ở đường thở lớn, có thể đổi sau khi ho.' }[on], x, y + 34, w, 28); }
+    p.text(demo() && on === 'all' && THU.dk.ca.loiKham?.ongNghe || { all: 'Trên trẻ này hai loại ran có cùng lúc.', w: 'Ran rít: âm cao như tiếng huýt, rõ ở thì thở ra, do đường thở nhỏ hẹp.', g: 'Ran ngáy: âm trầm, rung như tiếng ngáy, do dịch nhầy ở đường thở lớn, có thể đổi sau khi ho.' }[on], x, y + 34, w, 28); }
     p.button(48, H - 110, W - 96, 'Nghe xong, ghi kết quả', () => { listen(null); const h = S.heard, ok = (h.has('pd') || h.has('pb')) && (h.has('td') || h.has('tb')); if (!ok) { beep(180, .2); closeModal(); return tell('Nghe phổi chưa đủ', 'Cần nghe cả phổi phải và phổi trái để so sánh hai bên.'); } closeModal(); if (!S.sz) mark('B'); if (CA === 'nhi') score('B', maxOf('B')); beep(660, .12); found('B', view()); });
   }, 'Ống nghe. ' + Q.SITES.map((q, i) => `${i + 1}. ${q.n}`).join(', '));
 }
@@ -568,14 +570,14 @@ fade.renderOrder = 20; fade.visible = false; scene.updateMatrixWorld();
 let fx = null;
 function jump() {
   S.on = false; fx = { t: 0, mid: false, cb() {
-    S.t = S.nebT + 1200; S.sev = S.next; S.worse = 0; S.wait = false; S.nebOn = false; dress(); Object.assign(S.v, goal()); found('B', view(), false);
+    S.t = S.nebT + (THU?.dk.ca.dapUng.danhGiaSauGiay ?? 1200); S.sev = S.next; S.worse = 0; S.wait = false; S.nebOn = false; dress(); Object.assign(S.v, goal()); found('B', view(), false);
   }, end() {
     S.on = true; drawBoard(); const v = view(), k = S.rounds, t = [`SpO2 ${Math.round(v.spo2)}% ${S.dev ? 'với ' + S.dev.t.toLowerCase() : 'khi hết khí nguồn, chưa có dụng cụ oxy'}, nhịp thở ${Math.round(v.rr)}, tim ${Math.round(v.hr)} lần/phút.`, Q.FIND.B(v)[1]];
     if (k < 3) { t.push('Trẻ còn co kéo, chưa đạt đáp ứng mong muốn. Bạn làm gì tiếp?'); info(`Đánh giá lại, phút ${k * 20} điều trị`, t, 'Tiếp tục xử trí', null, null, [Q.LINES['r' + k]]); }
     else { score('neb3', 5); info('Đánh giá lại sau 3 lần giãn phế quản', [...t, S.sev < .5 ? 'Trẻ nói được câu ngắn, đòi uống nước.' : 'Trẻ còn mệt, nói câu ngắn ngắt quãng.'], 'Chọn hướng xử trí', () => ask('dispo', finish), null, S.sev < .5 ? [Q.LINES.r3] : []); }
   } };
 }
-function askEnd() { openModal((p, g, W, H) => { frame(p, g, W, H, 'Kết thúc ca ngay?'); p.text('Những việc chưa làm sẽ không có điểm.', 48, 180, W - 96, 36); p.button(48, 270, W - 96, 'Kết thúc và xem điểm', finish); p.button(48, 370, W - 96, 'Tiếp tục xử trí', closeModal, { alt: true }); }, 'Kết thúc ca ngay?'); }
+function askEnd() { if (demo()) return THU.gv.mo(); openModal((p, g, W, H) => { frame(p, g, W, H, 'Kết thúc ca ngay?'); p.text('Những việc chưa làm sẽ không có điểm.', 48, 180, W - 96, 36); p.button(48, 270, W - 96, 'Kết thúc và xem điểm', finish); p.button(48, 370, W - 96, 'Tiếp tục xử trí', closeModal, { alt: true }); }, 'Kết thúc ca ngay?'); }
 const total = () => clamp(Q.POINTS.reduce((a, p) => a + (S.pts[p[0]] || 0), 0) - Object.values(S.pen).reduce((a, b) => a + b[0], 0), 0, 100);
 function finish() {
   if (S.hold) putBack(true); S.on = false; S.over = true; drawBoard(); const sum = total();
@@ -590,9 +592,9 @@ function finish() {
 }
 function learn() { openModal((p, g, W, H) => { frame(p, g, W, H, 'Phân tích ca'); let y = 156; for (const [h, t] of Q.LEARN) { y = p.text(h, 48, y, W - 96, 30, { b: true, c: '#b23a28' }); y = p.text(t, 48, y - 2, W - 96, 26) + 12; } p.text(Q.SOURCES, 48, y + 2, W - 96, 20, { c: '#4d6d69' }); p.button(48, H - 96, 590, 'Quay lại bảng điểm', finish, { px: 28, alt: true }); Q.FLOW ? p.button(662, H - 96, W - 710, 'Xem lưu đồ xử trí', () => flowChart(learn), { px: 28 }) : p.button(662, H - 96, W - 710, 'Làm lại từ đầu', restart, { px: 28 }); }, Q.LEARN.flat().join('. ')); speak(N(...Q.LEARN.flat())); }
 function restart() {
-  listen(null); if (S?.hold) putBack(true); S = fresh(); aimLabels(); for (const b of boxes) setOpen(b, false); goTo(0, renderer.xr.isPresenting ? 0 : .95, 0, -1.7);
+  listen(null); if (S?.hold) putBack(true); THU?.gv.thoat(); S = fresh(); aimLabels(); for (const b of boxes) setOpen(b, false); goTo(0, renderer.xr.isPresenting ? 0 : .95, 0, -1.7);
   $('hint').textContent = 'Kéo để nhìn quanh, bấm vật có nhãn để dùng, bấm sàn để di chuyển'; drawTag(); for (const t of targets) { t.label.done = false; t.label.draw(); } for (const k of ['probe', 'leads', 'iv']) K0[k].visible = false; for (const k of ['cuff', 'belt', 'pads']) W[k].visible = false; wo.rotation.z = 0; drawPump(); dress(); fx = null; fade.visible = false; closeModal(); drawBoard();
-  openModal((p, g, W, H) => { frame(p, g, W, H, Q.BRIEF.title); const cut = CA === 'nhi' ? portrait(p, g, W, 'kid') : 0; let y = 178; for (const t of Q.BRIEF.text) y = p.text(t, 48, y, W - 96 - cut, 37) + 22; p.button(792, H - 126, W - 840, 'Chọn ca khác', lobby, { alt: true }); p.button(48, H - 126, 720, Q.BRIEF.go, () => { closeModal(); S.on = true; drawBoard(); audio(); speak([Q.LINES.start]); }); }, Q.BRIEF.title + '. ' + Q.BRIEF.text.join(' ')); speak(N(Q.BRIEF.title, ...Q.BRIEF.text));
+  openModal((p, g, W, H) => { frame(p, g, W, H, Q.BRIEF.title); const cut = CA === 'nhi' ? portrait(p, g, W, 'kid') : 0; let y = 178; for (const t of Q.BRIEF.text) y = p.text(t, 48, y, W - 96 - cut, 37) + 22; if (THU && CA === 'nhi') p.button(48, H - 222, W - 96 - cut, 'Giảng viên: trình diễn ba mức', () => THU.gv.mo(), { alt: true, px: 28 }); p.button(792, H - 126, W - 840, 'Chọn ca khác', lobby, { alt: true }); p.button(48, H - 126, 720, Q.BRIEF.go, () => { closeModal(); S.on = true; drawBoard(); audio(); speak([Q.LINES.start]); }); }, Q.BRIEF.title + '. ' + Q.BRIEF.text.join(' ')); speak(N(Q.BRIEF.title, ...Q.BRIEF.text));
 }
 
 /* ---------- ca sản giật: diễn tiến theo từng chặng ---------- */
@@ -715,6 +717,7 @@ function rg(t, d, v) { // ran ngáy: âm trầm, rung như tiếng ngáy
   tone('sawtooth', f, t, d, [[t, 0], [t + d * .15, .15 * v], [t + d * .6, .12 * v], [t + d, 0]], lp, f * .82); tone('sawtooth', f * 1.51, t, d, [[t, 0], [t + d * .2, .05 * v], [t + d, 0]], lp, f * 1.2);
 }
 function breath(t, T, s, on) {
+  if (THU && CA === 'nhi') { const n = THU.dk.ca.ongNghe; if (THU.dk.muc?.ngungTho > .5) return; s = { ...s, w: s.w * n.ran, g: s.g * n.ran, p: s.p * n.riRao }; }
   const e = S.sev, i = T * .36, x = T * .6, p = s.p * (.5 + .5 * (1 - e)); hush1(t, i, 420, .7, [[t, 0], [t + i * .5, .1 * p], [t + i, .01]]); hush1(t + i, x, 300, .7, [[t + i, 0], [t + i + x * .2, .06 * p], [t + i + x, 0]]);
   if (on !== 'g') { wz(t + i * 1.02, x * .95, s.w * (.35 + .75 * e)); if (e > .8) wz(t + i * .25, i * .7, s.w * .5); }
   if (on !== 'w') { rg(t + i, x * .62, s.g * (.12 + e)); if (e > .6) rg(t + i * .1, i * .75, s.g * .55 * e); }
@@ -722,7 +725,8 @@ function breath(t, T, s, on) {
 function lubdub(t, T, v) { const s = Math.min(.3, T * .43); tone('sine', 62, t, .11, [[t, 0], [t + .012, .55 * v], [t + .1, 0]], earG, 44); tone('triangle', 128, t, .08, [[t, 0], [t + .01, .2 * v], [t + .07, 0]], earG, 92); const u = t + s; tone('sine', 84, u, .075, [[u, 0], [u + .008, .4 * v], [u + .065, 0]], earG, 66); tone('triangle', 176, u, .055, [[u, 0], [u + .007, .17 * v], [u + .05, 0]], earG, 140); }
 function earTick() {
   if (!ear || !earG) return; const now = AC.currentTime; if (ear.stop && now > ear.stop) return listen(null); if (now > ear.b + 3) ear.b = ear.h = now + .1;
-  while (ear.b < now + .35) { const T = 60 / S.v.rr; if (ear.site.p) breath(ear.b, T, ear.site, ear.on); ear.b += T; }
+  if (THU && CA === 'nhi') { const T = 60 / Math.max(S.v.rr, 2); if (ear.b > now + T + .5) ear.b = now; const x = (now + (Math.ceil(br) - br) * T - ear.b) / T; ear.b += (x - Math.round(x)) * T; } // tiếng thở trong ống nghe trùng nhịp ngực
+  while (ear.b < now + .35) { const T = 60 / Math.max(S.v.rr, 2); if (ear.site.p) breath(ear.b, T, ear.site, ear.on); ear.b += T; }
   while (ear.h < now + .35) { const T = 60 / (ear.site.fet ? S.v.fhr : S.v.hr); if (ear.site.fet) { hush1(ear.h, T * .3, 520, 1.1, [[ear.h, 0], [ear.h + T * .1, .5], [ear.h + T * .3, 0]]); hush1(ear.h + T * .42, T * .28, 380, 1.1, [[ear.h + T * .42, 0], [ear.h + T * .52, .3], [ear.h + T * .7, 0]]); } if (ear.site.h) lubdub(ear.h, T, ear.site.h); ear.h += T; }
 }
 
@@ -736,7 +740,7 @@ function stepWaves(dt) {
     if (hp >= 1) { hp -= 1; if (S.on && S.done[CA === 'san' ? 'mon' : 'spo2'] && !ear) beep(420 + (v.spo2 - 70) * 14, .06, .03); }
     bi = (bi + 1) % 300;
     buf.e[bi] = .12 * gau(hp, .16, .025) - .14 * gau(hp, .27, .01) + gau(hp, .3, .012) - .26 * gau(hp, .335, .012) + .25 * gau(hp, .58, .05);
-    buf.p[bi] = gau(hp, .45, .09) + .35 * gau(hp, .68, .07); buf.r[bi] = .5 + .5 * Math.sin(rp * Math.PI * 2);
+    buf.p[bi] = gau(hp, .45, .09) + .35 * gau(hp, .68, .07); buf.r[bi] = THU && CA === 'nhi' ? THU.song(br - (n - 1 - i) * d * v.rr / 60) : .5 + .5 * Math.sin(rp * Math.PI * 2);
   }
 }
 function drawMon() {
@@ -818,13 +822,14 @@ function size() {
 addEventListener('resize', size);
 const pink = new THREE.Color('#c96a63'), blue = new THREE.Color('#8a7fb0'), lipC = new THREE.Color(); let tPrev = 0, br = 0, sec = -1, blink = 2, lift = 0;
 const desk = () => { rig.position.set(here.x, 0, here.z); rig.rotation.set(0, 0, 0); camera.position.set(0, 1.62, 0); camera.rotation.set(pitch, yaw, 0); };
+if (new URLSearchParams(location.search).has('thu')) import('./nhanVatThu.js').then(m => m.napNhanVat(bed, bedS, kid, mom, K, () => [AC, master], { get S() { return S; }, get CA() { return CA; }, restart, closeModal, openModal, frame, tell, info, dongHo: t => T('clock')?.label.setText(t), gan() { K.probe.visible = K.leads.visible = true; mark('spo2'); }, fio2, renderer })).then(t => { THU = t; window.sim.THU = t; });
 renderer.setAnimationLoop(ms => {
   const dt = Math.min(.2, (ms - tPrev) / 1000 || 0); tPrev = ms;
   const run = S.on && !modal.mesh.visible; earTick();
   if (run) {
     S.t += dt; if (CA === 'san') tickSan(dt); else {
     if (S.sed > 0) S.sed += dt; const treated = S.rounds > 0, oxy = goalSp(S.sev, 0) >= 92;
-    if (!(oxy && treated)) S.worse = clamp(S.worse + (S.t > 60 ? dt / (oxy ? 400 : 200) : 0), 0, 1); else S.worse = Math.max(0, S.worse - dt / 20);
+    if (THU) S.worse = THU.dk.xauDi(S, dt, fio2()); else if (!(oxy && treated)) S.worse = clamp(S.worse + (S.t > 60 ? dt / (oxy ? 400 : 200) : 0), 0, 1); else S.worse = Math.max(0, S.worse - dt / 20);
     if (!('o2' in S.pts) && fio2() > .21 && goalSp(S.sev, 0) >= 94) { S.o2At = S.t; S.pts.o2 = S.t <= O2_FAST ? 15 : S.t <= O2_OK ? 10 : 5; }
     }
     if (Math.floor(S.t) !== sec) { sec = Math.floor(S.t); drawBoard(); }
@@ -832,6 +837,7 @@ renderer.setAnimationLoop(ms => {
   const G = goal(), k = 1 - Math.exp(-dt / 3.5); for (const q in G) S.v[q] += (G[q] - (S.v[q] ?? G[q])) * k;
   // thở, tím, chớp mắt
   br += dt * S.v.rr / 60; const b = .5 - .5 * Math.cos(br * Math.PI * 2), eff = .35 + .65 * S.sev;
+  THU?.chay(dt, br, CA, S, ms, !!ear);
   if (CA === 'san') womanMove(dt, ms); else {
   K.chest.scale.set(1.08 + b * .07 * eff, 1 + b * .015, .82 + b * .1 * eff); K.torso.position.y = b * .008 * eff; K.notch.material.opacity = b * .75 * S.sev; K.head.rotation.x = .3 - b * .05 * eff + (S.sed > 0 ? .28 : 0);
   K.mouth.scale.set(1, .7 + b * .6 * eff, 1); K.lip.color.copy(lipC.copy(pink).lerp(blue, clamp((92 - S.v.spo2) / 13, 0, .9)));

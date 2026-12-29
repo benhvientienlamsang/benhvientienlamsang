@@ -1,0 +1,18 @@
+# Nguồn tài nguyên và giấy phép
+
+| Tài nguyên | Dùng cho | Nguồn | Giấy phép |
+|---|---|---|---|
+| MakeHuman system assets (hình thể, da young_asian_female, mắt, mày, mi, răng, lưỡi, tóc short02 và ponytail01, quần áo female_casualsuit01, giày shoes01) | `mohinh/beBonTuoi.glb`, `mohinh/meThu.glb` | files.makehumancommunity.org/asset_packs/makehuman_system_assets | CC0 |
+| three.js r184: GLTFLoader.js, SkeletonUtils.js | nạp mô hình GLB | github.com/mrdoob/three.js | MIT |
+| three.js r184: KTX2Loader.js (đã bỏ phần Zstandard), WorkerPool.js, ColorSpaces.js | nạp ảnh nén | github.com/mrdoob/three.js | MIT |
+| ktx-parse, meshopt_decoder | đọc KTX2, giải nén lưới | github.com/donmccurdy/KTX-Parse, github.com/zeux/meshoptimizer | MIT |
+| Basis Universal (`lib/basis/`) | giải mã ảnh KTX2 | github.com/BinomialLLC/basis_universal | Apache 2.0, ngoại lệ đã được Dr Huy duyệt |
+| Poly Haven "Hospital Room" (HDRI) | ánh sáng môi trường `mohinh/moiTruong.bin` | polyhaven.com/a/hospital_room | CC0 |
+| Poly Haven "Rough Linen" | vân vải nệm, gối `mohinh/vaiNen.ktx2` | polyhaven.com/a/rough_linen | CC0 |
+
+Tự làm bằng mã: các dấu hiệu hô hấp và gắng sức, mặt nạ màu da `mohinh/matNaDa.ktx2`, vân da `mohinh/daMin.ktx2`, lọn tóc, toàn bộ dụng cụ, âm thanh hô hấp (`amThanhBe.js`, không dùng tệp thu âm).
+Nét mặt (nhắm mắt, há miệng, khóc, cánh mũi): dịch chuyển có sẵn trong MPFB, tài nguyên CC0.
+Tự làm: texture quần và nhãn của bé, màu mắt, màu áo quần và nhãn của mẹ, các dạng thở, tư thế.
+Mọi nhân vật dựng từ thông số, hoàn toàn hư cấu, không dùng ảnh người thật.
+Công cụ dựng (không đi kèm app): Blender và MPFB (GPL), MCP for Blender, glTF Transform (MIT), ktx2-encoder (MIT).
+Nệm, chăn, gối và bóng đổ trong phòng: tự dựng và nung bằng Blender.

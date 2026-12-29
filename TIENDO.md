@@ -1,0 +1,100 @@
+# Tiến độ nâng cấp nhân vật 3D
+
+Bản gốc: thẻ Git `bangoc` (commit 3a2532f). Nhánh làm việc: `nhanvatmoi`. Chưa gộp, chưa đẩy lên GitHub.
+
+## Giai đoạn 0. Kiểm tra: xong, đã duyệt (29/12/2026)
+
+Mã nguồn
+- three.js r184, tệp nằm sẵn trong `lib/`. Chưa có GLTFLoader, KTX2Loader, MeshoptDecoder.
+- Không tải mô hình nào. Nhân vật, giường, dụng cụ đều dựng bằng khối cơ bản trong `app.js`. Phòng là ảnh dán lên tường.
+- Ca Nhi: bé trai 4 tuổi, 16 kg, cơn hen cấp nặng. Nội dung ở `scenario.js`.
+- Ca Sản: sản phụ 26 tuổi, 68 kg, thai 35 tuần, sản giật. Nội dung ở `san.js`.
+- Sinh hiệu đầu ca và công thức diễn tiến nằm trong `app.js`: `fresh`, `goalNhi`, `goalSp`, `goalSan`, `tickSan`, `jump`, `jumpSan`.
+- Cử động tính bằng mã trong vòng lặp chính (ca Nhi) và `womanMove` (ca Sản).
+- Mẹ (ca Nhi) và chị gái (ca Sản) dùng chung một nhân vật.
+- Chưa có màn hình giảng viên.
+
+Mốc so sánh (trình duyệt máy tính, góc nhìn đầu ca)
+| Ca | Tam giác | Lệnh vẽ |
+|---|---|---|
+| Nhi | 97.340 | 363 |
+| Sản | 86.972 | 349 |
+
+Tổng tải khoảng 13,3 MB. Chưa đo trên Quest 3.
+
+## Đã quyết định
+- Nhân vật 1 lấy theo ca đang có trên GitHub: bé trai 4 tuổi, 16 kg. Ngực để trần, nhãn mô phỏng in trên quần (thay cho tã), vòng tay và bảng đầu giường.
+- Cho phép dùng bộ giải mã KTX2 (Basis Universal, giấy phép Apache 2.0) trong app.
+- Danh sách cài đặt và phần sẽ sửa: đã duyệt.
+
+## Giai đoạn 1. Cài đặt: xong phần máy, chờ kết nối (29/12/2026)
+| Công cụ | Phiên bản | Trạng thái |
+|---|---|---|
+| Blender | 5.3.1 | đã cài |
+| uv | 0.14.0 | đã cài |
+| MPFB | 2.0.18 | đã cài, nạp được trên Blender 5.3.1 |
+| MCP for Blender | 2.7.1, cố định phiên bản | đã chép add-on, đã khai báo với Claude Code, tắt gửi dữ liệu, chỉ nghe ở localhost |
+| gltf-transform | 4.5.1 | đã cài |
+| KTX-Software | | chưa cài, cài khi tới bước nén |
+
+Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blender` và `taitho` cạnh thư mục repo.
+
+## Việc tiếp theo
+- Bật add-on trong Blender, mở lại Claude, kiểm tra kết nối.
+- Giai đoạn 2: tạo rồi xóa khối hộp, dựng thử trẻ 4 tuổi nằm trên giường có nhịp thở, xuất GLB, mở trong app ở máy cục bộ.
+
+## Giai đoạn 2: chạy thử (29/12/2026, chờ duyệt)
+- Kết nối Blender qua localhost: tạo rồi xóa khối hộp thành công.
+- MPFB dựng được cả cỡ nhũ nhi (65 cm) lẫn bé 4 tuổi (103 cm). Đã dựng bé trai 4 tuổi nửa nằm, 41.544 tam giác, 2,47 MB; ngực phải, ngực trái, bụng phồng là ba dạng riêng, chạy theo nhịp thở của monitor.
+- Theo yêu cầu thêm của Dr Huy: dựng mẹ của bé (cao khoảng 1,55 m, 32.520 tam giác, 2,44 MB), chỉ hiện ở ca Nhi.
+- Đã sửa mắt bé trắng, mất tròng đen: do lớp giác mạc trong suốt bị vẽ đặc.
+- Xem bằng `?thu` trên địa chỉ (`nhanVatThu.js`). Không có `?thu` thì app giống "bangoc": Nhi 363 lệnh vẽ, 97.340 tam giác; Sản 349, 86.972. Có `?thu`: ca Nhi 318 lệnh vẽ, 154.940 tam giác.
+- Còn lại cho giai đoạn 3: mặt bé hơi già, tóc bé còn khối, tay đặt chưa sát nệm, nhãn quần nhìn nghiêng khuất mép, tóc mẹ sát đầu; vòng tay và bảng nhãn chưa làm; dụng cụ (gọng mũi, mặt nạ, đầu dò) chưa gắn vào bé mới; tím môi, chớp mắt chưa nối.
+- Chưa thử trên Quest 3. Chưa commit, chưa đẩy GitHub.
+- Chờ quyết định: nhãn áo mẹ đang ghi "NGƯỜI NHÀ ẢO / VIRTUAL RELATIVE", khác nhãn chung "BỆNH NHÂN ẢO / VIRTUAL PATIENT".
+
+- Dr Huy duyệt giai đoạn 2 (29/12/2026). Nhãn áo mẹ giữ "NGƯỜI NHÀ ẢO / VIRTUAL RELATIVE".
+
+## Giai đoạn 3: bé 4 tuổi đủ bộ dấu hiệu (29/12/2026, chờ duyệt)
+- `mohinh/beBonTuoi.glb` 6,27 MB. Bé 65.762 tam giác khi chưa đeo dụng cụ (mức cho phép 40.000 đến 70.000); mỗi dụng cụ thêm khoảng 60 đến 2.800.
+- Lưới gốc đã trong mức cho phép nên không cần giảm; chỉ chia mịn vùng ngực bụng trước khi tạo dấu hiệu để thấy được khe liên sườn.
+- `beBonTuoi.js`: 18 dấu hiệu và mức bóp bóng, mỗi mức 0 đến 1. Đã thử từng mức 0 và 1: mỗi dấu hiệu chỉ đổi phần của nó.
+- Dụng cụ: gọng mũi, mặt nạ oxy, túi dự trữ, nấc Venturi, mặt nạ khí dung, bóng mask, ống hút, đầu dò SpO2, kim luồn, điện cực.
+- Nhãn: quần (trước và hai bên hông), vòng tay trái, bảng đầu giường, bảng chân giường (`nhanMoPhong.js`), màn hình đầu (`index.html`).
+- Âm thanh tổng hợp bằng mã, theo nhịp thở: thở rên, thở rít, khò khè, ran ẩm. Tiếng khóc để trống, chưa có nguồn CC0 chắc chắn. Chưa bật trong ca, để giai đoạn 4.
+- `xemBe.html`: trang chỉnh thử từng dấu hiệu. `?thu`: bé mới trong ca Nhi, dấu hiệu lấy từ mức nặng và SpO2 có sẵn của ca.
+- Trong ca (`?thu`): gọng mũi, mặt nạ, Venturi, mặt nạ có túi, kim luồn, khí dung, an thần đều hiện đúng. Ca Nhi 332 lệnh vẽ, 168.736 tam giác. Không có `?thu`: hai ca giữ nguyên số tam giác và lệnh vẽ như "bangoc"; khác duy nhất là dòng mô phỏng ở màn hình đầu.
+- Biên độ và màu của từng dấu hiệu là ước lượng bằng mắt, chờ bác sĩ duyệt; không phải số liệu lâm sàng.
+- Còn lại: ánh sáng phòng còn phẳng (giai đoạn 5); tóc có vài viền sáng khi nhìn rất gần; mẹ chưa hoàn thiện thêm; bóng mask và ống hút chưa nối vào ca; chưa thử Quest 3; chưa commit, chưa đẩy GitHub.
+- Mã dựng: `D:\Claude VR\blender\ma\lamHet.sh`.
+
+- Dr Huy duyệt giai đoạn 3 (29/12/2026).
+
+## Giai đoạn 4: bộ điều khiển chung (29/12/2026, chờ duyệt bảng ba mức)
+- `ca/suyHoHap.json`: toàn bộ thông số ca Nhi chép nguyên từ bản gốc. `boDieuKhien.js`: cách tính, chuyển từ từ, 7 quy tắc chặn tổ hợp vô lý.
+- Đối chiếu công thức lấy thẳng từ thẻ "bangoc": 200.000 trạng thái ngẫu nhiên, 0 lệch. Chạy cùng một chuỗi xử trí ở bản gốc và bản mới: sinh hiệu và điểm từng bước giống nhau.
+- Khi có `?thu`: ngực bé, sóng thở trên monitor, tiếng trong ống nghe và tiếng khò khè trong phòng chạy chung một nhịp; hít vào chiếm 36% chu kỳ, lấy từ mã tiếng thở có sẵn.
+- `BANGTHONGSO.md`: đề xuất ba mức kèm nguồn, chờ duyệt. Chưa đưa vào app, chưa làm màn hình giảng viên.
+- Dr Huy duyệt cả bảng ba mức (29/12/2026): chỉ mức nặng chấm điểm; thêm vẻ quấy 0,3 ở mức nặng; giữ magnesi 40 mg/kg.
+- Đã đưa ba mức vào `ca/suyHoHap.json`; `giangVien.js` là bảng giảng viên (nút "Giảng viên" trên màn hình, nút ở bảng vào ca, và đồng hồ trên tường khi đang trình diễn).
+- Khi trình diễn: không cộng, không trừ điểm; chỉ dùng được dụng cụ oxy, và bóng mask ở mức dọa ngưng thở.
+- Kiểm tra: dọa ngưng thở tự ngưng hẳn sau 2 phút, mạch về 60; bóp bóng thì SpO2 về 94% sau khoảng 60 đến 70 giây. Sau khi thoát trình diễn, ca chấm điểm cho sinh hiệu và điểm từng bước trùng bản gốc. Công thức mức nặng vẫn lệch 0 trên 200.000 trạng thái.
+- Chờ duyệt: mục 7 của `BANGTHONGSO.md`. Chưa thử trong kính, chưa commit, chưa đẩy GitHub.
+- Dr Huy đồng ý sang giai đoạn 5 (29/12/2026); các câu và số ở mục 7 của `BANGTHONGSO.md` giữ như đề xuất.
+
+## Giai đoạn 5: phòng, tối ưu, thử nghiệm (29/12/2026, chờ duyệt đẩy lên GitHub)
+| Chỉ tiêu | Yêu cầu | Đo được (nhiều góc, mở hết tủ và ngăn) |
+|---|---|---|
+| Tam giác cả cảnh | dưới 500.000 | cao nhất 189.198 |
+| Lệnh vẽ | dưới 150 | cao nhất 85 (trước đó 332) |
+| Bệnh nhân | 40.000 đến 70.000 | 65.762 |
+| Tổng tải một ca | dưới 50 MB | 36 MB |
+| Hình/giây trên Quest 3 | từ 72 | CHƯA ĐO, cần thử trong kính |
+
+- `gomVe.js` gom 555 khối một màu thành 11 lô vẽ. `phong.js`: ánh sáng Poly Haven, một đèn chính, bóng nung sẵn; nệm, chăn, gối mới. `nap.js`: nạp KTX2 và Meshopt. Kính chạy ở 72 hình/giây nếu máy hỗ trợ.
+- Sau nén: nhịp thở, rút lõm, mắt và các mức đều chạy đúng; chữ nhãn đọc rõ trên màn hình.
+- Chạy tự động trọn hai ca ở bản mới và bản gốc: ca Nhi 100/100 ở cả hai, ca Sản 91/100 ở cả hai, điểm từng mục giống nhau. Khác biệt: vài số lệch 1 đơn vị lúc đang chuyển và thời điểm cộng điểm oxy lệch một khung hình.
+- Khác bản gốc về hình ở ca Sản: ánh sáng, sàn, bóng, nhãn mô phỏng. Sản phụ và chị gái vẫn là hình cũ, để giai đoạn 7.
+- Không dùng bộ cài KTX-Software vì đòi quyền quản trị; dùng ktx2-encoder đặt ở `D:\Claude VR\congcu`. Lệnh nén: `node nen.mjs`.
+- Còn lại: vài sợi tóc nhỏ lọt qua mặt gối; ngăn dưới của xe trái hơi chói.
+- Hướng dẫn thử kính: `THUKINH.md`. Chưa commit, chưa đẩy GitHub.

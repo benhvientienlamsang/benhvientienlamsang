@@ -1,0 +1,23 @@
+// Âm thanh hô hấp nghe được trong phòng, tổng hợp bằng mã ngay trên máy, không dùng tệp thu âm.
+// Mỗi tiếng một mức 0 đến 1, chạy theo đúng nhịp thở của nhân vật. Tiếng khóc để trống tới khi có nguồn được duyệt.
+export const AM = { thoRen: 'Thở rên (thì thở ra)', thoRit: 'Thở rít (thì hít vào)', khoKhe: 'Khò khè (thì thở ra)', ranAm: 'Ran ẩm (cuối thì hít vào)' };
+export const AM_THIEU = { khoc: 'Tiếng khóc: chưa có nguồn' };
+const ngau = (a, b) => a + Math.random() * (b - a);
+export class AmThanhBe {
+  constructor(ac = null, ra = null) { this.ac = ac; this.ra = ra; this.muc = Object.fromEntries(Object.keys(AM).map(k => [k, 0])); this.truoc = 0; this.tiLe = .5; }
+  bat() { if (!this.ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; this.ac = new A(); this.ra = null; } if (this.ac.state === 'suspended') this.ac.resume().catch(() => { }); if (!this.ra) { this.ra = this.ac.createGain(); this.ra.gain.value = .8; this.ra.connect(this.ac.destination); } }
+  on() { if (!this._on) { const n = this.ac.sampleRate * 2, b = this._on = this.ac.createBuffer(1, n, this.ac.sampleRate), a = b.getChannelData(0); for (let i = 0; i < n; i++) a[i] = Math.random() * 2 - 1; } return this._on; }
+  bao(p, diem) { p.setValueAtTime(0, diem[0][0]); for (const [t, v] of diem) p.linearRampToValueAtTime(v, t); }
+  gio(t, d, f, q, v) { const { ac } = this, s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = this.on(); s.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; this.bao(g.gain, [[t, 0], [t + d * .3, v], [t + d * .75, v * .8], [t + d, 0]]); s.connect(b).connect(g).connect(this.ra); s.start(t, Math.random()); s.stop(t + d + .02); }
+  am(loai, f0, f1, t, d, v, ra = this.ra, len = .18) { const { ac } = this, o = ac.createOscillator(), g = ac.createGain(); o.type = loai; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f1, t + d); this.bao(g.gain, [[t, 0], [t + d * len, v], [t + d * .75, v * .8], [t + d, 0]]); o.connect(g).connect(ra); o.start(t); o.stop(t + d + .02); return o; }
+  loc(...f) { const { ac } = this, vao = ac.createGain(); for (const [hz, q, v] of f) { const b = ac.createBiquadFilter(), g = ac.createGain(); b.type = 'bandpass'; b.frequency.value = hz; b.Q.value = q; g.gain.value = v; vao.connect(b).connect(g).connect(this.ra); } setTimeout(() => vao.disconnect(), 6000); return vao; }
+  thoRen(t, i, x, v) { const f = ngau(215, 245), ong = this.loc([520, 5, 1], [1150, 7, .35]), d = Math.min(.42, x * .6), k = t + i + x * .04; this.am('sawtooth', f * 1.06, f * .86, k, d, .5 * v, ong, .07); this.am('sawtooth', f * 1.075, f * .87, k, d, .22 * v, ong, .07); this.gio(k, d, 700, 1.2, .03 * v); }
+  thoRit(t, i, x, v) { const f = ngau(620, 720); for (const [m, a] of [[1, .10], [2.02, .055], [3.05, .022]]) { const o = this.am(m > 1 ? 'sine' : 'triangle', f * m * .94, f * m * 1.1, t + i * .08, i * .9, a * v), l = this.ac.createOscillator(), g = this.ac.createGain(); l.frequency.value = ngau(26, 34); g.gain.value = f * .035; l.connect(g).connect(o.frequency); l.start(t); l.stop(t + i + .1); } this.gio(t + i * .05, i * .9, 1500, 2.2, .10 * v); }
+  khoKhe(t, i, x, v) { const f = ngau(360, 460); for (const [m, a] of [[1, .085], [1.26, .055], [1.51, .036]]) { const o = this.am('triangle', f * m * 1.05, f * m * .86, t + i, x * .85, a * v), l = this.ac.createOscillator(), g = this.ac.createGain(); l.frequency.value = 5.5; g.gain.value = f * .014; l.connect(g).connect(o.frequency); l.start(t + i); l.stop(t + i + x); } this.gio(t + i, x * .85, 600, 1, .05 * v); }
+  ranAm(t, i, x, v) { const { ac } = this, n = Math.round(6 + 14 * v); for (let k = 0; k < n; k++) { const s = t + i * ngau(.45, 1), d = ngau(.006, .013), b = ac.createBufferSource(), q = ac.createBiquadFilter(), g = ac.createGain(); b.buffer = this.on(); q.type = 'bandpass'; q.frequency.value = ngau(380, 900); q.Q.value = 3; g.gain.setValueAtTime(2.4 * v * ngau(.4, 1), s); g.gain.exponentialRampToValueAtTime(.0005, s + d); b.connect(q).connect(g).connect(this.ra); b.start(s, Math.random()); b.stop(s + d + .01); } }
+  // gọi mỗi khung hình: đầu mỗi chu kỳ thở thì xếp tiếng cho cả chu kỳ. pha 0 đến .5 là hít vào.
+  chay(pha, nhip, mucBe) {
+    const moi = pha < this.truoc - .5; this.truoc = pha; if (!moi || !this.ac || this.ac.state !== 'running' || !this.ra) return; const tat = 1 - (mucBe?.ngungTho || 0); if (tat < .02) return;
+    const T = 60 / Math.max(nhip, 2), t = this.ac.currentTime + .02; for (const k in this.muc) if (this.muc[k] > .01) this[k](t, T * this.tiLe, T * (1 - this.tiLe), this.muc[k] * tat);
+  }
+}

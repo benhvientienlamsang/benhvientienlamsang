@@ -1,0 +1,61 @@
+{
+  "ghiChu": "Ca suy hô hấp, bé trai 4 tuổi. Mọi số ở đây chép nguyên từ bản gốc (app.js, scenario.js, thẻ bangoc). Muốn làm ca hô hấp mới cùng nhóm tuổi thì chép tệp này và đổi số, không sửa mô hình.",
+  "ma": "suyHoHap", "ten": "Suy hô hấp, bé trai 4 tuổi", "tuoi": 4, "canNang": 16, "nhanVat": "beBonTuoi",
+  "khoiDau": { "spo2": 87, "rr": 52, "hr": 156, "sys": 98, "dia": 62, "nang": 1 },
+  "sinhHieu": {
+    "spo2": { "khiNang": 87, "themKhiNhe": 6.5, "truKhiXau": 6, "tranOxy": 98.6, "hieuQuaOxy": 0.8, "hangSoFiO2": 0.18, "truKhiNen": 2, "gioiHan": [60, 99] },
+    "rr": { "nen": 28, "theoNang": 24, "theoXau": 5, "gioiHan": [10, null] },
+    "hr": { "nen": 120, "theoNang": 36, "moiLuotThuoc": 4, "theoXau": 8 },
+    "anThan": { "giayDatDinh": 5, "truSpo2": 14, "truRr": 32 },
+    "giayChuyen": 3.5
+  },
+  "dienTien": { "batDauSauGiay": 60, "giayXauKhiCoOxy": 400, "giayXauKhiThieuOxy": 200, "giayHoiPhuc": 20, "spo2CoiLaDuOxy": 92 },
+  "dapUng": { "salbutamolThapMg": 2.5, "ipratropiumDuMcg": 250, "heSoLieuThap": 0.9, "heSoCoIpratropium": 0.72, "heSoChiSalbutamol": 0.8, "heSoCoCorticoid": 0.97, "danhGiaSauGiay": 1200 },
+  "dauHieu": {
+    "nguPhai": { "coDinh": 1 }, "nguTrai": { "coDinh": 1 }, "bungPhong": { "coDinh": 0.6 },
+    "rutDuoiSuon": { "theo": "nang", "diem": [[0, 0], [1, 1]] },
+    "rutLienSuon": { "theo": "nang", "diem": [[0, 0], [1, 1]] },
+    "rutHomUc": { "theo": "nang", "diem": [[0, 0], [1, 1]] },
+    "canhMui": { "theo": "nang", "diem": [[0, 0], [1, 1]] },
+    "tim": { "theo": "spo2", "diem": [[79, 0.9], [92, 0]] },
+    "quayKhoc": { "theo": "nang", "diem": [[0.5, 0], [1, 0.3]] }
+  },
+  "bienDoTho": { "nen": 0.35, "theoNang": 0.65, "tiLeHitVao": 0.36 },
+  "triGiac": { "liBiKhiAnThan": 0.8, "liBiKhiKietSuc": 0.8 },
+  "amThanh": { "khoKhe": { "theo": "nang", "diem": [[0, 0], [1, 0.6]] } },
+  "ongNghe": { "ran": 1, "riRao": 1 },
+  "mucDo": {
+    "nhe": {
+      "ten": "Nhẹ", "chamDiem": false, "moTa": "Tỉnh, nói cả câu, thở nhanh, không rút lõm, khò khè nhẹ.",
+      "khoiDau": { "spo2": 96, "rr": 36, "hr": 124, "nang": 0.3 },
+      "sinhHieu": { "spo2": { "khiNang": 96, "themKhiNhe": 0, "truKhiXau": 0 }, "rr": { "nen": 36, "theoNang": 0, "theoXau": 0 }, "hr": { "nen": 124, "theoNang": 0, "moiLuotThuoc": 0, "theoXau": 0 } },
+      "dauHieu": { "rutDuoiSuon": { "coDinh": 0 }, "rutLienSuon": { "coDinh": 0 }, "rutHomUc": { "coDinh": 0 }, "canhMui": { "coDinh": 0 }, "quayKhoc": { "coDinh": 0 } },
+      "amThanh": { "khoKhe": { "coDinh": 0.35 } },
+      "loiKham": {
+        "A": ["A. Đường thở", "Đường thở thông. Trẻ nói được cả câu, không rút lõm."],
+        "B": ["B. Nghe phổi", "Khò khè nhẹ cuối thì thở ra. Không rút lõm lồng ngực."],
+        "D": ["D. Thần kinh", "Trẻ tỉnh, nói được cả câu."],
+        "ongNghe": "Mức nhẹ: khò khè nhẹ cuối thì thở ra."
+      }
+    },
+    "nang": { "ten": "Nặng", "chamDiem": true, "moTa": "Tỉnh, quấy, nói từng từ, rút lõm rõ, khò khè rõ." },
+    "doaNgungTho": {
+      "ten": "Dọa ngưng thở", "chamDiem": false, "moTa": "Li bì, thở chậm có cơn ngừng, tím, phổi im lặng, rút lõm yếu dần.",
+      "khoiDau": { "spo2": 78, "rr": 8, "hr": 100, "nang": 1 },
+      "sinhHieu": { "spo2": { "khiNang": 78, "themKhiNhe": 0, "truKhiXau": 0, "hieuQuaOxy": 0.25 }, "rr": { "nen": 8, "theoNang": 0, "theoXau": 0, "gioiHan": [0, null] }, "hr": { "nen": 100, "theoNang": 0, "moiLuotThuoc": 0, "theoXau": 0 } },
+      "kietSuc": { "muc": 1, "giayToiNgungTho": 120, "hrCuoi": 60, "spo2Cuoi": 60, "chuKyConNgung": 20, "giayMoiCon": 6, "bopBong": { "spo2": 97, "giayDat94": 60, "rr": 20, "hr": 100 } },
+      "dauHieu": { "canhMui": { "coDinh": 0 }, "quayKhoc": { "coDinh": 0 }, "nghichChieu": { "coDinh": 1 }, "gatGu": { "coDinh": 0.5 }, "tai": { "coDinh": 0.5 } },
+      "bienDoTho": { "nen": 0.4, "theoNang": 0 },
+      "triGiac": { "liBiKhiKietSuc": 0.9 },
+      "amThanh": { "khoKhe": { "coDinh": 0 } },
+      "ongNghe": { "ran": 0, "riRao": 0.2 },
+      "loiKham": {
+        "A": ["A. Đường thở", "Trẻ li bì, không nói. Thở chậm, có cơn ngừng thở."],
+        "B": ["B. Nghe phổi", "Rì rào phế nang giảm, gần như không nghe thấy. Hết khò khè lúc này là dấu hiệu nặng, không phải đỡ."],
+        "C": ["C. Tuần hoàn", "Mạch {hr} lần/phút. Huyết áp 98/62 mmHg."],
+        "D": ["D. Thần kinh", "Trẻ lơ mơ, không nói."],
+        "ongNghe": "Mức dọa ngưng thở: phổi gần như im lặng."
+      }
+    }
+  }
+}

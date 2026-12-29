@@ -26,6 +26,7 @@ button:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}
 #dept{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#dept button{display:block;text-align:left;min-height:88px;padding:12px;background:#12636a;color:#fff;border:2px solid transparent}#dept b{display:block;font-size:20px;margin-bottom:6px}#dept span{font-weight:500;font-size:14px;line-height:1.35;color:#d6ebe7}#dept button[aria-pressed=true]{background:#fff;border-color:#ffd45e;color:#0b4a4f}#dept button[aria-pressed=true] span{color:#35615c}
 #intro h1{font-size:28px;line-height:1.12;margin:0;text-wrap:balance}
 #intro p{margin:0;color:#dcebe9}
+#intro #moPhong{background:#fff;color:#0b2d32;border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.4}
 #intro .row{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}
 #intro small{font-size:14px;color:#b9d3d0}
 #bar{position:fixed;right:12px;top:12px;display:none;gap:8px}
@@ -45,6 +46,7 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <p><b id="case">Bé trai 4 tuổi khó thở</b>. Đánh giá, xử trí, theo dõi đáp ứng. Cuối ca có bảng điểm và phân tích.</p>
 <div class="row"><button id="vr" disabled>Đang kiểm tra kính</button><button id="flat" class="alt">Chạy trên màn hình</button></div><p id="nogl" hidden>Trình duyệt này đang tắt WebGL nên không dựng được phòng 3D. Hãy mở bằng Chrome, Edge hoặc trình duyệt trong kính và bật tăng tốc phần cứng.</p>
 <p id="why"></p>
+<p id="moPhong"><b>Hình ảnh mô phỏng phục vụ đào tạo, không phải người bệnh thật.</b><br>Simulated image for training purposes, not a real patient.</p>
 <small>Trong kính: chĩa tay cầm vào vật, bóp cò để chọn. Chĩa xuống sàn để di chuyển. Cần gạt để xoay và chỉnh độ cao.<br>Trên máy tính: kéo chuột để nhìn quanh, bấm vật để cầm, bấm sàn hoặc phím W A S D để đi.</small>
 <small>Bản thử của BV Tiền lâm sàng. Nội dung chuyên môn và thang điểm đang chờ duyệt, chưa dùng để thi.</small>
 </section>
@@ -55,6 +57,6 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 addEventListener('DOMContentLoaded',()=>{const c=document.createElement('canvas');if(c.getContext('webgl2'))return;const v=document.getElementById('vr'),f=document.getElementById('flat');v.textContent='Không mở được 3D';f.disabled=true;document.getElementById('nogl').hidden=false});
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>
