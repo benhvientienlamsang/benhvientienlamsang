@@ -39,11 +39,11 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <body>
 <canvas id="c" tabindex="0" aria-label="Phòng cấp cứu nhi 3D. Dùng phím mũi tên trái phải để chuyển mục, Enter để chọn."></canvas>
 <section id="intro">
-<div id="brand"><img id="logo" alt="Logo DNC" hidden><b id="sign">BỆNH VIỆN TIỀN LÂM SÀNG</b></div>
+<div id="brand"><img id="logo" src="img/logo.png" alt="Logo DNC"><b id="sign">BỆNH VIỆN TIỀN LÂM SÀNG</b></div>
 <h1>Chọn chuyên khoa</h1>
 <div id="dept" role="group" aria-label="Chọn chuyên khoa"><button data-ca="nhi" aria-pressed="true"><b>Nhi khoa</b><span>Suy hô hấp, bé trai 4 tuổi</span></button><button data-ca="san" aria-pressed="false"><b>Sản khoa</b><span>Sản giật, thai 35 tuần</span></button></div>
 <p><b id="case">Bé trai 4 tuổi khó thở</b>. Đánh giá, xử trí, theo dõi đáp ứng. Cuối ca có bảng điểm và phân tích.</p>
-<div class="row"><button id="vr" disabled>Đang kiểm tra kính</button><button id="flat" class="alt">Chạy trên màn hình</button></div>
+<div class="row"><button id="vr" disabled>Đang kiểm tra kính</button><button id="flat" class="alt">Chạy trên màn hình</button></div><p id="nogl" hidden>Trình duyệt này đang tắt WebGL nên không dựng được phòng 3D. Hãy mở bằng Chrome, Edge hoặc trình duyệt trong kính và bật tăng tốc phần cứng.</p>
 <p id="why"></p>
 <small>Trong kính: chĩa tay cầm vào vật, bóp cò để chọn. Chĩa xuống sàn để di chuyển. Cần gạt để xoay và chỉnh độ cao.<br>Trên máy tính: kéo chuột để nhìn quanh, bấm vật để cầm, bấm sàn hoặc phím W A S D để đi.</small>
 <small>Bản thử của BV Tiền lâm sàng. Nội dung chuyên môn và thang điểm đang chờ duyệt, chưa dùng để thi.</small>
@@ -51,6 +51,9 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <div id="bar"><button id="vr2" class="alt" hidden>Vào VR</button><button id="snd" class="alt" aria-pressed="true">Tắt tiếng</button><button id="again" class="alt">Làm lại</button></div>
 <div id="hint">Kéo để nhìn quanh, bấm vật có nhãn để dùng, bấm sàn để di chuyển</div>
 <div id="live" aria-live="polite"></div>
+<script>
+addEventListener('DOMContentLoaded',()=>{const c=document.createElement('canvas');if(c.getContext('webgl2'))return;const v=document.getElementById('vr'),f=document.getElementById('flat');v.textContent='Không mở được 3D';f.disabled=true;document.getElementById('nogl').hidden=false});
+</script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module" src="app.js?v=3"></script>
 </body>
