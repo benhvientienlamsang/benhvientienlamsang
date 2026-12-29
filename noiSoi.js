@@ -1,6 +1,7 @@
 // Bản thử thao tác mổ nội soi: ống soi 30 độ, hai dụng cụ xoay quanh trocar, màn hình trực tiếp, tách mạc treo ruột thừa.
 import * as THREE from 'three';
 import { taoOBung, TROCAR, VOM, DAY } from './oBung.js';
+import { nhanHieu, bienTen, gan } from './hieu.js';
 const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z), kep = (x, a, b) => Math.min(b, Math.max(a, x)), $ = i => document.getElementById(i), Q = new URLSearchParams(location.search);
 const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor'); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 const phong = new THREE.Scene(); phong.background = new THREE.Color('#dfe9e7'); const camera = new THREE.PerspectiveCamera(60, 1, .03, 20), rig = new THREE.Group(); rig.add(camera); phong.add(rig); camera.position.set(0, 1.55, .32);
@@ -10,7 +11,7 @@ const chu = (x, px, dam) => { x.font = `${dam ? 700 : 500} ${px}px BVP,BVPV,"Seg
 /* ---------- phòng mổ thô ---------- */
 phong.add(new THREE.HemisphereLight('#ffffff', '#9fb5b0', 1.7)); { const d = new THREE.DirectionalLight('#fff', 1.5); d.position.set(.6, 3, 1.2); phong.add(d); }
 khoi(phong, new THREE.PlaneGeometry(7, 7), son('#b9cbc6', { roughness: .5 }), [0, 0, 0], [-PI / 2, 0, 0]); for (const [p, r, c] of [[[0, 1.5, -2.6], 0, '#e9efed'], [[-3.2, 1.5, .5], PI / 2, '#e3ebe8'], [[3.2, 1.5, .5], -PI / 2, '#e3ebe8']]) { khoi(phong, new THREE.PlaneGeometry(7, 3), c, p, [0, r, 0]); }
-khoi(phong, new THREE.BoxGeometry(7, .9, .02), '#1f6d6b', [0, .45, -2.58]);
+khoi(phong, new THREE.BoxGeometry(7, .9, .02), '#1f6d6b', [0, .45, -2.58]); gan(phong, bienTen(1.9), [0, 2.42, -2.585]);
 const ban = new THREE.Group(); phong.add(ban); // gốc nhóm là rốn, độ cao chỉnh theo người học
 ban.position.set(0, 1, -.42); const cotBan = khoi(ban, new THREE.CylinderGeometry(.12, .16, 1, 20), '#c4cfcc', [.1, -.75, 0]); khoi(ban, new THREE.BoxGeometry(2, .08, .56), '#8d9b98', [.2, -.27, 0]);
 { // săng phủ, để hở bụng
@@ -37,7 +38,7 @@ const DAI = .36, thep = son('#c3ccd0', { metalness: .55, roughness: .3 }), den2 
 class DungCu {
   constructor(ten, loai, goc, mau) {
     Object.assign(this, { ten, loai, goc, tip: goc.clone().add(V(0, .02, 0)), tay: V(0, 0, 0), sau: 0, trongBung: false, bop: 0, dang: null, xoay: 0, bat: false, thay: false, i: ten === 'trai' ? 0 : 1 });
-    const n = this.ngoai = new THREE.Group(); ban.add(n); khoi(n, kim(.0026, DAI), loai === 'kep' ? thep : den2); khoi(n, new THREE.CylinderGeometry(.011, .008, .05, 16), mau, [0, DAI + .015, 0]); khoi(n, new THREE.BoxGeometry(.018, .07, .03), mau, [0, DAI + .035, .03], [.7, 0, 0]);
+    const n = this.ngoai = new THREE.Group(); ban.add(n); khoi(n, kim(.0026, DAI), loai === 'kep' ? thep : den2); khoi(n, new THREE.CylinderGeometry(.011, .008, .05, 16), mau, [0, DAI + .015, 0]); const tayNam = khoi(n, new THREE.BoxGeometry(.018, .07, .03), mau, [0, DAI + .035, .03], [.7, 0, 0]); if (ten === 'phai') gan(tayNam, nhanHieu(.06, { mau: '#fff' }), [-.0093, 0, 0], [0, -PI / 2, PI / 2]); // nhãn hiệu: chỉ ở tay nắm này và chân màn hình
     const t = this.trong = new THREE.Group(); trong.add(t); khoi(t, kim(.0026, .3), loai === 'kep' ? thep : den2, [0, .017, 0]); khoi(t, new THREE.CylinderGeometry(.0021, .0026, .004, 12), dien, [0, .0165, 0]);
     this.ham = [1, -1].map(s => { const h = new THREE.Group(); h.position.y = .015; t.add(h); const g = new THREE.BoxGeometry(.0034, .016, .0016, 1, 8, 1), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const u = .5 - P.getY(i) / .016; P.setX(i, P.getX(i) * (1 - u * .45)); P.setZ(i, P.getZ(i) + s * .0009 + (loai === 'kep' ? s * .0011 * Math.sin(u * PI) : 0)); } g.translate(0, -.008, 0); g.computeVertexNormals(); khoi(h, g, dien); if (loai === 'kep') for (let i = 0; i < 6; i++) khoi(h, new THREE.BoxGeometry(.0026, .0006, .0005), thep, [0, -.004 - i * .0019, s * .0001]); return h; });
   }
@@ -65,7 +66,7 @@ function datSoi() {
 }
 
 /* ---------- màn hình ---------- */
-const mh = new THREE.Group(); mh.position.set(-.05, 1.5, -1.35); phong.add(mh); khoi(mh, new THREE.BoxGeometry(1.3, .78, .04), '#1a2224', [0, 0, -.025]); khoi(mh, new THREE.CylinderGeometry(.03, .03, .95, 12), '#8b989a', [0, -.85, -.05]);
+const mh = new THREE.Group(); mh.position.set(-.05, 1.5, -1.35); phong.add(mh); khoi(mh, new THREE.BoxGeometry(1.3, .78, .04), '#1a2224', [0, 0, -.025]); khoi(mh, new THREE.CylinderGeometry(.03, .03, .95, 12), '#8b989a', [0, -.85, -.05]); khoi(mh, new THREE.BoxGeometry(.26, .075, .02), '#1a2224', [0, -.425, -.02]); gan(mh, nhanHieu(.2, { mau: '#dfeeed' }), [0, -.425, -.009]);
 const anh = khoi(mh, new THREE.PlaneGeometry(.74, .74), new THREE.ShaderMaterial({ uniforms: { t: { value: khung.texture }, khoi: { value: 0 }, gio: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `varying vec2 u; uniform sampler2D t; uniform float khoi, gio;
   void main(){ vec2 p=u-.5; float d=length(p)*2.; vec3 c=texture2D(t,u).rgb; float s=.5+.25*sin(p.x*9.+gio*1.3+sin(p.y*7.-gio))+.25*sin(p.y*11.-gio*1.7+p.x*5.); c=mix(c,vec3(.78,.76,.74),khoi*s*.6); c*=1.-.45*smoothstep(.55,1.,d); c*=1.-smoothstep(.985,1.,d); gl_FragColor=vec4(c,1.); 
   #include <colorspace_fragment>

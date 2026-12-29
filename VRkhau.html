@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><title>Thử khâu vết thương</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<html lang="vi"><head><meta charset="utf-8"><title>VR khâu vết thương - Bệnh viện Tiền lâm sàng</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <style>
 @font-face{font-family:BVP;font-weight:500;src:url(lib/be-vietnam-pro-latin-500-normal.woff2) format("woff2")}@font-face{font-family:BVP;font-weight:700;src:url(lib/be-vietnam-pro-latin-700-normal.woff2) format("woff2")}@font-face{font-family:BVPV;font-weight:500;src:url(lib/be-vietnam-pro-vietnamese-500-normal.woff2) format("woff2")}@font-face{font-family:BVPV;font-weight:700;src:url(lib/be-vietnam-pro-vietnamese-700-normal.woff2) format("woff2")}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;overflow:hidden;background:#0b4a4f;color:#fff;font:500 16px/1.5 BVP,BVPV,"Segoe UI",sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 section{position:fixed;left:0;top:0;bottom:0;width:min(440px,100%);background:#0b4a4f;padding:24px 26px;display:flex;flex-direction:column;justify-content:safe center;gap:14px;overflow:auto}.chay section{display:none}h1{font-size:27px;line-height:1.15;margin:0}p{margin:0;color:#dcebe9}b{color:#fff}
 button{font:700 16px/1.2 BVP,BVPV,"Segoe UI",sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:8px;cursor:pointer;background:#ff6b57;color:#2a0a05}button.phu{background:#fff;color:#0b4a4f}button:disabled{background:#5d8588;color:#d5e3e2;cursor:default}button:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}.hang{display:flex;flex-wrap:wrap;gap:12px}.mp{background:#fff;color:#0b2d32;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.4}.mp b{color:#0b2d32}
+#brand{background:#fff;border-radius:10px;padding:10px 14px;text-align:center}#brand img{display:block;height:66px;margin:0 auto 6px}#brand b{color:#0a7d33;font-size:21px;line-height:1.25}.kn{font-size:13px;color:#b9d3d0}
 </style></head><body><canvas id="c" aria-label="Bàn tập khâu 3D"></canvas>
-<section><h1>Bản thử khâu vết thương</h1><p>Bản thô để thử tay trong kính: một mũi rời đơn trên vết cắt cẳng tay, có rung theo từng lớp mô. Mô hình phóng to 2,5 lần so với thật.</p>
+<section><div id="brand"><img src="img/logo.png" alt="Logo DNC"><b>BỆNH VIỆN TIỀN LÂM SÀNG</b></div><h1>VR khâu vết thương</h1><p>Bản đang phát triển: một mũi rời đơn trên vết cắt cẳng tay, có rung theo từng lớp mô. Mô hình phóng to 2,5 lần so với thật.</p>
 <div class="hang"><button id="kinh" disabled>Đang kiểm tra kính</button><button id="may" class="phu">Xem máy làm mẫu</button></div>
 <p><b>Tay phải, kìm kẹp kim:</b> bóp cò để kẹp kim, thả cò để nhả. Xoay cổ tay để đưa kim theo độ cong. Nút A: quấn một vòng nút. Nút B: làm lại.</p>
 <p><b>Tay trái, nhíp:</b> bóp cò để giữ đuôi chỉ. Nút X: cắt chỉ.</p>
 <p><b>Cả hai tay:</b> giữ nút bên để đổi thế tay, dụng cụ đứng yên. Cần gạt lên xuống: chỉnh độ cao bàn.</p>
 <p><b>Kéo các bảng:</b> chĩa tay cầm vào một bảng, giữ nút bên rồi đưa bảng tới chỗ muốn đặt; cần gạt đẩy ra xa hoặc kéo lại gần. Vị trí được nhớ cho lần sau. Nút Y: trả các bảng về chỗ cũ. Trên máy tính: kéo bằng chuột, phím V để trả về.</p>
-<p class="mp"><b>Hình ảnh mô phỏng phục vụ đào tạo, không phải người bệnh thật.</b><br>Simulated image for training purposes, not a real patient.</p></section>
+<p class="mp"><b>Hình ảnh mô phỏng phục vụ đào tạo, không phải người bệnh thật.</b><br>Simulated image for training purposes, not a real patient.</p><p><a href="./" style="color:#ffd45e">← Về màn hình chọn bài</a></p><p class="kn">Sản phẩm được thiết kế bởi ThS. BSNT. Trần Quốc Huy đến từ Bệnh Viện Tiền Lâm Sàng và TT HLKN Y Khoa - Trường KHSK - DNC</p></section>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script><script type="module" src="khau.js"></script></body></html>

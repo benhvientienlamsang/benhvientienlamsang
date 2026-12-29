@@ -148,3 +148,10 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Chưa làm: 4 vết thương còn lại, 6 kiểu khâu còn lại, chọn chỉ và kim, các bước trước và sau khâu, chấm điểm.
 - Thêm theo yêu cầu của Dr Huy: bảng mặt cắt ngang (các lớp có ghi tên, kim và chỉ hiện theo thời gian thực, lớp đang đi qua được tô sáng) và bảng thiết diện dọc (từng mũi sâu tới lớp nào, khoảng cách giữa các mũi, mép đã khít hay còn hở). Bề dày các lớp là thông số minh họa, chưa có nguồn.
 - Ba bảng (góc cận, mặt cắt ngang, thiết diện dọc) vẽ cùng nhịp 10 lần/giây từ cùng một trạng thái. Kéo đặt được từng bảng: chĩa tay cầm, giữ nút bên; cần gạt để đẩy xa, kéo gần; vị trí lưu trên máy; nút Y trả về chỗ cũ. Đã thử bằng chuột và tay cầm giả lập, chưa thử trong kính.
+
+## Đổi tên trang, logo và nhãn hiệu (29/12/2026)
+- `thuNoiSoi.html` đổi thành `VRnoisoi.html`, `thuKhau.html` đổi thành `VRkhau.html`. Địa chỉ cũ không còn dùng.
+- Hai trang VR mới có logo DNC và dòng "BỆNH VIỆN TIỀN LÂM SÀNG" ở màn hình vào và trên tường phòng.
+- Nhãn hiệu "DrHuy" (`hieu.js`), mỗi ứng dụng chỉ hai chỗ theo ý Dr Huy: app chính ở cửa tủ dụng cụ và mặt trước xe thuốc; VR nội soi ở chân màn hình và tay nắm dụng cụ tay phải; VR khâu ở chân màn hình và gói chỉ.
+- Màn hình chọn chia hai nhánh theo ý Dr Huy: OSCE (Nhi khoa, Sản khoa, Ngoại khoa) và Huấn luyện kỹ năng, HLKN (Khâu vết thương). Ngoại khoa và Khâu vết thương mở sang trang `VRnoisoi.html`, `VRkhau.html`.
+- Dòng cuối màn hình vào của cả ba trang đổi thành: "Sản phẩm được thiết kế bởi ThS. BSNT. Trần Quốc Huy đến từ Bệnh Viện Tiền Lâm Sàng và TT HLKN Y Khoa - Trường KHSK - DNC". Dòng cũ "đang chờ duyệt, chưa dùng để thi" đã bỏ theo yêu cầu của Dr Huy.

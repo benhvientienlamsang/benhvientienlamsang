@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { nhanHieu, gan } from './hieu.js';
 import { RoundedBoxGeometry } from './lib/RoundedBoxGeometry.js';
 import { mergeGeometries } from './lib/BufferGeometryUtils.js';
 import * as NHI from './scenario.js?v=4';
@@ -362,6 +363,8 @@ const mon = new Panel(.78, .52, 900), monG = grp(scene, [-1.52, 1.86, -2.3], [0,
 mk(monG, box(.86, .6, .06, .025), '#2a3937', [0, 0, -.035]); mk(monG, cyl(.025, .025, .6, 10), '#9db3ae', [0, -.1, -.37], [Math.PI / 2, 0, 0]); monG.add(mon.mesh);
 const board = new Panel(.92, .84, 1000); board.mesh.position.set(1.66, 1.68, -2.1); board.mesh.rotation.y = -.66; board.mesh.scale.setScalar(1.12); scene.add(board.mesh);
 { const b = mk(scene, box(.96, .88, .03, .015), '#3f8d86', [0, 0, 0]); b.position.copy(board.mesh.position); b.rotation.copy(board.mesh.rotation); b.translateZ(-.02); b.scale.setScalar(1.12); }
+// nhãn hiệu DrHuy: chỉ hai chỗ, cửa tủ dụng cụ và mặt trước xe thuốc
+gan(boxes.find(b => b.kind === 'cab').doors[1], nhanHieu(.17), [-.255, 1.853, .0135]); gan(M, nhanHieu(.15), [-.28, .952, .2415]);
 
 // tấm kết quả cuối giường, dễ đọc khi đang nhìn trẻ
 const tag = new Panel(.8, .3, 1100); tag.mesh.position.set(0, .83, -.655); tag.mesh.rotation.x = -.5; scene.add(tag.mesh); const tagB = mk(scene, box(.83, .33, .015, .007), '#3f8d86', [0, 0, 0]); { const b = tagB; b.position.copy(tag.mesh.position); b.rotation.copy(tag.mesh.rotation); b.translateZ(-.01); }
