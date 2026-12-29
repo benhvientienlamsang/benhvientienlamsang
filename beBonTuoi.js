@@ -23,7 +23,7 @@ const THE = {
   quayKhoc: [['neck02', X, -5], ['head', X, -6], ...hai((s, k) => [['upperarm01' + s, X, -30], ['upperarm01' + s, N, k * 12], ['lowerarm01' + s, X, -52], ['lowerarm01' + s, N, -k * 16], ['upperleg01' + s, X, -13], ['lowerleg01' + s, X, 24], ...[2, 3, 4, 5].flatMap(i => [[`finger${i}-1${s}`, 'nam', 32], [`finger${i}-2${s}`, 'nam', 38]])])],
 };
 
-function vatLieuDa(m, matNa, daMin, U) {
+export function vatLieuDa(m, matNa, daMin, U) {
   m.transparent = false; m.depthWrite = true; m.side = THREE.FrontSide; m.metalness = 0; m.roughness = .56;
   daMin.wrapS = daMin.wrapT = THREE.RepeatWrapping; daMin.repeat.set(22, 22); m.normalMap = daMin; m.normalScale.set(.32, .32);
   m.onBeforeCompile = s => {
@@ -42,6 +42,12 @@ function vatLieuDa(m, matNa, daMin, U) {
         diffuseColor.rgb = c;`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .40, mna.b);');
   };
+}
+
+// giác mạc: chỉ cộng thêm ánh phản chiếu, tạo cảm giác mắt ướt
+export function matUot(matCau) {
+  const gm = matCau.geometry.clone(), uv = gm.attributes.uv, ix = gm.index.array, a = []; for (let i = 0; i < ix.length; i += 3) { const u = uv.getX(ix[i]), v = uv.getY(ix[i]); if (Math.hypot(u - .935, v - .933) < .08) a.push(ix[i], ix[i + 1], ix[i + 2]); }
+  if (a.length) { gm.setIndex(a); const s = new THREE.SkinnedMesh(gm, new THREE.MeshStandardMaterial({ color: '#000', roughness: .12, userData: { mt: .06 }, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); s.bind(matCau.skeleton, matCau.bindMatrix); s.frustumCulled = false; matCau.parent.add(s); }
 }
 
 export async function napBe(cha, goc = 'mohinh/') {
@@ -64,10 +70,7 @@ export async function napBe(cha, goc = 'mohinh/') {
     else if (/HamMieng/.test(t)) m.side = THREE.DoubleSide;
     else if (/Vai/.test(t)) { m.roughness = .95; m.side = THREE.FrontSide; }
   });
-  if (matCau) { // giác mạc: chỉ cộng thêm ánh phản chiếu, tạo cảm giác mắt ướt
-    const gm = matCau.geometry.clone(), uv = gm.attributes.uv, ix = gm.index.array, a = []; for (let i = 0; i < ix.length; i += 3) { const u = uv.getX(ix[i]), v = uv.getY(ix[i]); if (Math.hypot(u - .935, v - .933) < .08) a.push(ix[i], ix[i + 1], ix[i + 2]); }
-    if (a.length) { gm.setIndex(a); const s = new THREE.SkinnedMesh(gm, new THREE.MeshStandardMaterial({ color: '#000', roughness: .12, userData: { mt: .06 }, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); s.bind(matCau.skeleton, matCau.bindMatrix); s.frustumCulled = false; matCau.parent.add(s); }
-  }
+  if (matCau) matUot(matCau);
   cha.add(be); be.updateWorldMatrix(true, true);
   // mỗi thế nằm được đổi sẵn thành góc xoay riêng của từng xương
   const nen = {}, the = {}, chaQ = new THREE.Quaternion(), beQ = be.getWorldQuaternion(new THREE.Quaternion()).invert(), khung = {};

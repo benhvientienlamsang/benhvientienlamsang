@@ -111,3 +111,18 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Kiểm tra: ca viêm phổi hiện đúng sinh hiệu, dấu hiệu, câu khám; ngực phải nở kém hơn trái; thở oxy SpO2 tăng; không chấm điểm. Chạy lại trọn hai ca: ca Nhi trùng bản gốc hoàn toàn, ca Sản trùng điểm, vài số lệch 1 đơn vị lúc đang chuyển.
 - Thông số, nguồn, giả định và danh sách dấu hiệu còn thiếu: `BANGVIEMPHOI.md`.
 - Dr Huy duyệt giai đoạn 6 và cho đẩy bản mới lên làm mặc định (29/12/2026).
+
+## Giai đoạn 7: sản phụ và ca sản giật (29/12/2026, đã duyệt)
+| Chỉ tiêu | Yêu cầu | Đo được ở ca Sản |
+|---|---|---|
+| Tam giác cả cảnh | dưới 500.000 | cao nhất 154.500 khi nhìn toàn cảnh (ca Nhi 190.640) |
+| Lệnh vẽ | dưới 150 | cao nhất 100 lúc chơi trọn ca (ca Nhi 110) |
+| Bệnh nhân | 40.000 đến 70.000 | khoảng 51.000, gắn đủ dụng cụ của ca khoảng 66.600 |
+| Tổng tải (đủ cả hai ca) | dưới 50 MB | 45,8 MB |
+| Hình/giây trên Quest 3 | từ 72 | CHƯA ĐO |
+
+- Mới: `sanPhu.js` (dấu hiệu, tư thế, cử động), `giuongSan.js` (nệm uốn theo đầu giường), `mohinh/sanPhu.glb`, `mohinh/chiGai.glb`, `mohinh/matNaSp.ktx2`. Sửa: `nhanVatThu.js`, `beBonTuoi.js` (chỉ mở hai hàm dùng chung), `app.js` (một dòng truyền tham số), `index.html` (số phiên bản). Không sửa `san.js`.
+- Chạy tự động trọn hai ca so với bản cũ: Nhi 100/100, Sản 91/100, điểm từng mục giống nhau; tim thai lệch 1 đơn vị ở một vài thời điểm. Có một lượt thử ra 77 vì trình duyệt bị ẩn, tụt còn 1 hình/giây nên kịch bản tự động bấm hụt bước magnesi duy trì; tái hiện được y hệt ở bản cũ. Đã sửa `choiThu.js` tự giữ nhịp hình, chạy lại ra 91 và 100.
+- Đối chiếu Bộ Y tế: `BANGSANGIAT.md`, 6 điểm lệch hoặc chưa rõ, chưa sửa.
+- Còn hạn chế: tóc chưa rủ theo trọng lực khi nằm nghiêng; điện cực tim nằm dưới áo nên không thấy; bóp bóng ở ca Sản chưa có hình.
+- Dựng lại: `blender/ma/lamSp.sh` và `dungChi.py`. Dr Huy duyệt giai đoạn 7 và cho đẩy lên GitHub (29/12/2026). Số hình/giây trên Quest 3 chưa đo; 6 điểm trong `BANGSANGIAT.md` chờ quyết định.
