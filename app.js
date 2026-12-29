@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from './lib/RoundedBoxGeometry.js';
 import { mergeGeometries } from './lib/BufferGeometryUtils.js';
-import { BRIEF, POINTS, O2_FAST, O2_OK, FIND, ASK, HARM, LEARN, SOURCES } from './scenario.js';
+import { BRIEF, POINTS, O2_FAST, O2_OK, FIND, ASK, CABINET, CART, cupCheck, HX_EARLY, HX, HX_MIN, LINES, SITES, SIGN, LEARN, SOURCES } from './scenario.js?v=2';
 
 const $ = id => document.getElementById(id);
 const FONT = 'BVP,BVPV,"Segoe UI",Roboto,sans-serif';
@@ -65,41 +65,29 @@ class Panel {
     for (const l of ls) { this.g.fillText(l, x + 24, ty); ty += px * 1.3; }
     this.buttons.push({ x, y, w, h, cb }); return y + h;
   }
+  step(x, y, w, t, val, dec, inc) {
+    this.rr(x, y, w, 96, 12, C.soft); this.text(t, x + 24, y + 60, w - 480, 32);
+    const bx = x + w - 452; for (const [dx, ch, cb] of [[0, '−', dec], [356, '+', inc]]) { const i = this.buttons.length, on = this.hover === i; this.rr(bx + dx, y + 8, 80, 80, 12, cb ? (on ? '#ff8a78' : C.coral) : '#dfe6e3'); this.font(50, true); this.g.textAlign = 'center'; this.g.fillStyle = cb ? '#2a0a05' : '#9fb1ad'; this.g.fillText(ch, bx + dx + 40, y + 65); this.g.textAlign = 'left'; this.buttons.push({ x: bx + dx, y: y + 8, w: 80, h: 80, cb: cb || (() => { }) }); }
+    this.font(38, true); this.g.textAlign = 'center'; this.g.fillStyle = C.deep; this.g.fillText(val, bx + 218, y + 62); this.g.textAlign = 'left'; return y + 96;
+  }
   hit(uv) { const x = uv.x * this.cv.width, y = (1 - uv.y) * this.cv.height; return this.buttons.findIndex(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h); }
   setHover(i) { if (i !== this.hover) { this.hover = i; this.draw(); return i >= 0; } return false; }
 }
 
-/* ---------- phòng ---------- */
-const room = grp(scene);
+/* ---------- phòng, dán ảnh thật ---------- */
+const TL = new THREE.TextureLoader(), photo = (f, o = {}) => { const t = TL.load('img/' + f); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; Object.assign(t, o); return t; };
+const pic = (f, o) => new THREE.MeshBasicMaterial({ map: photo(f), ...o });
+const room = grp(scene), X = 2.7, Z0 = -2.75, Z1 = 2.4, H = 2.9; let floor;
 {
-  const X = 2.7, Z0 = -2.75, Z1 = 2.4, H = 2.9;
-  const plane = (w, h, c, p, r) => mk(room, new THREE.PlaneGeometry(w, h), mat(c, { roughness: .95 }), p, r);
-  const fc = document.createElement('canvas'); fc.width = fc.height = 256; const f = fc.getContext('2d');
-  f.fillStyle = '#c9d6d1'; f.fillRect(0, 0, 256, 256); f.fillStyle = '#bccbc5'; f.fillRect(0, 0, 128, 128); f.fillRect(128, 128, 128, 128);
-  const ft = new THREE.CanvasTexture(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(4.5, 4.3); ft.colorSpace = THREE.SRGBColorSpace; ft.anisotropy = 8;
-  mk(room, new THREE.PlaneGeometry(2 * X, Z1 - Z0), new THREE.MeshStandardMaterial({ map: ft, roughness: .6 }), [0, 0, (Z0 + Z1) / 2], [-Math.PI / 2, 0, 0]);
-  plane(2 * X, Z1 - Z0, '#f7f8f4', [0, H, (Z0 + Z1) / 2], [Math.PI / 2, 0, 0]);
-  for (const [w, p, r] of [[2 * X, [0, 0, Z0], 0], [2 * X, [0, 0, Z1], Math.PI], [Z1 - Z0, [-X, 0, (Z0 + Z1) / 2], Math.PI / 2], [Z1 - Z0, [X, 0, (Z0 + Z1) / 2], -Math.PI / 2]]) {
-    const g = grp(room, p, [0, r, 0]);
-    mk(g, new THREE.PlaneGeometry(w, H), mat('#f4f3ea', { roughness: .95 }), [0, H / 2, 0]);
-    mk(g, new THREE.PlaneGeometry(w, 1.05), mat('#6db7ae', { roughness: .9 }), [0, .525, .004]);
-    mk(g, box(w, .07, .03, 0), '#ffffff', [0, 1.06, .015]); mk(g, box(w, .1, .02, 0), '#3f8d86', [0, .05, .01]);
+  const ft = photo('floor.jpg'); ft.wrapS = ft.wrapT = THREE.MirroredRepeatWrapping; ft.repeat.set(2 * X / 1.6, (Z1 - Z0) / 1.6);
+  floor = mk(room, new THREE.PlaneGeometry(2 * X, Z1 - Z0), new THREE.MeshStandardMaterial({ map: ft, roughness: .55, color: '#e4e8e6' }), [0, 0, (Z0 + Z1) / 2], [-Math.PI / 2, 0, 0]);
+  mk(room, new THREE.PlaneGeometry(2 * X, Z1 - Z0), new THREE.MeshBasicMaterial({ color: '#dcd9cf' }), [0, H, (Z0 + Z1) / 2], [Math.PI / 2, 0, 0]);
+  for (const [w, p, ry, f] of [[2 * X, [0, H / 2, Z0], 0, 'wallback.jpg'], [2 * X, [0, H / 2, Z1], Math.PI, 'walldoor.jpg'], [Z1 - Z0, [-X, H / 2, (Z0 + Z1) / 2], Math.PI / 2, 'wallleft.jpg'], [Z1 - Z0, [X, H / 2, (Z0 + Z1) / 2], -Math.PI / 2, 'wallright.jpg']]) {
+    mk(room, new THREE.PlaneGeometry(w, H), pic(f), p, [0, ry, 0]);
+    const b = grp(room, [p[0], 0, p[2]], [0, ry, 0]); mk(b, box(w, .085, .02, 0), '#b9b7ae', [0, .042, .01]);
   }
-  for (const x of [-1.1, 1.1]) mk(room, box(.6, .02, 1.6, 0), new THREE.MeshBasicMaterial({ color: '#ffffff' }), [x, H - .012, -.6]);
-  // tranh tường: đồi, mặt trời, bóng bay
-  const art = (r, c, x, y, z = .006, s = 1) => mk(room, new THREE.CircleGeometry(r, 40), mat(c, { roughness: 1 }), [x, y, Z0 + z], [0, 0, 0], s);
-  art(.2, C.sun, -2.2, 2.42);
-  for (const [x, y] of [[-1.55, 2.5], [1.75, 2.55]]) { art(.12, '#ffffff', x, y, .008); art(.09, '#ffffff', x - .13, y - .03, .009); art(.09, '#ffffff', x + .13, y - .03, .01); }
-  for (const [x, y, c] of [[.62, 2.5, C.coral], [.84, 2.36, C.teal], [2.35, 2.3, '#f3a7b4']]) { art(.085, c, x, y, .007, [1, 1.2, 1]); mk(room, box(.004, .24, .002, 0), '#8aa39d', [x, y - .21, Z0 + .006]); }
-  // cửa sổ bên phải
-  const w = grp(room, [X - .02, 1.75, .3], [0, -Math.PI / 2, 0]);
-  mk(w, box(1.5, 1.1, .05), '#ffffff'); for (const x of [-.36, .36]) mk(w, new THREE.PlaneGeometry(.66, .98), new THREE.MeshBasicMaterial({ color: '#bfe3f2' }), [x, 0, .03]);
-  for (let i = 0; i < 5; i++) for (const s of [-1, 1]) mk(w, cyl(.05, .06, 1.35, 10), i % 2 ? C.coral : C.sun, [s * (.86 + i * .07), -.05, .07]);
-  // cửa ra vào sau lưng
-  const d = grp(room, [0, 0, Z1 - .02], [0, Math.PI, 0]); mk(d, box(1.3, 2.15, .05), '#3f8d86', [0, 1.075, 0]); mk(d, box(.3, .5, .06), '#cfe9ef', [.3, 1.55, 0]); mk(d, cyl(.018, .018, .3), '#dfe5e3', [-.5, 1.05, .06]);
-  // dải kỹ thuật đầu giường
-  mk(room, box(1.7, .2, .06), '#ffffff', [0, 1.52, Z0 + .04]);
-  for (const [x, c] of [[-.6, '#ffffff'], [-.42, '#ffffff'], [.4, '#2f9e57'], [.58, '#e8c53a']]) mk(room, cyl(.035, .035, .03), c === '#ffffff' ? '#dbe5e2' : c, [x, 1.52, Z0 + .08], [Math.PI / 2, 0, 0]);
+  for (const x of [-1.2, 1.2]) for (const z of [-1.3, .9]) { mk(room, box(.62, .03, 1.24, 0), '#ffffff', [x, H - .012, z]); mk(room, box(.56, .01, 1.18, 0), new THREE.MeshBasicMaterial({ color: '#ffffff' }), [x, H - .03, z]); }
+  const d = grp(room, [1.3, 0, Z1 - .02], [0, Math.PI, 0]); mk(d, box(1.24, 2.16, .05), '#e9e7de', [0, 1.08, -.005]); mk(d, box(1.1, 2.08, .06), '#4b8f8a', [0, 1.04, 0]); mk(d, box(.22, .7, .07), '#dcebf0', [.3, 1.45, 0]); mk(d, cyl(.014, .014, .3), '#dfe5e3', [-.42, 1.02, .07]);
 }
 const shadowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 8, 64, 64, 64); r.addColorStop(0, 'rgba(10,40,38,.5)'); r.addColorStop(1, 'rgba(10,40,38,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 const blob = (x, z, w, d, ry = 0) => { const m = mk(room, new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }), [x, .006, z], [-Math.PI / 2, 0, ry]); return m; };
@@ -108,22 +96,29 @@ const blob = (x, z, w, d, ry = 0) => { const m = mk(room, new THREE.PlaneGeometr
 const bed = grp(scene, [0, 0, -1.6]);
 blob(0, -1.6, 1.5, 2.4);
 {
-  mk(bed, box(.84, .07, 1.66), '#eef2f0', [0, .56, 0]);
-  mk(bed, box(.78, .1, .98, .04), '#dff0f4', [0, .64, .3]);
-  const b = grp(bed, [0, .62, -.2], [.62, 0, 0]); mk(b, box(.78, .1, .72, .04), '#dff0f4', [0, .05, -.36]); // lưng giường nâng
-  mk(b, box(.52, .1, .3, .05), '#ffffff', [0, .14, -.56]);
-  for (const x of [-.36, .36]) for (const z of [-.72, .72]) { mk(bed, cyl(.022, .022, .5, 10), '#9db3ae', [x, .3, z]); mk(bed, cyl(.05, .05, .03, 14), '#44615d', [x, .05, z], [0, 0, Math.PI / 2]); }
-  mk(bed, box(.84, .34, .035), '#6db7ae', [0, .72, .83]); mk(bed, box(.84, .75, .035), '#6db7ae', [0, .9, -.83]);
-  for (const s of [-1, 1]) { mk(bed, cyl(.013, .013, .8, 10), '#ffffff', [s * .425, .86, .22], [Math.PI / 2, 0, 0]); for (const z of [-.15, .2, .55]) mk(bed, cyl(.009, .009, .3, 8), '#ffffff', [s * .425, .72, z]); }
+  const fr = mat('#e8e7e0', { roughness: .4 }), teal = mat('#33706f', { roughness: .5 }), blue = mat('#bcd3ea', { roughness: .9 }), gray = '#5b6468', pipe = (pts, r = .017) => mk(bed, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, 'catmullrom', .12), 36, r, 9), fr);
+  mk(bed, box(.8, .12, 1.0, .045), blue, [0, .635, .3]); mk(bed, box(.805, .125, .42, .045), '#f7f8f8', [0, .635, .6]);
+  const b = grp(bed, [0, .6, -.2], [.62, 0, 0]); mk(b, box(.8, .12, .78, .045), blue, [0, .05, -.36]); mk(b, box(.8, .03, .78), fr, [0, -.03, -.36]);
+  mk(b, box(.56, .13, .32, .062), '#ffffff', [0, .165, -.55], [.12, 0, 0]);
+  mk(bed, box(.8, .03, 1.02), fr, [0, .555, .3]);
+  for (const s of [-1, 1]) {
+    mk(bed, box(.035, .06, 1.66), fr, [s * .4, .47, 0]); mk(bed, box(.035, .05, 1.2), fr, [s * .33, .27, 0]);
+    for (const q of [-1, 1]) mk(bed, box(.03, .035, .62), fr, [s * .3, .37, q * .2], [q * .36, 0, 0]);
+    pipe([[s * .435, .5, -.32], [s * .435, .86, -.32], [s * .435, .93, -.25], [s * .435, .93, .37], [s * .435, .86, .44], [s * .435, .5, .44]]); pipe([[s * .435, .53, -.32], [s * .435, .53, .44]], .013);
+    for (let i = 0; i < 9; i++) mk(bed, cyl(.0065, .0065, .4, 8), fr, [s * .435, .73, -.24 + i * .075]);
+    for (const z of [-.58, .58]) { mk(bed, cyl(.022, .022, .12, 12), fr, [s * .33, .21, z]); mk(bed, cyl(.062, .062, .03, 22), gray, [s * .33, .064, z], [0, 0, Math.PI / 2]); mk(bed, cyl(.042, .042, .034, 20), '#cfd3d2', [s * .33, .064, z], [0, 0, Math.PI / 2]); }
+    for (const z of [-.86, .86]) mk(bed, cyl(.04, .04, .022, 20), '#dfdfd9', [s * .41, .42, z]);
+  }
+  for (const [z, top] of [[.85, .93], [-.85, 1.0]]) { pipe([[-.41, .44, z], [-.41, top - .09, z], [-.33, top, z], [.33, top, z], [.41, top - .09, z], [.41, .44, z]], .02); mk(bed, box(.72, top - .62, .018, .009), teal, [0, .5 + (top - .62) / 2, z]); mk(bed, box(.8, .06, .035), fr, [0, .47, z]); }
 }
 const kid = grp(bed, [0, .72, -.12]);
 const K = {};
 {
   const skin = K.skin = new THREE.MeshStandardMaterial({ color: '#f3c6a5', roughness: .75 }), hair = mat('#241a17', { roughness: .9 });
-  const gown = '#fff1c9';
+  const gown = '#f6e7ac';
   const t = K.torso = grp(kid, [0, 0, 0], [-.42, 0, 0]);
   K.chest = mk(t, cap(.115, .2), gown, [0, .2, 0], [0, 0, 0], [1.08, 1, .82]);
-  for (const [x, y] of [[-.05, .3], [.05, .24], [-.04, .15], [.055, .12]]) mk(t, ball(.012, 10), '#8fc9d8', [x, y, .093], [0, 0, 0], [1, 1, .4]);
+  for (const y of [.31, .24, .17, .1]) mk(t, cyl(.0075, .0075, .004, 14), '#e3cd86', [0, y, .0955], [Math.PI / 2, 0, 0]); mk(t, box(.022, .27, .004, .002), '#f3e3a4', [0, .205, .092]);
   mk(t, cyl(.042, .048, .08), skin, [0, .4, .005]);
   K.notch = mk(t, ball(.02, 14), new THREE.MeshStandardMaterial({ color: '#8d5540', transparent: true, opacity: 0 }), [0, .378, .046], [0, 0, 0], [1.1, .7, .35]);
   const h = K.head = grp(t, [0, .545, .012], [.3, 0, 0]); h.scale.setScalar(1.16);
@@ -142,12 +137,15 @@ const K = {};
   // tay
   for (const s of [-1, 1]) { const a = grp(t, [s * .128, .33, 0], [-.55, 0, s * .22]); mk(a, cap(.034, .1), gown, [0, -.06, 0]); const f = grp(a, [0, -.14, 0], [-.55, 0, -s * .25]); mk(f, cap(.025, .11), skin, [0, -.06, 0]); mk(f, ball(.03, 14), skin, [0, -.145, 0], [0, 0, 0], [.9, 1.1, .7]); (K.hands ??= []).push(f); }
   // chăn và chân
-  for (const s of [-1, 1]) mk(kid, cap(.06, .34), '#ff9d8e', [s * .075, .035, .25], [Math.PI / 2, 0, -s * .08]);
-  mk(kid, box(.42, .1, .5, .05), '#ff9d8e', [0, .0, .3]); for (const s of [-1, 1]) mk(kid, ball(.045, 14), '#ff9d8e', [s * .09, .06, .52], [0, 0, 0], [.9, 1.3, .9]);
+  mk(kid, ball(.13, 20), gown, [0, .03, .02], [0, 0, 0], [1, .75, 1]);
+  for (const s of [-1, 1]) { mk(kid, cap(.062, .17), gown, [s * .078, .04, .14], [Math.PI / 2 - .12, 0, -s * .1]); mk(kid, cap(.05, .15), gown, [s * .1, .035, .34], [Math.PI / 2 + .1, 0, -s * .1]); mk(kid, cyl(.056, .052, .03, 18), '#ead58c', [s * .112, .024, .44], [Math.PI / 2, 0, 0]); mk(kid, cap(.03, .05), skin, [s * .115, .02, .47], [Math.PI / 2, 0, 0]); const f = grp(kid, [s * .118, .03, .52], [-.25, -s * .25, 0]); mk(f, cap(.03, .06), skin, [0, .04, .005], [0, 0, 0], [1, 1, .62]); for (let i = 0; i < 5; i++) mk(f, ball(i ? .0085 : .012, 10), skin, [-s * (.02 - i * .0105), .103 - i * .004, .008]); }
   // dụng cụ gắn trên người, ẩn tới khi dùng
   const clear = new THREE.MeshStandardMaterial({ color: '#d8f3ea', transparent: true, opacity: .5, roughness: .2 });
   const mask = () => { const g = grp(h, [0, -.055, .106]); mk(g, new THREE.SphereGeometry(.05, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), clear, [0, 0, -.005], [Math.PI / 2, 0, 0], [.95, .95, 1.15]); mk(g, new THREE.TorusGeometry(.049, .004, 8, 24), '#9fd8c5', [0, 0, -.006]); g.visible = false; return g; };
-  K.o2 = mask(); mk(K.o2, ball(.05, 16), clear, [0, -.1, .035], [0, 0, 0], [.8, 1.15, .45]); tube(K.o2, [[0, -.05, .05], [.05, -.14, .07], [.2, -.25, 0], [.32, -.3, -.2]], .005, '#58b98d');
+  K.o2 = mask(); K.bag = mk(K.o2, ball(.05, 16), clear, [0, -.1, .035], [0, 0, 0], [.8, 1.15, .45]); tube(K.o2, [[0, -.05, .05], [.05, -.14, .07], [.2, -.25, 0], [.32, -.3, -.2]], .005, '#58b98d');
+  K.adp = mk(K.o2, cyl(.017, .013, .045, 14), '#e8963a', [0, -.045, .048]);
+  K.can = grp(h); tube(K.can, [[-.115, .0, .0], [-.085, -.03, .08], [-.03, -.047, .118], [.03, -.047, .118], [.085, -.03, .08], [.115, 0, 0]], .0038, '#bfe9da'); for (const s of [-1, 1]) mk(K.can, cyl(.0035, .0035, .014, 8), '#bfe9da', [s * .008, -.04, .117]); tube(K.can, [[-.085, -.03, .08], [-.05, -.13, .09], [.12, -.25, .05], [.32, -.3, -.2]], .0038, '#bfe9da'); K.can.visible = false;
+  K.iv = grp(K.hands[1], [0, -.14, .024]); mk(K.iv, box(.03, .035, .006, .003), '#ffffff'); mk(K.iv, cyl(.004, .004, .03, 8), '#e8c53a', [0, .01, .006]); K.iv.visible = false;
   K.neb = mask(); mk(K.neb, cyl(.02, .013, .06), clear, [0, -.045, .05]); mk(K.neb, cyl(.017, .012, .02), '#58b9d6', [0, -.06, .05]); tube(K.neb, [[0, -.07, .05], [.06, -.18, .07], [.2, -.27, 0], [.32, -.3, -.2]], .005, '#58b98d');
   K.mist = Array.from({ length: 14 }, (_, i) => { const m = mk(K.neb, ball(.012, 8), new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: .4, depthWrite: false }), [0, 0, .05]); m.userData.p = i / 14; return m; });
   K.probe = grp(K.hands[0], [0, -.17, .01]); mk(K.probe, box(.026, .045, .026, .008), '#e23d3d'); tube(K.probe, [[0, -.02, 0], [-.05, -.02, .05], [-.2, .05, -.1], [-.32, .1, -.4]], .003, '#5c6b69'); K.probe.visible = false;
@@ -158,10 +156,10 @@ kid.scale.setScalar(1.12);
 /* ---------- mẹ ---------- */
 const mom = grp(scene, [.86, 0, -2.0], [0, -.62, 0]);
 {
-  const skin = mat('#efc3a4'), hair = mat('#1f1715', { roughness: .9 }), shirt = '#7a5c9e';
+  const skin = mat('#efc3a4'), hair = mat('#1f1715', { roughness: .9 }), shirt = '#6d4468';
   blob(.86, -2.0, .8, .8);
-  mk(mom, cap(.13, .62), '#3b4a5e', [0, .5, 0], [0, 0, 0], [1.05, 1, .8]);
-  mk(mom, cap(.155, .3), shirt, [0, 1.07, 0], [0, 0, 0], [1.08, 1, .75]);
+  mk(mom, cap(.13, .62), '#26272a', [0, .5, 0], [0, 0, 0], [1.05, 1, .8]);
+  mk(mom, cap(.155, .34), shirt, [0, 1.07, 0], [0, 0, 0], [1.08, 1, .75]);
   for (const s of [-1, 1]) { const a = grp(mom, [s * .18, 1.24, 0], [s < 0 ? -.7 : -.25, 0, s * .12]); mk(a, cap(.045, .2), shirt, [0, -.13, 0]); const f = grp(a, [0, -.28, 0], [-.9, 0, -s * .5]); mk(f, cap(.032, .17), skin, [0, -.1, 0]); mk(f, ball(.038, 14), skin, [0, -.22, 0]); }
   mk(mom, cyl(.045, .05, .1), skin, [0, 1.38, 0]);
   const h = K.momHead = grp(mom, [0, 1.52, .01], [.12, 0, 0]); mk(h, ball(.108, 28), skin, [0, 0, 0], [0, 0, 0], [.88, 1.12, .95]);
@@ -171,21 +169,21 @@ const mom = grp(scene, [.86, 0, -2.0], [0, -.62, 0]);
 }
 
 /* ---------- xe dụng cụ và vật bấm được ---------- */
-const targets = [];
+const targets = [], steel = mat('#cfd4d3', { metalness: .35, roughness: .35 });
 function trolley(x, z, ry, c) {
   const g = grp(scene, [x, 0, z], [0, ry, 0]); blob(x, z, 1.7, .8, ry);
-  mk(g, box(1.3, .035, .44), '#ffffff', [0, .9, 0]); mk(g, box(1.3, .03, .44), '#ffffff', [0, .35, 0]); mk(g, box(1.24, .24, .4), c, [0, .765, 0]);
+  mk(g, box(1.3, .03, .44), steel, [0, .9, 0]); mk(g, box(1.3, .025, .44), steel, [0, .35, 0]); mk(g, box(1.24, .24, .4), c, [0, .765, 0]); tube(g, [[-.64, .92, .1], [-.64, .97, .05], [-.64, .97, -.21], [.64, .97, -.21], [.64, .97, .05], [.64, .92, .1]], .007, steel);
   for (const s of [-.31, .31]) { mk(g, box(.56, .16, .02), '#ffffff', [s, .765, .2]); mk(g, cyl(.008, .008, .2, 8), '#9db3ae', [s, .765, .225], [0, 0, Math.PI / 2]); }
   for (const a of [-.6, .6]) for (const b of [-.18, .18]) { mk(g, cyl(.016, .016, .88, 8), '#c3d0cc', [a, .47, b]); mk(g, ball(.035, 12), '#44615d', [a, .035, b]); }
   return g;
 }
-const L = trolley(-1.08, -.95, .84, '#6db7ae'), R = trolley(1.08, -.95, -.84, '#ff9d8e');
-mk(R, box(1.3, .02, .16), '#ffffff', [0, 1.13, -.15]); for (const a of [-.63, .63]) mk(R, box(.02, .23, .16), '#ffffff', [a, 1.02, -.15]);
+const L = trolley(-1.0, -.62, 1.0, '#e9edeb');
 
 function label(parent, text, p, w = .23, ry = 0) {
-  const ls = text.split('|'), pn = new Panel(w, .034 * ls.length + .018, 1500); pn.done = false;
+  let ls = text.split('|'); const pn = new Panel(w, .034 * ls.length + .018, 1500); pn.done = false;
   pn.mesh.position.set(...p); pn.mesh.rotation.y = ry; parent.add(pn.mesh);
   pn.draw((q, g, W, H) => { q.rr(0, 0, W, H, 14, q.hot ? C.sun : q.done ? '#cfe6df' : C.white); g.textAlign = 'center'; q.font(36, true); g.fillStyle = C.ink; ls.forEach((t, i) => g.fillText((q.done && !i ? '✓ ' : '') + t, W / 2, 50 + i * 49)); });
+  pn.setText = t => { ls = t.split('|'); pn.draw(); };
   return pn;
 }
 function item(id, parent, p, text, build, { lp = [0, .2, .03], hb = [.23, .3, .22], w, ls = 1 } = {}) {
@@ -193,7 +191,6 @@ function item(id, parent, p, text, build, { lp = [0, .2, .03], hb = [.23, .3, .2
   const hit = mk(g, box(...hb, 0), new THREE.MeshBasicMaterial(), [0, hb[1] / 2 - .02, 0]); hit.visible = false;
   const t = { id, g, body, hit, label: label(g, text, lp, w) }; hit.userData.t = t; t.label.mesh.userData.t = t; t.label.mesh.scale.setScalar(ls); targets.push(t); return t;
 }
-const steel = mat('#cfd8d6', { metalness: .5, roughness: .35 });
 const lay = [-Math.PI / 2, 0, 0];
 item('spo2', L, [-.5, .92, .04], 'SpO2 và|điện tim', g => { mk(g, box(.13, .05, .09), '#e8edec', [0, .025, 0]); mk(g, box(.03, .03, .055, .008), '#e23d3d', [.03, .065, .03]); tube(g, [[-.05, .05, 0], [-.04, .09, .03], [.0, .06, .05], [.03, .065, .04]], .004, '#5c6b69'); });
 item('B', L, [-.25, .92, .04], 'Ống nghe', g => { tube(g, [[-.06, .015, -.05], [-.03, .015, .03], [.03, .015, .04], [.06, .015, -.03], [.02, .015, -.08]], .006, '#b8324a'); mk(g, cyl(.024, .024, .014), steel, [-.06, .015, -.055]); tube(g, [[.02, .015, -.08], [.05, .02, -.1], [.075, .02, -.07]], .004, steel); });
@@ -201,26 +198,90 @@ item('C', L, [0, .92, .04], 'Mạch, CRT,|huyết áp', g => { mk(g, box(.12, .0
 item('D', L, [.25, .92, .04], 'Tri giác,|đường huyết', g => { mk(g, cyl(.01, .012, .13, 14), steel, [-.035, .012, 0], [Math.PI / 2, 0, .2]); mk(g, box(.05, .02, .085), '#2b6f9e', [.035, .01, 0]); mk(g, box(.034, .003, .03, 0), '#c8f0d8', [.035, .021, -.015]); });
 item('E', L, [.5, .92, .04], 'Nhiệt độ,|xem da', g => { mk(g, box(.026, .016, .12, .008), '#ffffff', [0, .008, 0], [0, .5, 0]); mk(g, box(.018, .003, .03, 0), '#9fe0c8', [.008, .017, .014], [0, .5, 0]); mk(g, ball(.007, 10), '#ff6b57', [-.03, .008, -.055]); });
 
-item('o2', R, [-.48, .92, .08], 'Oxy mask|có túi', g => { const c = mat('#bfe9da', { transparent: true, opacity: .75, roughness: .2 }); mk(g, new THREE.SphereGeometry(.05, 18, 10, 0, 6.3, 0, 1.57), c, [-.025, .0, 0]); mk(g, ball(.045, 16), c, [.05, .02, .01], [0, 0, 0], [1.15, .45, .8]); tube(g, [[-.02, .05, 0], [.0, .08, -.03], [.06, .02, -.07], [0, .01, -.08]], .005, '#58b98d'); }, { lp: [0, .155, .06], hb: [.23, .2, .2] });
-item('neb', R, [-.16, .92, .08], 'Khí dung', g => { mk(g, box(.12, .055, .09, .015), '#ffffff', [-.02, .028, -.01]); mk(g, cyl(.02, .014, .05), mat('#bfe9da', { transparent: true, opacity: .8 }), [.07, .035, .02]); mk(g, ball(.008, 10), '#2f9e57', [-.05, .04, .037]); }, { lp: [0, .13, .06], hb: [.23, .2, .2] });
-item('ster', R, [.16, .92, .08], 'Prednisolon|uống', g => { mk(g, cyl(.024, .024, .07), '#f0f3f1', [-.02, .035, 0]); mk(g, cyl(.026, .026, .018), '#3f7fbf', [-.02, .078, 0]); for (const [x, z] of [[.03, .02], [.055, .0], [.035, -.025]]) mk(g, cyl(.01, .01, .006, 14), '#ffffff', [x, .004, z]); }, { lp: [0, .155, .06], hb: [.23, .2, .2] });
-item('mida', R, [.48, .92, .08], 'Midazolam|tĩnh mạch', g => syringe(g, '#f0a63a'), { lp: [0, .155, .06], hb: [.23, .2, .2] });
-item('adre', R, [-.42, 1.14, -.15], 'Adrenalin|tiêm bắp', g => syringe(g, '#e23d3d'), { lp: [0, .13, .02], hb: [.26, .2, .16] });
-item('abx', R, [0, 1.14, -.15], 'Ceftriaxon|tĩnh mạch', g => { mk(g, cyl(.022, .022, .045), mat('#e8e2c8', { transparent: true, opacity: .85 }), [0, .023, 0]); mk(g, cyl(.017, .017, .014), '#3c8f5b', [0, .052, 0]); }, { lp: [0, .13, .02], hb: [.26, .2, .16] });
-item('mgso4', R, [.42, 1.14, -.15], 'Magnesi sulfat|tĩnh mạch', g => { for (const x of [-.02, .02]) { mk(g, cyl(.011, .011, .04, 14), mat('#cfe5ee', { transparent: true, opacity: .8 }), [x, .02, 0]); mk(g, cyl(.004, .007, .018, 12), '#cfe5ee', [x, .048, 0]); } }, { lp: [0, .13, .02], hb: [.26, .2, .16], w: .27 });
-function syringe(g, c) { mk(g, cyl(.011, .011, .08, 14), mat('#eef6f5', { transparent: true, opacity: .8 }), [0, .013, 0], [0, 0, Math.PI / 2]); mk(g, cyl(.009, .009, .04, 12), c, [.02, .013, 0], [0, 0, Math.PI / 2]); mk(g, cyl(.004, .004, .05, 8), '#ffffff', [-.06, .013, 0], [0, 0, Math.PI / 2]); mk(g, cyl(.014, .014, .004, 12), '#ffffff', [-.085, .013, 0], [0, 0, Math.PI / 2]); mk(g, cyl(.0012, .0012, .035, 6), steel, [.057, .013, 0], [0, 0, Math.PI / 2]); }
+/* ---------- xe thuốc 5 ngăn, tủ dụng cụ, đồ bên trong ---------- */
+const glass = mat('#dff0f2', { transparent: true, opacity: .55, roughness: .15 }), soft = c => mat(c, { transparent: true, opacity: .72, roughness: .25 });
+const SHAPE = {
+  amp(g, c) { for (const x of [-.026, 0, .026]) { mk(g, cyl(.009, .009, .045, 14), glass, [x, .011, .004], [Math.PI / 2, 0, 0]); mk(g, cyl(.0092, .0092, .018, 14), c, [x, .011, .008], [Math.PI / 2, 0, 0]); mk(g, cyl(.003, .006, .016, 10), glass, [x, .011, -.026], [-Math.PI / 2, 0, 0]); } },
+  vial(g, c) { for (const x of [-.022, .022]) { mk(g, cyl(.016, .016, .04, 18), glass, [x, .02, 0]); mk(g, cyl(.0163, .0163, .02, 18), '#ffffff', [x, .018, 0]); mk(g, cyl(.0166, .0166, .005, 18), c, [x, .023, 0]); mk(g, cyl(.011, .013, .013, 16), c, [x, .046, 0]); } },
+  nebule(g, c) { for (let i = 0; i < 5; i++) { const x = -.034 + i * .017; mk(g, box(.015, .016, .042, .004), soft('#e9f3f5'), [x, .012, 0]); mk(g, box(.013, .003, .022, .001), c, [x, .021, .004]); mk(g, box(.012, .008, .02, .003), soft('#e9f3f5'), [x, .012, -.03]); } mk(g, box(.086, .004, .01, .001), soft('#e9f3f5'), [0, .012, .024]); },
+  bottle(g, c) { mk(g, cyl(.026, .026, .064, 24), '#f7f7f2', [0, .032, 0]); mk(g, cyl(.0265, .0265, .032, 24), c, [0, .032, 0]); mk(g, cyl(.02, .02, .02, 24), '#ffffff', [0, .076, 0]); },
+  bag(g, c) { mk(g, box(.105, .028, .15, .013), soft('#e6f1f4'), [0, .016, 0]); mk(g, box(.07, .003, .07, .001), '#ffffff', [0, .031, -.01]); mk(g, box(.07, .003, .015, .001), c, [0, .0325, -.03]); for (const x of [-.014, .014]) mk(g, cyl(.006, .006, .02, 10), '#dfe7ea', [x, .014, .083], [Math.PI / 2, 0, 0]); },
+  iv(g, c) { mk(g, box(.02, .012, .03, .004), c, [0, .01, 0]); for (const s of [-1, 1]) mk(g, box(.02, .003, .024, .001), c, [s * .018, .008, 0]); mk(g, cyl(.003, .003, .04, 8), steel, [0, .01, -.034], [Math.PI / 2, 0, 0]); mk(g, cyl(.007, .007, .03, 12), glass, [0, .01, .028], [Math.PI / 2, 0, 0]); mk(g, box(.05, .003, .035, .001), '#ffffff', [.055, .003, .01]); },
+  coil(g, c, r = .045) { for (let i = 0; i < 3; i++) mk(g, new THREE.TorusGeometry(r + i * .005, .0032, 7, 36), soft(c), [0, .006 + i * .004, 0], [Math.PI / 2, 0, 0]); },
+  face(g, c, x = 0, z = .01) { const m = mk(g, new THREE.SphereGeometry(.045, 20, 12, 0, 6.3, 0, 1.57), soft('#dff3ec'), [x, .004, z], [0, 0, 0], [.85, .95, 1.1]); mk(g, new THREE.TorusGeometry(.043, .004, 8, 26), soft(c), [x, .006, z], [Math.PI / 2, 0, 0], [.87, 1.12, 1]); return m; },
+  cannula(g, c) { SHAPE.coil(g, c); for (const s of [-1, 1]) mk(g, cyl(.0028, .0028, .014, 8), c, [s * .006, .024, .046]); },
+  mask(g, c) { SHAPE.coil(g, c, .034); g.children.forEach(o => { o.position.x += .045; o.position.z -= .02; }); SHAPE.face(g, c, -.03); mk(g, cyl(.01, .012, .025, 12), soft('#e9f5f0'), [-.03, .05, .012]); },
+  nrb(g, c) { SHAPE.face(g, c, -.035, -.01); mk(g, ball(.042, 18), soft('#e3f4ee'), [.045, .02, .012], [0, 0, 0], [1.05, .45, 1.35]); mk(g, cyl(.01, .01, .05, 12), soft(c), [.005, .03, 0], [0, 0, 1.4]); },
+  venturi(g, c) { SHAPE.face(g, '#7fd0b4', -.03, -.012); [c, '#3a8fd6', '#ffffff', '#3fae6a'].forEach((k, i) => mk(g, cyl(.01, .013, .034, 14), k, [.03 + (i % 2) * .03, .018, -.02 + (i > 1) * .042])); },
+  hfnc(g, c) { mk(g, box(.13, .16, .1, .018), '#f4f6f5', [0, .08, 0]); mk(g, box(.085, .055, .004, .002), '#0f2a33', [0, .112, .051]); mk(g, box(.05, .012, .002, 0), '#5fe08a', [-.008, .12, .0535]); mk(g, cyl(.013, .013, .01, 18), c, [.035, .058, .052], [Math.PI / 2, 0, 0]); mk(g, cyl(.03, .03, .045, 20), glass, [-.028, .03, .062]); tube(g, [[-.05, .13, .05], [-.09, .1, .06], [-.09, .02, .06], [-.04, .008, .09], [.05, .008, .085]], .008, soft('#bfdcec')); },
+  cpap(g, c) { mk(g, box(.12, .1, .1, .02), c, [.01, .05, -.01]); mk(g, box(.07, .035, .004, .002), '#0f2a33', [.01, .06, .041]); const q = grp(g, [-.045, 0, .06]); SHAPE.face(q, '#9fb6c6'); q.scale.setScalar(.8); },
+  bvm(g, c) { mk(g, ball(.045, 20), soft(c), [.02, .043, 0], [0, 0, 0], [1.35, .95, .95]); mk(g, cyl(.018, .018, .035, 16), '#e8eeee', [-.05, .043, 0], [0, 0, Math.PI / 2]); const q = grp(g, [-.085, .043, 0], [0, 0, Math.PI / 2]); SHAPE.face(q, '#5c6b69', 0, 0); q.scale.setScalar(.75); mk(g, ball(.028, 14), soft('#e3eef4'), [.095, .03, 0], [0, 0, 0], [1.1, .8, 1]); },
+  spacer(g, c) { mk(g, cyl(.024, .024, .12, 22), soft('#e6eff6'), [0, .026, 0], [0, 0, Math.PI / 2]); const q = grp(g, [-.066, .026, 0], [0, 0, Math.PI / 2]); SHAPE.face(q, '#e8963a', 0, 0); q.scale.setScalar(.62); mk(g, box(.03, .024, .026, .008), c, [.072, .026, 0]); mk(g, box(.024, .062, .024, .008), c, [.084, .055, 0], [0, 0, -.12]); mk(g, cyl(.008, .008, .02, 12), steel, [.088, .09, 0]); },
+  suction(g, c) { SHAPE.coil(g, '#dfe9ea', .04); mk(g, cyl(.007, .009, .024, 12), c, [.05, .01, .03], [Math.PI / 2, 0, 0]); },
+  opa(g, c) { for (const [z, k] of [[-.025, 1.15], [.025, .9]]) { tube(g, [[-.035 * k, .035 * k, z], [-.01, .037 * k, z], [.02 * k, .025, z], [.03 * k, .004, z]], .007, z < 0 ? c : '#e88a8a'); mk(g, box(.004, .024, .022, .001), z < 0 ? c : '#e88a8a', [-.037 * k, .035 * k, z]); } },
+  ett(g, c) { tube(g, [[-.06, .008, .03], [-.02, .008, -.01], [.03, .008, -.02], [.065, .008, .005]], .005, soft('#e6f1f4')); mk(g, cyl(.007, .007, .02, 12), '#4d8fd1', [-.066, .008, .036], [Math.PI / 2, 0, .8]); mk(g, cyl(.011, .011, .1, 16), steel, [0, .012, .045], [0, 0, Math.PI / 2]); mk(g, box(.01, .004, .07, .002), c, [-.052, .02, .015]); }
+};
+const boxes = [];
+function stock(def, parent, p, bx, o) { const t = item(def.id, parent, p, def.n, g => SHAPE[def.kind](g, def.c), o); t.box = bx; t.def = def; t.label.mesh.visible = false; bx.items.push(t); return t; }
+function opener(id, parent, p, text, bx, hb, lp, w, ls = 1) { const t = item(id, parent, p, text, () => { }, { lp, hb, w, ls }); t.hit.position.set(0, 0, 0); t.fixed = t.noScale = true; t.opens = bx; bx.t = t; return t; }
 
-item('A', bed, [-.27, .98, -.4], 'Xem đường thở', () => { }, { lp: [-.13, .27, .14], hb: [.01, .01, .01], w: .29, ls: 1.35 });
+// xe thuốc: ảnh mặt trước cắt theo từng ngăn
+const M = grp(scene, [1.12, 0, -.92], [0, -.86, 0]); blob(1.12, -.92, 1.15, .85, -.86);
+{
+  const body = mat('#e3e6e4', { roughness: .45 });
+  mk(M, box(.8, .032, .52), steel, [0, .985, 0]); mk(M, box(.035, .84, .48), body, [-.378, .55, 0]); mk(M, box(.035, .84, .48), body, [.378, .55, 0]); mk(M, box(.79, .84, .02), body, [0, .55, -.23]);
+  mk(M, box(.79, .036, .48), body, [0, .952, 0]); mk(M, box(.79, .036, .48), body, [0, .15, 0]); mk(M, box(.72, .77, .01, 0), '#20302f', [0, .55, -.2]);
+  tube(M, [[-.385, 1.0, .12], [-.385, 1.055, .08], [-.385, 1.06, -.24], [.385, 1.06, -.24], [.385, 1.055, .08], [.385, 1.0, .12]], .008, steel);
+  for (const a of [-.33, .33]) for (const b of [-.19, .19]) { mk(M, cyl(.055, .055, .028, 20), '#6b7276', [a, .057, b], [0, 0, Math.PI / 2]); mk(M, cyl(.03, .03, .05, 12), '#aab0b0', [a, .115, b]); }
+  CART.forEach(([name, list], i) => {
+    const y = .86 - i * .1525, g = grp(M, [0, y, 0]), bx = { g, k: 0, open: false, items: [], kind: 'drawer', move: k => { g.position.z = k * .4; } }; boxes.push(bx);
+    mk(g, new THREE.PlaneGeometry(.714, .148), pic(`drawer${i}.jpg`), [0, 0, .2425]); mk(g, box(.714, .148, .016, .003), '#eceeed', [0, 0, .2335]);
+    const h = mk(g, cyl(.0125, .0125, .67, 14), mat('#c9cccc', { metalness: .45, roughness: .3 }), [0, .001, .268], [0, 0, Math.PI / 2]); for (const s of [-1, 1]) mk(g, box(.016, .016, .03, .003), '#b9bcbc', [s * .315, .003, .254]);
+    mk(g, new THREE.PlaneGeometry(.69, .42), pic('tray.jpg'), [0, -.045, .012], [-Math.PI / 2, 0, 0]); for (const s of [-1, 1]) mk(g, box(.008, .085, .43, 0), '#e8eae9', [s * .348, -.02, .012]); mk(g, box(.69, .085, .008, 0), '#e8eae9', [0, -.02, -.2]);
+    opener('d' + i, g, [0, 0, .25], name, bx, [.72, .15, .06], [0, .046, .004], .34, .92);
+    list.forEach((d, n) => { const front = n > 2, m = front ? list.length - 3 : Math.min(3, list.length); const col = n % 3; stock(d, g, [(col - 1) * .211, -.043, front ? .117 : -.078], bx, { lp: [0, front ? .122 : .128, front ? .15 : -.018], hb: [.2, .15, .17], w: .23, ls: .88 }); });
+  });
+}
+// máy khí dung trên mặt xe
+item('neb', M, [-.2, 1.0, -.06], 'Máy khí dung', g => { mk(g, new THREE.PlaneGeometry(.24, .188), pic('nebfront.webp', { transparent: true, alphaTest: .4 }), [0, .094, .0935]); mk(g, box(.226, .155, .17, .045), '#f1f1f0', [0, .095, 0]); for (const x of [-.075, .075]) mk(g, cyl(.012, .012, .02, 12), '#c9cbcb', [x, .01, .05]); }, { lp: [0, .245, .05], hb: [.26, .2, .22], w: .25 });
+{ const g = grp(M, [.17, 1.0, .02]); mk(g, box(.3, .014, .29, .006), steel, [0, .008, 0]); mk(g, new THREE.PlaneGeometry(.28, .27), pic('nebkit.jpg'), [0, .0165, 0], [-Math.PI / 2, 0, 0]); }
+
+// tủ dụng cụ hô hấp: đặt đúng chỗ tủ trong ảnh tường, cánh là ảnh thật
+const cab = grp(scene, [-2.5, 0, -1.72], [0, Math.PI / 2, 0]); blob(-2.45, -1.72, .75, 1.3);
+{
+  const w = mat('#d3d6d2', { roughness: .6 }), W = 1.06, HH = 1.9, D = .38;
+  mk(cab, box(W, .05, D), w, [0, HH - .025, 0]); mk(cab, box(W, .1, D), w, [0, .05, 0]); mk(cab, box(W, HH, .02), w, [0, HH / 2, -D / 2 + .01]); for (const s of [-1, 1]) mk(cab, box(.03, HH, D), w, [s * (W / 2 - .015), HH / 2, 0]);
+  const ys = [1.567, 1.273, .981, .683, .395, .1]; for (const y of ys) mk(cab, box(W - .06, .018, D - .05, .003), '#dfe3e0', [0, y - .009, 0]);
+  const bx = { g: grp(cab), k: 0, open: false, items: [], kind: 'cab', doors: [], move: k => { bx.doors[0].rotation.y = -k * 1.95; bx.doors[1].rotation.y = k * 1.95; } }; boxes.push(bx);
+  for (const s of [0, 1]) { const g = grp(cab, [(s ? 1 : -1) * (W / 2 - .02), 0, D / 2 + .012]), x = (s ? -1 : 1) * .255; mk(g, box(.508, 1.79, .022, .004), w, [x, .1 + .9, 0]); mk(g, new THREE.PlaneGeometry(.506, 1.786), pic(`door${s}.jpg`), [x, 1.0, .0125]); mk(g, cyl(.008, .008, .16, 10), steel, [x * 1.86, .97, .035]); bx.doors.push(g); }
+  opener('cab', cab, [0, 1.0, D / 2 + .02], 'Tủ dụng cụ hô hấp', bx, [1.0, 1.78, .05], [0, 1.0, .03], .5, 1.5);
+  CABINET.forEach((row, r) => row.forEach((d, n) => stock(d, cab, [-.375 + n * .25, ys[r === 0 ? 1 : r === 1 ? 0 : 2], .03], bx, { lp: [0, r === 1 ? .222 : .165, .14], hb: [.24, .25, .3], w: .235, ls: .95 })));
+  for (let i = 0; i < 9; i++) mk(cab, box(.12 + (i % 3) * .03, .1 + (i % 2) * .05, .2), ['#b9ccd6', '#d9dcdc', '#a9c9bf'][i % 3], [-.36 + (i % 5) * .18, ys[3 + (i > 4)] + .06, -.02]);
+}
+// lưu lượng kế oxy trên dải kỹ thuật
+item('flow', scene, [-.845, 1.5, -2.7], 'Chỉnh oxy', g => { mk(g, cyl(.017, .017, .05, 14), '#2f9e57', [0, .02, .02], [Math.PI / 2, 0, 0]); mk(g, cyl(.014, .014, .15, 16), glass, [0, -.06, .055]); mk(g, ball(.007, 10), '#e23d3d', [0, -.06, .055]); mk(g, cyl(.016, .016, .02, 14), '#2f9e57', [0, .02, .055]); mk(g, cyl(.02, .02, .07, 16), glass, [0, -.17, .055]); }, { lp: [-.02, .13, .08], hb: [.2, .34, .14], w: .19, ls: 1.5 });
+targets.at(-1).hit.position.y = -.06;
+// vùng thân trẻ, chỉ hiện nhãn khi đang cầm vật
+item('kid', bed, [0, .72, .1], 'Dùng cho trẻ', () => { }, { lp: [.33, .32, .1], hb: [.44, .42, .8], w: .24, ls: 1.35 }); { const t = targets.at(-1); t.noScale = true; t.hit.position.y = .16; t.label.mesh.visible = false; }
+const ring = mk(scene, new THREE.RingGeometry(.15, .19, 40), new THREE.MeshBasicMaterial({ color: '#ff6b57', transparent: true, opacity: .9 }), [0, .012, 0], [-Math.PI / 2, 0, 0]); ring.visible = false;
+// biển tên bệnh viện trên tường đầu giường, logo ở trên, chữ xanh lá đậm ở dưới
+const sign = new Panel(2.3, .74, 900); sign.mesh.position.set(0, 2.47, -2.735); scene.add(sign.mesh);
+const signDraw = im => sign.draw((p, g, W, H) => { let px = 150; do p.font(px -= 2, true); while (g.measureText(SIGN.text).width > W - 40); g.textAlign = 'center'; g.fillStyle = '#0a7d33'; g.fillText(SIGN.text, W / 2, H - 60); g.textAlign = 'left'; if (im) { const h = H - px - 90, w = h * im.width / im.height; g.drawImage(im, (W - w) / 2, 10, w, h); } });
+let logoIm = null; signDraw(); if (SIGN.logo) { logoIm = new Image(); logoIm.onload = () => { signDraw(logoIm); const e = $('logo'); e.src = logoIm.src; e.hidden = false; }; logoIm.src = 'img/' + SIGN.logo; } $('sign').textContent = SIGN.text;
+
+item('A', bed, [-.27, 1.02, -.4], 'Xem đường thở', () => { }, { lp: [-.13, .27, .14], hb: [.01, .01, .01], w: .29, ls: 1.35 });
 { const t = targets.at(-1); t.hit.removeFromParent(); t.hit = mk(K.head, ball(.15, 10), new THREE.MeshBasicMaterial(), [0, 0, 0]); t.hit.visible = false; t.hit.userData.t = t; t.body = K.head; t.noScale = true; }
 item('hx', mom, [0, 0, 0], 'Hỏi mẹ', () => { }, { lp: [0, 1.79, .05], hb: [.46, 1.7, .4], w: .17, ls: 1.6 }); targets.at(-1).noScale = true;
-item('help', scene, [-.72, 1.26, -2.73], 'Gọi hỗ trợ', g => { mk(g, box(.13, .13, .03), '#ffffff'); mk(g, cyl(.045, .045, .03), '#e2322a', [0, 0, .025], [Math.PI / 2, 0, 0]); }, { lp: [0, .125, .05], hb: [.26, .3, .1], ls: 1.6 });
+item('help', scene, [-.72, 1.17, -2.73], 'Gọi hỗ trợ', g => { mk(g, box(.13, .13, .03), '#ffffff'); mk(g, cyl(.045, .045, .03), '#e2322a', [0, 0, .025], [Math.PI / 2, 0, 0]); }, { lp: [0, .125, .05], hb: [.26, .3, .1], ls: 1.6 });
 targets.at(-1).hit.position.y = .03;
-const clockT = item('clock', scene, [0, 2.2, -2.72], 'Tới lần đánh giá sau', g => { mk(g, cyl(.17, .17, .03, 40), '#ffffff', [0, 0, 0], [Math.PI / 2, 0, 0]); mk(g, new THREE.TorusGeometry(.17, .014, 10, 48), C.deep, [0, 0, .012]); for (let i = 0; i < 12; i++) mk(g, box(.008, i % 3 ? .018 : .034, .004, 0), C.deep, [Math.sin(i * Math.PI / 6) * .14, Math.cos(i * Math.PI / 6) * .14, .017]); }, { lp: [0, -.255, .05], hb: [.4, .56, .1], w: .42, ls: 1.6 });
+const clockT = item('clock', scene, [-.62, 1.93, -2.72], 'Tới lần đánh giá sau', g => { mk(g, cyl(.17, .17, .03, 40), '#ffffff', [0, 0, 0], [Math.PI / 2, 0, 0]); mk(g, new THREE.TorusGeometry(.17, .014, 10, 48), C.deep, [0, 0, .012]); for (let i = 0; i < 12; i++) mk(g, box(.008, i % 3 ? .018 : .034, .004, 0), C.deep, [Math.sin(i * Math.PI / 6) * .14, Math.cos(i * Math.PI / 6) * .14, .017]); }, { lp: [0, -.255, .05], hb: [.4, .56, .1], w: .42, ls: 1.6 });
 clockT.hit.position.y = -.05;
 const handM = grp(clockT.body, [0, 0, .022]); mk(handM, box(.008, .12, .004, 0), C.deep, [0, .05, 0]);
 const handS = grp(clockT.body, [0, 0, .027]); mk(handS, box(.004, .14, .003, 0), C.coral, [0, .055, 0]);
 // nhãn quay về phía người dùng
-const face = () => { for (const t of targets) { t.label.mesh.lookAt(rig.position.x, 1.5, rig.position.z + .5); } };
+clockT.g.scale.setScalar(.78);
+const here = { x: 0, z: 0 };
+const face = () => { scene.updateMatrixWorld(); for (const t of targets) if (!t.fixed) t.label.mesh.lookAt(here.x, 1.5, here.z); };
 
 // gộp các khối đứng yên cùng chất liệu để kính vẽ ít lượt hơn
 function weld(root, skip = []) {
@@ -228,10 +289,10 @@ function weld(root, skip = []) {
   (function walk(o) { if (skip.includes(o) || o.userData.t) return; if (o.isMesh && !o.material.map && !o.material.transparent) { if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(o); } o.children.forEach(walk); })(root);
   for (const [m, list] of by) { if (list.length < 2) continue; const gs = list.map(o => { const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(inv.clone().multiply(o.matrixWorld)); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; }); const g = mergeGeometries(gs); if (!g) continue; root.add(new THREE.Mesh(g, m)); list.forEach(o => { o.children.length ? (o.geometry = new THREE.BufferGeometry()) : o.removeFromParent(); }); }
 }
-{ const live = targets.map(t => t.g); weld(room); weld(bed, [kid, ...live]); weld(L, live); weld(R, live); weld(mom, [K.momHead, ...live]); weld(K.momHead); for (const t of targets) if (!t.noScale && t.id !== 'clock') weld(t.body); }
+{ const live = targets.map(t => t.g); weld(room); weld(bed, [kid, ...live]); weld(L, live); weld(M, [...boxes.map(b => b.g), ...live]); for (const b of boxes) weld(b.g, live); weld(cab, [...boxes.map(b => b.g), ...boxes.flatMap(b => b.doors || []), ...live]); weld(mom, [K.momHead, ...live]); weld(K.momHead); for (const t of targets) if (!t.noScale && t.id !== 'clock' && t.body.children.length) weld(t.body); }
 
 /* ---------- monitor và bảng thăm khám ---------- */
-const mon = new Panel(.78, .52, 900), monG = grp(scene, [-1.22, 1.78, -2.2], [0, .5, 0]);
+const mon = new Panel(.78, .52, 900), monG = grp(scene, [-1.52, 1.86, -2.3], [0, .55, 0]);
 mk(monG, box(.86, .6, .06, .025), '#2a3937', [0, 0, -.035]); mk(monG, cyl(.025, .025, .6, 10), '#9db3ae', [0, -.1, -.37], [Math.PI / 2, 0, 0]); monG.add(mon.mesh);
 const board = new Panel(.92, .84, 1000); board.mesh.position.set(1.66, 1.68, -2.1); board.mesh.rotation.y = -.66; board.mesh.scale.setScalar(1.12); scene.add(board.mesh);
 { const b = mk(scene, box(.96, .88, .03, .015), '#3f8d86', [0, 0, 0]); b.position.copy(board.mesh.position); b.rotation.copy(board.mesh.rotation); b.translateZ(-.02); b.scale.setScalar(1.12); }
@@ -259,104 +320,207 @@ const frame = (p, g, W, H, title) => { p.rr(0, 0, W, H, 28, C.white); g.save(); 
 
 /* ---------- trạng thái ca ---------- */
 let S;
-const fresh = () => ({ on: false, over: false, t: 0, done: {}, pts: {}, pen: {}, order: [], nebs: 0, neb: false, nebT: 0, o2: false, o2At: 0, sev: 1, worse: 0, sed: 0, show: {}, find: ['Chưa có kết quả', 'Chọn đầu trẻ, dụng cụ ở xe trái hoặc hỏi mẹ. Kết quả hiện ở đây.'], v: { spo2: 87, rr: 52, hr: 156 } });
+const fresh = () => ({ on: false, over: false, t: 0, done: {}, pts: {}, pen: {}, lost: {}, rounds: 0, wait: false, nebOn: false, gas: 'oxy', cup: {}, lastCup: null, nebT: 0, dev: null, hold: null, iv: false, sev: 1, worse: 0, sed: 0, hrx: 0, o2At: 0, find: ['Chưa có kết quả', 'Khám: chọn đầu trẻ, dụng cụ ở xe trái hoặc hỏi mẹ. Điều trị: mở tủ hoặc ngăn thuốc, cầm vật rồi dùng cho trẻ.'], v: { spo2: 87, rr: 52, hr: 156 } });
+const fio2 = () => S.nebOn ? (S.gas === 'oxy' ? .5 : .21) : S.dev ? S.dev.fi : .21;
+const goalSp = (s, w) => { const base = 87 + 6.5 * (1 - s) - w * 6, f = fio2(); return base + (98.6 - base) * .8 * (1 - Math.exp(-(f - .21) / .18)) - (S.nebOn && S.gas !== 'oxy' ? 2 : 0); };
 const goal = () => {
-  const s = S.sev, w = S.worse;
-  let sp = (S.o2 || S.neb) ? 94.5 + 4.2 * (1 - s) - w * 2 : 87 + 6.5 * (1 - s) - w * 6, rr = 28 + 24 * s + w * 5, hr = 120 + 36 * s + S.nebs * 4 + w * 8;
-  if (S.sed > 0) { const k = clamp(S.sed / 6, 0, 1); sp -= 13 * k; rr -= 32 * k; }
+  const s = S.sev, w = S.worse; let sp = goalSp(s, w), rr = 28 + 24 * s + w * 5 - (S.dev?.rr || 0), hr = 120 + 36 * s + S.rounds * 4 + w * 8 + S.hrx;
+  if (S.sed > 0) { const k = clamp(S.sed / 5, 0, 1); sp -= 14 * k; rr -= 32 * k; }
   return { spo2: clamp(sp, 60, 99), rr: Math.max(10, rr), hr };
 };
-const view = () => ({ ...S.v, sev: S.sev, o2: S.o2 || S.neb });
+const view = () => ({ ...S.v, sev: S.sev, o2: fio2() > .21 });
 const mmss = t => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const num = x => String(x).replace('.', ',');
 
 function drawBoard() {
   board.draw((p, g, W, H) => {
     p.rr(0, 0, W, H, 10, C.white); let x = 34;
     for (const k of ['A', 'B', 'C', 'D', 'E']) { const on = S.done[k]; p.rr(x, 30, 84, 84, 12, on ? C.deep : C.soft); p.font(48, true); g.textAlign = 'center'; g.fillStyle = on ? '#fff' : '#7d9a95'; g.fillText(k, x + 42, 90); g.textAlign = 'left'; x += 100; }
     p.text('Phút ' + mmss(S.t), W - 330, 88, 320, 40, { b: true, c: C.deep });
-    let y = p.text(S.find[0], 34, 190, W - 68, 46, { b: true, c: C.deep }); p.text(S.find[1], 34, y + 6, W - 68, S.find[1].length > 190 ? 38 : 42);
-    const tx = [S.o2 && 'Oxy', S.nebs && `Khí dung ${S.nebs}/3`, S.done.ster && 'Prednisolon', S.done.help && 'Đã gọi hỗ trợ'].filter(Boolean);
-    g.fillStyle = C.line; g.fillRect(34, H - 184, W - 68, 3); p.text(tx.length ? 'Đã làm: ' + tx.join(', ') : 'Chưa có can thiệp nào', 34, H - 134, W - 68, 30, { c: '#35615c' });
-    if (S.on) p.button(W - 294, H - 98, 260, 'Kết thúc ca', askEnd, { px: 28, alt: true });
+    const y = p.text(S.find[0], 34, 186, W - 68, 42, { b: true, c: C.deep }); p.text(S.find[1], 34, y + 4, W - 68, S.find[1].length > 190 ? 34 : 38);
+    const tx = [S.nebOn ? 'đang khí dung' : S.dev && S.dev.t, S.rounds && `giãn phế quản ${S.rounds}/3`, S.done.ster && 'corticoid', S.iv && 'đường truyền'].filter(Boolean);
+    g.fillStyle = C.line; g.fillRect(34, H - 190, W - 68, 3); p.text(tx.length ? 'Đang dùng: ' + tx.join(', ') : 'Chưa có can thiệp nào', 34, H - 148, W - 68, 28, { c: '#35615c' });
+    p.button(34, H - 92, 300, voiceOn ? 'Tắt lời đọc' : 'Bật lời đọc', () => { voiceOn = !voiceOn; if (!voiceOn) hush(); drawBoard(); }, { px: 28, alt: true }); if (S.on) p.button(W - 294, H - 92, 260, 'Kết thúc ca', askEnd, { px: 28, alt: true });
   });
 }
-const found = (id, a) => { S.find = FIND[id](a); drawBoard(); live(S.find.join('. ')); $('hint').textContent = S.find.join('. '); drawTag(); };
-const mark = id => { S.done[id] = true; const t = targets.find(t => t.id === id); if (t && !t.label.done) { t.label.done = true; t.label.draw(); } };
-const score = (id, n) => { if (!(id in S.pts)) S.pts[id] = n; };
+const tell = (a, b, pre) => { S.find = [a, b]; drawBoard(); drawTag(); $('hint').textContent = a + '. ' + b; live(a + '. ' + b); if (pre !== false) speak([...(pre || []), ...N(a, b)]); };
+const found = (id, a, pre) => tell(...FIND[id](a), pre);
+const T = id => targets.find(t => t.id === id);
+const mark = id => { S.done[id] = true; const t = T(id); if (t && !t.label.done) { t.label.done = true; t.label.draw(); } };
+const score = (id, n) => { if (!(id in S.pts)) S.pts[id] = Math.max(0, n); };
 const maxOf = id => POINTS.find(p => p[0] === id)[2];
+const penal = (id, n, why) => { if (n && !(id in S.pen)) { S.pen[id] = [n, why]; return ` Trừ ${n} điểm.`; } return ''; };
 
 function ask(key, then) {
   const q = ASK[key]; let lost = 0; const max = maxOf(key), tried = new Set();
   const show = (note) => openModal((p, g, W, H) => {
     frame(p, g, W, H, 'Quyết định'); let y = p.text(q.q, 48, 168, W - 96, 38, { b: true }) + 4;
-    q.opts.forEach(([t, bad], i) => { y = tried.has(i) ? dim(p, 48, y, W - 96, t) : p.button(48, y, W - 96, t, () => { if (bad) { lost += q.cost; tried.add(i); beep(180, .25); show(bad); } else { score(key, Math.max(0, max - lost)); closeModal(); then(); } }, { alt: true }); y += 14; });
+    q.opts.forEach(([t, bad], i) => { y = tried.has(i) ? dim(p, 48, y, W - 96, t) : p.button(48, y, W - 96, t, () => { if (bad) { lost += q.cost; tried.add(i); beep(180, .25); show(bad); speak(N(bad)); } else { score(key, Math.max(0, max - lost)); closeModal(); then(); } }, { alt: true }); y += 14; });
     if (note) p.text(note, 48, Math.max(y + 34, H - 190), W - 96, 30, { c: '#a32c1a', b: true });
   }, note || q.q + ' ' + q.opts.map((o, i) => `${i + 1}. ${o[0]}`).join('. '));
-  show();
+  show(); speak(N(q.q, ...q.opts.map(o => o[0])));
 }
 function dim(p, x, y, w, t) { p.font(30); const ls = p.lines(t, w - 48), h = Math.max(74, ls.length * 39 + 32); p.rr(x, y, w, h, 12, '#f3f3ee'); let ty = y + (h - ls.length * 39) / 2 + 29; p.g.fillStyle = '#93a5a1'; for (const l of ls) { p.g.fillText(l, x + 24, ty); p.g.fillRect(x + 24, ty - 11, p.g.measureText(l).width, 2); ty += 39; } return y + h; }
-const info = (title, paras, btn, cb, extra) => openModal((p, g, W, H) => { frame(p, g, W, H, title); let y = 172; for (const t of paras) y = p.text(t, 48, y, W - 96, 40) + 24; extra?.(p, g, W, H, y); p.button(48, H - 126, W - 96, btn, () => { closeModal(); cb?.(); }); }, title + '. ' + paras.join(' '));
+const FACE = {}; for (const n of ['kid', 'mom']) { FACE[n] = new Image(); FACE[n].onload = () => { if (modal.mesh.visible) modal.draw(); }; FACE[n].src = `img/${n}.jpg`; }
+function portrait(p, g, W, n) { const im = FACE[n]; if (!im.complete || !im.width) return 0; const w = 330, h = w * im.height / im.width; g.save(); g.beginPath(); g.roundRect(W - 48 - w, 136, w, h, 16); g.clip(); g.drawImage(im, W - 48 - w, 136, w, h); g.restore(); return w + 36; }
+const info = (title, paras, btn, cb, who, pre) => { speak([...(pre || []), ...N(title, ...paras)]); openModal((p, g, W, H) => { frame(p, g, W, H, title); const cut = who ? portrait(p, g, W, who) : 0; let y = 176; const px = paras.join('').length > 330 ? 34 : 38; for (const t of paras) y = p.text(t, 48, y, W - 96 - cut, px) + 22; p.button(48, H - 126, W - 96, btn, () => { closeModal(); hush(); cb?.(); }); }, title + '. ' + paras.join(' ')); };
+
+/* ---------- đi lại trong phòng ---------- */
+const free = (x, z) => Math.abs(x) < 2.35 && z > -2.35 && z < 2.05 && !(Math.abs(x) < .72 && z < -.42) && Math.hypot(x - 1.12, z + .92) > .5 && Math.hypot(x + 1, z + .62) > .42 && !(x > .5 && z < -1.6 && x < 1.25);
+function goTo(x, z, lx, lz, ly = 1.25) {
+  const look = lx !== undefined, want = look ? Math.atan2(-(lx - x), -(lz - z)) : 0; here.x = x; here.z = z;
+  if (renderer.xr.isPresenting) { if (look) { camera.getWorldQuaternion(_q); _e.setFromQuaternion(_q, 'YXZ'); turn(want - _e.y); rig.updateMatrixWorld(true); } camera.getWorldPosition(_v); rig.position.x += x - _v.x; rig.position.z += z - _v.z; } else { rig.position.set(x, 0, z); if (look) { yaw = want; pitch = clamp(Math.atan2(ly - 1.62, Math.hypot(lx - x, lz - z)), -1.1, .9); } camera.rotation.set(pitch, yaw, 0); camera.updateWorldMatrix(true, false); }
+  face();
+}
+
+/* ---------- cầm, cất, dùng ---------- */
+let inHand = null;
+function carry() { inHand?.removeFromParent(); inHand = null; const t = S.hold; if (!t) return; inHand = t.body.clone(); inHand.visible = true; inHand.scale.setScalar(1); inHand.traverse(o => { o.frustumCulled = false; }); if (renderer.xr.isPresenting) { ctrls[last].add(inHand); inHand.position.set(0, -.01, -.13); } else { camera.add(inHand); inHand.position.set(.2, -.17, -.5); inHand.rotation.set(.55, -.25, 0); } }
+function take(t) { if (S.hold) putBack(true); S.hold = t; t.body.visible = false; t.label.setText('Cất lại'); aimLabels(); carry(); beep(520, .05); const n = t.def.n.replace('|', ' '); tell('Đang cầm ' + n, t.def.to === 'neb' ? 'Chọn máy khí dung trên xe để bỏ thuốc vào bầu. Chọn lại chỗ cũ để cất.' : 'Chọn trẻ để dùng rồi chỉnh liều hay lưu lượng. Chọn lại chỗ cũ để cất.', false); speak(N('Đang cầm ' + n)); }
+function putBack(quiet) { const t = S.hold; if (!t) return; S.hold = null; t.body.visible = true; t.label.setText(t.def.n); aimLabels(); carry(); if (!quiet) { beep(400, .05); tell('Đã cất', t.def.n.replace('|', ' ') + ' về đúng chỗ.', false); } }
+const aimLabels = () => { T('kid').label.mesh.visible = !!S.hold && S.hold.def.to !== 'neb'; const n = T('neb').label; n.setText(S.hold?.def.to === 'neb' ? 'Bỏ thuốc vào đây' : 'Máy khí dung'); };
+function toggle(bx) {
+  const on = !bx.open; for (const b of boxes) if (b.open && (b === bx || b.kind === bx.kind)) setOpen(b, false); if (on) setOpen(bx, true); hiss(.18);
+  if (on && bx.kind === 'cab') goTo(-1.42, -1.72, -2.5, -1.72, 1.3);
+  if (on && bx.kind === 'drawer') { const far = Math.hypot(here.x - .38, here.z + .1) > .5; if (far || !renderer.xr.isPresenting) goTo(far ? .38 : here.x, far ? -.1 : here.z, .84, -.68, bx.g.position.y); }
+}
+function setOpen(b, on) { b.open = on; for (const t of b.items) t.label.mesh.visible = on; if (b.kind === 'cab') b.t.hit.position.y = on ? 9 : 0, b.t.label.mesh.position.y = on ? 1.04 : 1.0, b.t.label.setText(on ? 'Đóng tủ' : 'Tủ dụng cụ hô hấp'); }
+
+// bảng chỉnh liều, lưu lượng
+function setup(def, title, note, yes, go, start) {
+  const f = def.f || [], ix = start || f.map(q => q[4]), val = () => Object.fromEntries(f.map((q, i) => [q[0], q[2][ix[i]]]));
+  const show = keep => openModal((p, g, W, H) => {
+    frame(p, g, W, H, title); let y = 140;
+    f.forEach((q, i) => { y = p.step(48, y, W - 96, q[1], `${num(q[2][ix[i]])} ${q[3]}`, ix[i] > 0 && (() => { ix[i]--; beep(480, .04); modal.draw(); }), ix[i] < q[2].length - 1 && (() => { ix[i]++; beep(560, .04); modal.draw(); })) + 18; });
+    p.text(note, 48, y + 44, W - 96, 34, { c: '#35615c' });
+    p.button(48, H - 126, 720, yes, () => { closeModal(); go(val(), ix); }); p.button(792, H - 126, W - 840, 'Quay lại', closeModal, { alt: true });
+  }, title);
+  show();
+}
+const NAME = d => d.n.replace('|', ' ');
+function apply(t) {
+  const d = t.def; if (d.iv && !S.iv) return info('Chưa có đường truyền', [`${NAME(d)} cần đường tĩnh mạch. Kim luồn ở ngăn 5 của xe thuốc.`], 'Quay lại');
+  if (d.id === 'mdi' && S.wait) return info('Đang chờ đáp ứng', ['Lượt giãn phế quản vừa rồi chưa đánh giá lại. Chọn đồng hồ trên tường trước.'], 'Quay lại');
+  setup(d, NAME(d), `Trẻ 16 kg. ${d.f ? 'Chỉnh mức bằng nút trừ và cộng, sau đó xác nhận.' : 'Xác nhận để thực hiện.'}`, 'Dùng cho trẻ', (v, ix) => result(t, v, ix));
+}
+function result(t, v, ix) {
+  const d = t.def, q = d.use(v, S); audio();
+  if (q.lost) { S.lost.ster = (S.lost.ster || 0) + q.lost; beep(180, .25); return info(q.t, [q.m, 'Thuốc chưa được dùng. Hãy chỉnh lại liều.'], 'Chỉnh lại', () => apply(t)); }
+  if (q.bad) { beep(180, .25); return info(q.t, [q.m], 'Chỉnh lại', () => apply(t)); }
+  putBack(true); mark(d.id); const cost = penal(d.id, q.pen, q.t);
+  if (q.dev) wear({ ...q.dev, t: q.t, ix, def: d });
+  if (q.line) { S.iv = true; K.iv.visible = true; }
+  if (q.ster) { S.done.ster = true; score('ster', maxOf('ster') - (S.lost.ster || 0)); }
+  if (q.sed) S.sed = .01; if (q.wake) { S.sed = 0; }
+  if (q.hr) S.hrx += q.hr;
+  if (q.round) startRound({ salb: q.round.salb }, 'mdi');
+  beep(cost ? 170 : 660, cost ? .4 : .12); const pre = q.sed ? [LINES.sed] : q.line ? [LINES.iv] : []; tell(q.t, q.m + cost, cost ? false : pre); if (cost) info(q.t, [q.m, cost.trim()], 'Tiếp tục xử trí', null, null, pre);
+}
+function wear(dev) { S.dev = dev; dress(); hiss(.8); }
+function dress() { const id = !S.nebOn && S.dev?.id; K.can.visible = id === 'cannula' || id === 'hfnc'; K.o2.visible = !!id && !K.can.visible; K.bag.visible = id === 'nrb'; K.adp.visible = id === 'venturi'; K.neb.visible = S.nebOn; }
+
+// khí dung
+const cupText = c => [c.salb && `salbutamol ${num(c.salb)} mg`, c.ipra && `ipratropium ${c.ipra} mcg`, c.bude && `budesonid ${num(c.bude)} mg`].filter(Boolean).join(', ') || 'trống';
+function nebPanel() {
+  const t = S.hold;
+  if (t) {
+    if (t.def.to !== 'neb') return info('Không dùng với máy khí dung', [`${NAME(t.def)} không bỏ vào bầu khí dung. Chọn trẻ để dùng.`], 'Quay lại');
+    if (S.wait) return info('Đang chờ đáp ứng', ['Chọn đồng hồ trên tường để tới lần đánh giá sau, rồi pha lượt tiếp theo.'], 'Quay lại');
+    return setup(t.def, NAME(t.def), `Trong bầu hiện có: ${cupText(S.cup)}. Có thể bỏ thêm thuốc khác trước khi chạy máy.`, 'Bỏ vào bầu', v => { S.cup[t.def.id] = v.d; mark(t.def.id); putBack(true); beep(660, .1); tell('Bầu khí dung', `Đang có ${cupText(S.cup)}. Chọn máy khí dung để chạy hoặc lấy thêm thuốc.`, false); speak(N('Đã bỏ thuốc vào bầu khí dung.')); });
+  }
+  if (S.wait) return info('Máy khí dung', [S.nebOn ? 'Máy đang chạy. Chọn đồng hồ trên tường để tới lần đánh giá sau.' : 'Đang chờ đáp ứng của lượt vừa rồi.'], 'Quay lại');
+  openModal((p, g, W, H) => {
+    frame(p, g, W, H, 'Máy khí dung'); let y = p.text('Trong bầu: ' + cupText(S.cup), 48, 176, W - 96, 38, { b: true }) + 10;
+    y = p.text('Khí nguồn', 48, y + 26, W - 96, 32) - 6; const w = (W - 116) / 2; for (const [i, k, n] of [[0, 'oxy', 'Oxy tường 6–8 L/phút'], [1, 'air', 'Khí nén của máy']]) p.button(48 + i * (w + 20), y, w, (S.gas === k ? '✓ ' : '') + n, () => { S.gas = k; beep(560, .04); modal.draw(); }, { alt: S.gas !== k });
+    y += 104; if (S.lastCup && !Object.keys(S.cup).length) y = p.button(48, y, W - 96, 'Pha lại như lần trước: ' + cupText(S.lastCup), () => { S.cup = { ...S.lastCup }; modal.draw(); }, { alt: true }) + 14;
+    if (!Object.keys(S.cup).length) p.text('Bầu đang trống. Lấy thuốc khí dung ở ngăn 2 rồi chọn máy này.', 48, y + 36, W - 96, 32, { c: '#a32c1a' }); else p.button(48, y, W - 96, 'Đổ bỏ thuốc trong bầu', () => { S.cup = {}; modal.draw(); }, { alt: true });
+    p.button(48, H - 126, 720, 'Đeo mask, chạy máy', runNeb); p.button(792, H - 126, W - 840, 'Quay lại', closeModal, { alt: true });
+  }, 'Máy khí dung. Trong bầu: ' + cupText(S.cup));
+}
+function runNeb() {
+  if (!Object.keys(S.cup).length) return beep(180, .2);
+  const r = cupCheck(S.cup, S.gas); if (r.stop) { beep(180, .25); return info('Chưa chạy máy', r.m, 'Quay lại', nebPanel); }
+  closeModal(); score('neb', r.pts); S.lastCup = { ...S.cup }; if (S.cup.salb > 5) S.hrx += 14; hiss(2.5); startRound(S.cup, S.gas); S.cup = {};
+  const end = 'Chọn đồng hồ trên tường để tới lần đánh giá sau.', ti = `Khí dung lần ${S.rounds}`; tell(ti, (r.m.length ? r.m.join(' ') : r.good) + ' ' + end, false);
+  if (r.m.length) info(ti + ': cần chỉnh', [...r.m, 'Lượt này vẫn chạy. ' + end], 'Đã hiểu'); else speak(N(ti, r.good, end));
+}
+function startRound(cup, gas) { S.rounds++; S.wait = true; S.nebT = S.t; S.nebOn = gas !== 'mdi'; S.next = S.sev * (cup.salb < 2.5 ? .9 : cup.ipra === 250 ? .72 : .8) * (S.done.ster ? .97 : 1); if (gas === 'mdi') { score('neb', 7); } mark(gas === 'mdi' ? 'mdi' : 'neb'); T('neb').label.done = false; T('neb').label.draw(); dress(); }
 
 /* ---------- hành động ---------- */
-const flash = (o, s = 3) => { o.visible = true; S.show.hold = [o, s]; };
 function act(id) {
   if (!S.on || modal.mesh.visible) return;
-  audio();
-  const first = !S.done[id];
-  if (HARM[id] && id !== 'hx1') {
-    if (id in S.pen) return info('Đã làm rồi', [HARM[id][2]], 'Tiếp tục');
-    S.pen[id] = HARM[id][0]; mark(id); if (id === 'mida') { S.sed = 26; } beep(160, .4);
-    S.find = [HARM[id][1], HARM[id][2]]; drawBoard(); drawTag(); $('hint').textContent = S.find.join('. '); return info(HARM[id][1], [HARM[id][2], `Trừ ${HARM[id][0]} điểm.`], 'Tiếp tục xử trí');
-  }
-  if (id === 'clock') {
-    if (S.neb) return jump();
-    return info('Chưa thể rời trẻ', [S.nebs >= 3 ? 'Đã đủ 3 lần khí dung.' : 'Trẻ chưa được khí dung ở lượt này. Hãy cho thuốc giãn phế quản trước, sau đó dùng đồng hồ để chuyển tới lần đánh giá kế tiếp.'], 'Quay lại');
-  }
-  if (id === 'o2') {
-    if (S.o2) return found('o2');
-    S.o2 = true; S.o2At = S.t; score('o2', S.t <= O2_FAST ? 15 : S.t <= O2_OK ? 10 : 5); mark('o2'); if (!S.neb) K.o2.visible = true; hiss(.8); beep(660, .12); return found('o2');
-  }
-  if (id === 'neb') {
-    if (S.neb) return found('neb', S.nebs);
-    const give = () => { S.nebs++; S.neb = true; S.nebT = S.t; mark('neb'); K.o2.visible = false; K.neb.visible = true; hiss(2.5); beep(660, .12); found('neb', S.nebs); };
-    return S.nebs ? give() : ask('neb', give);
-  }
-  if (id === 'ster') { if (!first) return found('ster'); return ask('ster', () => { mark('ster'); beep(660, .12); found('ster'); }); }
-  if (id === 'hx' && first && !S.o2 && !S.neb) S.pen.hx1 = HARM.hx1[0];
-  if (id === 'spo2') { K.probe.visible = K.leads.visible = true; }
-  if (id === 'B') wheeze();
-  mark(id); score(id, maxOf(id)); if (first) beep(660, .12); found(id, view());
+  audio(); const t = T(id), first = !S.done[id];
+  if (t.opens) return toggle(t.opens);
+  if (t.def) return S.hold === t ? putBack() : take(t);
+  if (id === 'neb') return nebPanel();
+  if (S.hold && (id === 'kid' || id === 'A')) return S.hold.def.to === 'neb' ? info('Thuốc này dùng qua máy khí dung', [`Chọn máy khí dung trên xe để bỏ ${NAME(S.hold.def).toLowerCase()} vào bầu.`], 'Quay lại') : apply(S.hold);
+  if (id === 'kid') return tell('Chưa cầm vật nào', 'Mở tủ dụng cụ hoặc ngăn thuốc, chọn một vật rồi chọn trẻ.');
+  if (id === 'flow') { const d = S.dev; if (!d) return info('Chưa có dụng cụ oxy', ['Lấy dụng cụ thở oxy trong tủ kính trước, sau đó chỉnh lưu lượng tại đây.'], 'Quay lại'); return setup(d.def, 'Chỉnh ' + NAME(d.def).toLowerCase(), `SpO2 hiện tại ${Math.round(S.v.spo2)}%. Mục tiêu 94–98%.`, 'Áp dụng', (v, ix) => { const q = d.def.use(v, S); wear({ ...q.dev, t: q.t, ix, def: d.def }); tell(q.t, q.m); }, [...d.ix]); }
+  if (id === 'clock') return S.wait ? jump() : info('Chưa thể rời trẻ', ['Trẻ chưa được giãn phế quản ở lượt này. Cho thuốc trước, sau đó dùng đồng hồ để tới lần đánh giá kế tiếp.'], 'Quay lại');
+  if (id === 'hx') return history();
+  if (id === 'spo2') K.probe.visible = K.leads.visible = true;
+  if (id === 'B') return stetho();
+  if (id === 'C') listen({ site: SITES[4], on: 'x', secs: 5 });
+  mark(id); score(id, maxOf(id)); if (first) beep(660, .12); found(id, view(), LINES[id] ? [LINES[id]] : []);
 }
+// hỏi bệnh sử: chọn câu hỏi, mẹ trả lời bằng giọng nói
+function history() {
+  if (!S.done.hx && fio2() <= .21) S.pen.hx1 = HX_EARLY; S.asked ??= new Set(); let now = -1;
+  openModal((p, g, W, H) => {
+    frame(p, g, W, H, 'Hỏi mẹ'); const cut = portrait(p, g, W, 'mom'); let y = 132;
+    HX.forEach(([q], i) => { y = p.button(48, y, W - 96 - cut, (S.asked.has(i) ? '✓ ' : '') + q, () => { now = i; S.asked.add(i); if (S.asked.size >= HX_MIN) { score('hx', maxOf('hx')); mark('hx'); } modal.draw(); live(HX[i][1]); speak([['m', HX[i][1]]]); }, { px: 27, alt: now !== i }) + 10; });
+    if (now >= 0) p.text('“' + HX[now][1] + '”', 48, y + 44, W - 96, 34, { b: true, c: C.deep }); else p.text(`Chọn câu để hỏi. Hỏi ít nhất ${HX_MIN} câu.`, 48, y + 44, W - 96, 32, { c: '#35615c' });
+    p.button(48, H - 104, W - 96, 'Hỏi xong', () => { closeModal(); if (S.done.hx) found('hx', view(), []); else tell('Bệnh sử chưa đủ', `Mới hỏi ${S.asked.size} câu. Chọn mẹ để hỏi tiếp.`, false); });
+  }, 'Hỏi mẹ. ' + HX.map((q, i) => `${i + 1}. ${q[0]}`).join(' ')); hush();
+}
+// nghe phổi, nghe tim theo vị trí
+function stetho() {
+  S.heard ??= new Set(); let at = null, on = 'all'; hush(); const play = () => at && listen({ site: at, on });
+  openModal((p, g, W, H) => {
+    frame(p, g, W, H, 'Ống nghe'); const bx = 40, by = 124, bw = 600, bh = 690; p.rr(bx, by, bw, bh, 18, '#eef4f2');
+    g.fillStyle = '#f3cdb0'; g.beginPath(); g.moveTo(bx + 235, by); g.lineTo(bx + 365, by); g.lineTo(bx + 372, by + 62); g.bezierCurveTo(bx + 430, by + 84, bx + 520, by + 90, bx + 548, by + 150); g.lineTo(bx + 560, by + 330); g.lineTo(bx + 496, by + 330); g.lineTo(bx + 486, by + 240); g.bezierCurveTo(bx + 470, by + 420, bx + 484, by + 560, bx + 476, by + bh); g.lineTo(bx + 124, by + bh); g.bezierCurveTo(bx + 116, by + 560, bx + 130, by + 420, bx + 114, by + 240); g.lineTo(bx + 104, by + 330); g.lineTo(bx + 40, by + 330); g.lineTo(bx + 52, by + 150); g.bezierCurveTo(bx + 80, by + 90, bx + 170, by + 84, bx + 228, by + 62); g.closePath(); g.fill();
+    g.fillStyle = '#e9b99b'; for (const s of [-1, 1]) { g.beginPath(); const cx = bx + 300 + s * 98; g.ellipse(cx, by + 330, 74, 190, -s * .1, 0, 7); g.globalAlpha = .55; g.fill(); g.globalAlpha = 1; }
+    for (const q of SITES) { const x = bx + q.x * bw, y = by + q.y * bh, i = p.buttons.length, sel = at === q, hv = p.hover === i; g.beginPath(); g.arc(x, y, 40, 0, 7); g.fillStyle = sel ? C.coral : hv ? C.sun : S.heard.has(q.id) ? C.teal : C.white; g.fill(); g.lineWidth = 5; g.strokeStyle = C.deep; g.stroke(); p.font(22, true); g.fillStyle = C.ink; g.textAlign = 'center'; g.fillText(q.id === 'tim' ? 'Tim' : S.heard.has(q.id) ? '✓' : '', x, y + 8); g.textAlign = 'left'; p.buttons.push({ x: x - 44, y: y - 44, w: 88, h: 88, cb: () => { audio(); at = q; S.heard.add(q.id); play(); modal.draw(); } }); }
+    p.font(24, true); g.fillStyle = '#35615c'; g.fillText('Phải của trẻ', bx + 16, by + bh - 20); g.textAlign = 'right'; g.fillText('Trái của trẻ', bx + bw - 16, by + bh - 20); g.textAlign = 'left';
+    const x = 676, w = W - x - 40; let y = p.text(at ? at.n : 'Chọn vị trí đặt ống nghe', x, 168, w, 38, { b: true, c: C.deep });
+    y = p.text(`Nhịp thở ${Math.round(S.v.rr)}, tim ${Math.round(S.v.hr)} lần/phút`, x, y, w, 30) + 20;
+    y = p.text('Tách tiếng để nhận biết', x, y + 14, w, 28, { c: '#35615c' }) - 10;
+    for (const [k, n] of [['all', 'Nghe đầy đủ'], ['w', 'Chỉ ran rít'], ['g', 'Chỉ ran ngáy']]) y = p.button(x, y, w, (on === k ? '✓ ' : '') + n, () => { audio(); on = k; play(); modal.draw(); }, { alt: on !== k }) + 12;
+    p.text({ all: 'Trên trẻ này hai loại ran có cùng lúc.', w: 'Ran rít: âm cao như tiếng huýt, rõ ở thì thở ra, do đường thở nhỏ hẹp.', g: 'Ran ngáy: âm trầm, rung như tiếng ngáy, do dịch nhầy ở đường thở lớn, có thể đổi sau khi ho.' }[on], x, y + 34, w, 28);
+    p.button(48, H - 110, W - 96, 'Nghe xong, ghi kết quả', () => { listen(null); const h = S.heard, ok = (h.has('pd') || h.has('pb')) && (h.has('td') || h.has('tb')); if (!ok) { beep(180, .2); closeModal(); return tell('Nghe phổi chưa đủ', 'Cần nghe cả phổi phải và phổi trái để so sánh hai bên.'); } closeModal(); mark('B'); score('B', maxOf('B')); beep(660, .12); found('B', view()); });
+  }, 'Ống nghe. ' + SITES.map((q, i) => `${i + 1}. ${q.n}`).join(', '));
+}
+
 const fade = mk(camera, new THREE.SphereGeometry(.3, 16, 10), new THREE.MeshBasicMaterial({ color: '#062a2d', side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false }));
 fade.renderOrder = 20; fade.visible = false; scene.updateMatrixWorld();
 let fx = null;
 function jump() {
   S.on = false; fx = { t: 0, mid: false, cb() {
-    S.t = S.nebT + 1200; S.sev = [1, .72, .5, .34][S.nebs]; S.worse = 0; S.sed = 0; S.neb = false; K.neb.visible = false; K.o2.visible = S.o2;
-    Object.assign(S.v, goal()); found('B', view());
+    S.t = S.nebT + 1200; S.sev = S.next; S.worse = 0; S.wait = false; S.nebOn = false; dress(); Object.assign(S.v, goal()); found('B', view(), false);
   }, end() {
-    S.on = true; drawBoard(); const v = view(), k = S.nebs, t = [`SpO2 ${Math.round(v.spo2)}% ${S.o2 ? 'với oxy' : 'khi ngừng khí nguồn, chưa thở oxy'}, nhịp thở ${Math.round(v.rr)}, tim ${Math.round(v.hr)} lần/phút.`, FIND.B(v)[1]];
-    if (k < 3) { t.push('Trẻ còn co kéo, chưa đạt đáp ứng mong muốn. Bạn làm gì tiếp?'); info(`Đánh giá lại, phút ${k * 20} điều trị`, t, 'Tiếp tục xử trí'); }
-    else { score('neb3', 5); info('Đánh giá lại sau 3 lần khí dung', [...t, 'Trẻ nói được câu ngắn, đòi uống nước.'], 'Chọn hướng xử trí', () => ask('dispo', finish)); }
+    S.on = true; drawBoard(); const v = view(), k = S.rounds, t = [`SpO2 ${Math.round(v.spo2)}% ${S.dev ? 'với ' + S.dev.t.toLowerCase() : 'khi hết khí nguồn, chưa có dụng cụ oxy'}, nhịp thở ${Math.round(v.rr)}, tim ${Math.round(v.hr)} lần/phút.`, FIND.B(v)[1]];
+    if (k < 3) { t.push('Trẻ còn co kéo, chưa đạt đáp ứng mong muốn. Bạn làm gì tiếp?'); info(`Đánh giá lại, phút ${k * 20} điều trị`, t, 'Tiếp tục xử trí', null, null, [LINES['r' + k]]); }
+    else { score('neb3', 5); info('Đánh giá lại sau 3 lần giãn phế quản', [...t, S.sev < .5 ? 'Trẻ nói được câu ngắn, đòi uống nước.' : 'Trẻ còn mệt, nói câu ngắn ngắt quãng.'], 'Chọn hướng xử trí', () => ask('dispo', finish), null, S.sev < .5 ? [LINES.r3] : []); }
   } };
 }
 function askEnd() { openModal((p, g, W, H) => { frame(p, g, W, H, 'Kết thúc ca ngay?'); p.text('Những việc chưa làm sẽ không có điểm.', 48, 180, W - 96, 36); p.button(48, 270, W - 96, 'Kết thúc và xem điểm', finish); p.button(48, 370, W - 96, 'Tiếp tục xử trí', closeModal, { alt: true }); }, 'Kết thúc ca ngay?'); }
-const total = () => clamp(POINTS.reduce((a, p) => a + (S.pts[p[0]] || 0), 0) - Object.values(S.pen).reduce((a, b) => a + b, 0), 0, 100);
+const total = () => clamp(POINTS.reduce((a, p) => a + (S.pts[p[0]] || 0), 0) - Object.values(S.pen).reduce((a, b) => a + b[0], 0), 0, 100);
 function finish() {
-  S.on = false; S.over = true; drawBoard(); const T = total();
+  if (S.hold) putBack(true); S.on = false; S.over = true; drawBoard(); const sum = total();
   openModal((p, g, W, H) => {
-    frame(p, g, W, H, 'Kết quả'); p.font(60, true); g.textAlign = 'right'; g.fillStyle = C.sun; g.fillText(T + '/100', W - 48, 76); g.textAlign = 'left';
+    frame(p, g, W, H, 'Kết quả'); p.font(60, true); g.textAlign = 'right'; g.fillStyle = C.sun; g.fillText(sum + '/100', W - 48, 76); g.textAlign = 'left';
     const half = 7, cw = (W - 130) / 2;
-    POINTS.forEach(([id, t, m], i) => { const x = i < half ? 48 : 82 + cw, y = 164 + (i % half) * 56, v = S.pts[id] || 0; p.font(28, false); g.fillStyle = v ? C.ink : '#a32c1a'; g.fillText(t, x, y); p.font(28, true); g.textAlign = 'right'; g.fillText(`${v}/${m}`, x + cw, y); g.textAlign = 'left'; g.fillStyle = C.line; g.fillRect(x, y + 14, cw, 2); });
-    let y = 590; y = p.text(S.o2At || S.o2 ? `Thời gian tới khi có oxy: ${mmss(S.o2At)}` : 'Trẻ không được cho oxy.', 48, y, W - 96, 30, { b: true, c: C.deep }) + 4;
-    const pen = Object.entries(S.pen).map(([k, v]) => `${HARM[k][1]} (−${v})`); p.text(pen.length ? 'Điểm trừ: ' + pen.join(', ') + '.' : 'Không có can thiệp bị trừ điểm.', 48, y, W - 96, 28, { c: pen.length ? '#a32c1a' : C.ink });
-    p.button(48, H - 122, 590, 'Xem phân tích ca', learn); p.button(662, H - 122, W - 710, 'Làm lại từ đầu', restart, { alt: true });
-  }, `Kết quả ${T} trên 100 điểm.`);
+    POINTS.forEach(([id, t, m], i) => { const x = i < half ? 48 : 82 + cw, y = 160 + (i % half) * 54, v = S.pts[id] || 0; p.font(28, false); g.fillStyle = v ? C.ink : '#a32c1a'; g.fillText(t, x, y); p.font(28, true); g.textAlign = 'right'; g.fillText(`${v}/${m}`, x + cw, y); g.textAlign = 'left'; g.fillStyle = C.line; g.fillRect(x, y + 14, cw, 2); });
+    const y = p.text('o2' in S.pts ? `Đủ oxy để đạt SpO2 94% sau: ${mmss(S.o2At)}` : 'SpO2 chưa bao giờ được đưa lên mức 94%.', 48, 568, W - 96, 30, { b: true, c: C.deep }) + 2;
+    const pen = Object.values(S.pen).map(([n, w]) => `${w} (−${n})`), tx = pen.length ? 'Điểm trừ: ' + pen.join(', ') + '.' : 'Không có can thiệp bị trừ điểm.'; p.text(tx, 48, y, W - 96, tx.length > 260 ? 22 : 27, { c: pen.length ? '#a32c1a' : C.ink });
+    p.button(48, H - 104, 590, 'Xem phân tích ca', learn, { px: 28 }); p.button(662, H - 104, W - 710, 'Làm lại từ đầu', restart, { px: 28, alt: true });
+  }, `Kết quả ${sum} trên 100 điểm.`); speak(N(`Kết quả ${sum} trên 100 điểm.`));
 }
-function learn() { openModal((p, g, W, H) => { frame(p, g, W, H, 'Phân tích ca'); let y = 158; for (const [h, t] of LEARN) { y = p.text(h, 48, y, W - 96, 30, { b: true, c: '#b23a28' }); y = p.text(t, 48, y - 2, W - 96, 27) + 12; } p.text(SOURCES, 48, y + 4, W - 96, 21, { c: '#4d6d69' }); p.button(48, H - 104, 590, 'Quay lại bảng điểm', finish, { px: 28, alt: true }); p.button(662, H - 104, W - 710, 'Làm lại từ đầu', restart, { px: 28 }); }, LEARN.flat().join('. ')); }
+function learn() { openModal((p, g, W, H) => { frame(p, g, W, H, 'Phân tích ca'); let y = 156; for (const [h, t] of LEARN) { y = p.text(h, 48, y, W - 96, 30, { b: true, c: '#b23a28' }); y = p.text(t, 48, y - 2, W - 96, 26) + 12; } p.text(SOURCES, 48, y + 2, W - 96, 20, { c: '#4d6d69' }); p.button(48, H - 96, 590, 'Quay lại bảng điểm', finish, { px: 28, alt: true }); p.button(662, H - 96, W - 710, 'Làm lại từ đầu', restart, { px: 28 }); }, LEARN.flat().join('. ')); speak(N(...LEARN.flat())); }
 function restart() {
-  S = fresh(); $('hint').textContent = 'Kéo để nhìn quanh, bấm vào vật có nhãn để dùng'; drawTag(); for (const t of targets) { t.label.done = false; t.label.draw(); } for (const k of ['o2', 'neb', 'probe', 'leads']) K[k].visible = false; fx = null; fade.visible = false; closeModal(); drawBoard();
-  openModal((p, g, W, H) => { frame(p, g, W, H, BRIEF.title); let y = 180; for (const t of BRIEF.text) y = p.text(t, 48, y, W - 96, 42) + 26; p.button(48, H - 130, W - 96, BRIEF.go, () => { closeModal(); S.on = true; drawBoard(); audio(); }); }, BRIEF.title + '. ' + BRIEF.text.join(' '));
+  listen(null); if (S?.hold) putBack(true); S = fresh(); aimLabels(); for (const b of boxes) setOpen(b, false); goTo(0, renderer.xr.isPresenting ? 0 : .95, 0, -1.7);
+  $('hint').textContent = 'Kéo để nhìn quanh, bấm vật có nhãn để dùng, bấm sàn để di chuyển'; drawTag(); for (const t of targets) { t.label.done = false; t.label.draw(); } for (const k of ['probe', 'leads', 'iv']) K[k].visible = false; dress(); fx = null; fade.visible = false; closeModal(); drawBoard();
+  openModal((p, g, W, H) => { frame(p, g, W, H, BRIEF.title); const cut = portrait(p, g, W, 'kid'); let y = 178; for (const t of BRIEF.text) y = p.text(t, 48, y, W - 96 - cut, 37) + 22; p.button(48, H - 126, W - 96, BRIEF.go, () => { closeModal(); S.on = true; drawBoard(); audio(); speak([LINES.start]); }); }, BRIEF.title + '. ' + BRIEF.text.join(' ')); speak(N(BRIEF.title, ...BRIEF.text));
 }
 
 /* ---------- âm thanh ---------- */
@@ -366,7 +530,45 @@ function beep(f, d = .07, v = .06) { if (!AC) return; const o = AC.createOscilla
 let noiseBuf;
 function noise(d, f, q, env) { if (!AC) return; if (!noiseBuf) { noiseBuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const a = noiseBuf.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; } const s = AC.createBufferSource(), b = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = noiseBuf; s.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; env(g.gain, AC.currentTime); s.connect(b).connect(g).connect(master); s.start(); s.stop(AC.currentTime + d); }
 const hiss = d => noise(d, 4200, .6, (g, t) => { g.setValueAtTime(0, t); g.linearRampToValueAtTime(.07, t + .15); g.linearRampToValueAtTime(0, t + d); });
-function wheeze() { if (!AC) return; const T = 60 / S.v.rr; for (let i = 0; i < 4; i++) { const t0 = AC.currentTime + i * T; for (const [f, v] of [[410, .035], [545, .02], [690, .012]]) { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t0 + T * .35); o.frequency.linearRampToValueAtTime(f * .86, t0 + T * .97); g.gain.setValueAtTime(0, t0); g.gain.setValueAtTime(0, t0 + T * .35); g.gain.linearRampToValueAtTime(v * (.35 + S.sev), t0 + T * .5); g.gain.linearRampToValueAtTime(0, t0 + T * .97); o.connect(g).connect(master); o.start(t0); o.stop(t0 + T); } } noise(T * 4, 500, .8, (g, t) => { g.setValueAtTime(0, t); for (let i = 0; i < 4; i++) { g.linearRampToValueAtTime(.05, t + i * T + T * .2); g.linearRampToValueAtTime(.01, t + i * T + T * .36); g.linearRampToValueAtTime(.03, t + i * T + T * .7); g.linearRampToValueAtTime(0, t + i * T + T * .99); } }); }
+
+/* ---------- giọng đọc: một tệp chung, giải mã từng câu khi cần ---------- */
+let IDX = null, PACK = null, voiceOn = true, vq = [], vsrc = null, vtok = 0; const vbuf = new Map(), missing = new Set();
+const loadVoice = () => IDX ??= Promise.all([fetch('audio/voice.json').then(r => r.json()), fetch('audio/voice.mp3').then(r => r.arrayBuffer())]).then(([i, p]) => { PACK = p; return i; }).catch(() => null);
+const pieces = (idx, who, text) => { const k = who + '|' + text.trim(); if (idx[k]) return [k]; return text.split(/(\d+)/).map(x => x.trim()).filter(x => /[\p{L}\d%]/u.test(x)).map(x => who + '|' + x.replace(/^[.,\s]+/, '')).filter(k2 => { if (idx[k2]) return true; missing.add(k2); return false; }); };
+function hush() { vtok++; vq = []; try { vsrc?.stop(); } catch { } vsrc = null; }
+async function speak(list) {
+  hush(); if (!voiceOn || muted || !AC) return; const me = vtok, idx = await loadVoice(); if (!idx || me !== vtok) return;
+  vq = list.filter(x => x && x[1]).flatMap(([w, t]) => [...pieces(idx, w, t), null]);
+  const next = async () => { if (me !== vtok) return; const k = vq.shift(); if (k === undefined) { vsrc = null; return; } if (k === null) return setTimeout(next, 260);
+    let b = vbuf.get(k); if (!b) { const [o, n] = idx[k]; try { b = await AC.decodeAudioData(PACK.slice(o, o + n)); } catch { return next(); } if (vbuf.size > 60) vbuf.clear(); vbuf.set(k, b); }
+    if (me !== vtok) return; vsrc = AC.createBufferSource(); vsrc.buffer = b; const g = AC.createGain(); g.gain.value = 1; vsrc.connect(g).connect(master); vsrc.onended = next; vsrc.start(); };
+  next();
+}
+const N = (...t) => t.map(x => ['n', x]);
+
+/* ---------- ống nghe: ran rít, ran ngáy, phế âm, tiếng tim chạy theo nhịp thở và nhịp tim của ca ---------- */
+let ear = null, earG = null;
+function listen(o) { if (!AC) return; if (earG) { const g = earG; g.gain.setTargetAtTime(0, AC.currentTime, .05); setTimeout(() => g.disconnect(), 500); } ear = o; earG = null; if (!o) return; earG = AC.createGain(); earG.gain.value = 0; earG.gain.setTargetAtTime(1.25, AC.currentTime, .08); earG.connect(master); o.b = o.h = AC.currentTime + .12; o.stop = o.secs ? AC.currentTime + o.secs : 0; }
+function env(p, pts) { p.setValueAtTime(0, pts[0][0]); for (const [t, v] of pts) p.linearRampToValueAtTime(v, t); }
+function tone(type, f, t, d, gain, dest, end = f) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(end, t + d); env(g.gain, gain); o.connect(g).connect(dest); o.start(t); o.stop(t + d + .02); return o; }
+function hush1(t, d, f, q, pts) { if (!noiseBuf) noise(.01, 500, 1, g => g.setValueAtTime(0, AC.currentTime)); const s = AC.createBufferSource(), b = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = noiseBuf; s.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; env(g.gain, pts); s.connect(b).connect(g).connect(earG); s.start(t, Math.random()); s.stop(t + d + .02); }
+function wz(t, d, v) { const f = 380 + Math.random() * 110; for (const [m, a] of [[1, .095], [1.27, .062], [1.52, .042], [2.02, .022]]) { const o = tone(m > 1.4 ? 'sine' : 'triangle', f * m * (1 + Math.random() * .03), t, d, [[t, 0], [t + d * .22, a * v], [t + d * .7, a * v * .85], [t + d, 0]], earG, f * m * .84), l = AC.createOscillator(), lg = AC.createGain(); l.frequency.value = 5.5; lg.gain.value = f * .012; l.connect(lg).connect(o.frequency); l.start(t); l.stop(t + d); } }
+function rg(t, d, v) { // ran ngáy: âm trầm, rung như tiếng ngáy
+  const lp = AC.createBiquadFilter(), pk = AC.createBiquadFilter(), am = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain(), f = 92 + Math.random() * 26;
+  lp.type = 'lowpass'; lp.frequency.value = 520; pk.type = 'peaking'; pk.frequency.value = 230; pk.Q.value = 2.2; pk.gain.value = 9; am.gain.value = .55; lfo.type = 'sawtooth'; lfo.frequency.setValueAtTime(31 + Math.random() * 6, t); lfo.frequency.linearRampToValueAtTime(23, t + d); lg.gain.value = .45; lfo.connect(lg).connect(am.gain); lp.connect(pk).connect(am).connect(earG); lfo.start(t); lfo.stop(t + d);
+  tone('sawtooth', f, t, d, [[t, 0], [t + d * .15, .15 * v], [t + d * .6, .12 * v], [t + d, 0]], lp, f * .82); tone('sawtooth', f * 1.51, t, d, [[t, 0], [t + d * .2, .05 * v], [t + d, 0]], lp, f * 1.2);
+}
+function breath(t, T, s, on) {
+  const e = S.sev, i = T * .36, x = T * .6, p = s.p * (.5 + .5 * (1 - e)); hush1(t, i, 420, .7, [[t, 0], [t + i * .5, .1 * p], [t + i, .01]]); hush1(t + i, x, 300, .7, [[t + i, 0], [t + i + x * .2, .06 * p], [t + i + x, 0]]);
+  if (on !== 'g') { wz(t + i * 1.02, x * .95, s.w * (.35 + .75 * e)); if (e > .8) wz(t + i * .25, i * .7, s.w * .5); }
+  if (on !== 'w') { rg(t + i, x * .62, s.g * (.12 + e)); if (e > .6) rg(t + i * .1, i * .75, s.g * .55 * e); }
+}
+function lubdub(t, T, v) { const s = Math.min(.3, T * .43); tone('sine', 62, t, .11, [[t, 0], [t + .012, .55 * v], [t + .1, 0]], earG, 44); tone('triangle', 128, t, .08, [[t, 0], [t + .01, .2 * v], [t + .07, 0]], earG, 92); const u = t + s; tone('sine', 84, u, .075, [[u, 0], [u + .008, .4 * v], [u + .065, 0]], earG, 66); tone('triangle', 176, u, .055, [[u, 0], [u + .007, .17 * v], [u + .05, 0]], earG, 140); }
+function earTick() {
+  if (!ear || !earG) return; const now = AC.currentTime; if (ear.stop && now > ear.stop) return listen(null); if (now > ear.b + 3) ear.b = ear.h = now + .1;
+  while (ear.b < now + .35) { const T = 60 / S.v.rr; if (ear.site.p) breath(ear.b, T, ear.site, ear.on); ear.b += T; }
+  while (ear.h < now + .35) { const T = 60 / S.v.hr; if (ear.site.h) lubdub(ear.h, T, ear.site.h); ear.h += T; }
+}
 
 /* ---------- monitor ---------- */
 const buf = { e: new Float32Array(300), p: new Float32Array(300), r: new Float32Array(300) }; let bi = 0, hp = 0, rp = 0, monAcc = 0;
@@ -375,7 +577,7 @@ function stepWaves(dt) {
   const v = S.v, n = 6;
   for (let i = 0; i < n; i++) {
     const d = dt / n; hp += d * v.hr / 60; rp += d * v.rr / 60;
-    if (hp >= 1) { hp -= 1; if (S.on && S.done.spo2) beep(420 + (v.spo2 - 70) * 14, .06, .03); }
+    if (hp >= 1) { hp -= 1; if (S.on && S.done.spo2 && !ear) beep(420 + (v.spo2 - 70) * 14, .06, .03); }
     bi = (bi + 1) % 300;
     buf.e[bi] = .12 * gau(hp, .16, .025) - .14 * gau(hp, .27, .01) + gau(hp, .3, .012) - .26 * gau(hp, .335, .012) + .25 * gau(hp, .58, .05);
     buf.p[bi] = gau(hp, .45, .09) + .35 * gau(hp, .68, .07); buf.r[bi] = .5 + .5 * Math.sin(rp * Math.PI * 2);
@@ -393,18 +595,19 @@ function drawMon() {
       if (k === 'p' && low && on) { g.fillStyle = '#8f1f12'; g.fillRect(488, y, W - 496, 128); }
       p.font(24); g.fillStyle = k === 'p' && low && on ? '#fff' : c; g.fillText(l, 500, y + 30); p.font(82, true); g.fillText(n + (k === 'p' ? '%' : ''), 496, y + 110);
     }
-    p.font(24); g.fillStyle = '#9fc2bd'; g.fillText('HA 98/62' + (S.o2 || S.neb ? '   Đang thở oxy' : '   Khí trời'), 16, H - 14);
+    p.font(24); g.fillStyle = '#9fc2bd'; g.fillText('HA 98/62' + ('   ' + (S.nebOn ? 'Đang khí dung' : S.dev ? S.dev.t : 'Khí trời')), 16, H - 14);
   });
 }
 
 /* ---------- tia chọn, tay cầm, bàn tay ---------- */
 const ray = new THREE.Raycaster(); let hot = null, focus = -1;
 const cast = () => { if (modal.mesh.visible) { const h = ray.intersectObject(modal.mesh)[0]; return h ? { panel: modal, i: modal.hit(h.uv), d: h.distance, p: h.point } : null; }
-  if (!S.on) return null; const h = ray.intersectObjects([board.mesh, ...targets.flatMap(t => [t.hit, t.label.mesh])], false)[0]; if (!h) return null;
+  if (!S.on) return null; const h = ray.intersectObjects([board.mesh, floor, ...targets.filter(t => (!t.box || t.box.open) && t.label.mesh.visible).flatMap(t => [t.hit, t.label.mesh])], false)[0]; if (!h) return null;
+  if (h.object === floor) return free(h.point.x, h.point.z) ? { floor: h.point, d: h.distance, p: h.point } : null;
   return h.object === board.mesh ? { panel: board, i: board.hit(h.uv), d: h.distance, p: h.point } : { t: h.object.userData.t, d: h.distance, p: h.point }; };
 function setHot(t) { if (t === hot) return false; if (hot) { hot.label.hot = false; hot.label.draw(); if (!hot.noScale) hot.body.scale.setScalar(1); } hot = t; if (t) { t.label.hot = true; t.label.draw(); if (!t.noScale) t.body.scale.setScalar(1.25); } return !!t; }
-function hover(h) { let c = setHot(h?.t || null); c = modal.setHover(h?.panel === modal ? h.i : -1) || c; c = board.setHover(h?.panel === board ? h.i : -1) || c; return c; }
-function fire(h) { if (!h) return; audio(); if (h.panel) { if (h.panel === modal && performance.now() - modalAt < 350) return; h.panel.buttons[h.i]?.cb(); } else act(h.t.id); }
+function hover(h) { ring.visible = !!h?.floor; if (h?.floor) ring.position.set(h.floor.x, .012, h.floor.z); let c = setHot(h?.t || null); c = modal.setHover(h?.panel === modal ? h.i : -1) || c; c = board.setHover(h?.panel === board ? h.i : -1) || c; return c; }
+function fire(h) { if (!h) return; audio(); if (h.panel) { if (h.panel === modal && performance.now() - modalAt < 350) return; h.panel.buttons[h.i]?.cb(); } else if (h.floor) goTo(h.floor.x, h.floor.z); else act(h.t.id); }
 
 const ctrls = [0, 1].map(i => {
   const c = renderer.xr.getController(i); rig.add(c); c.userData.on = false;
@@ -438,13 +641,14 @@ let yaw = 0, pitch = -.09, drag = null, zoom = 1; const ndc = new THREE.Vector2(
 const pick = e => { ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ndc, camera); return cast(); };
 const playing = () => document.body.classList.contains('play') && !renderer.xr.isPresenting;
 canvas.addEventListener('pointerdown', e => { if (!playing()) return; drag = { x: e.clientX, y: e.clientY, yaw, pitch, m: 0 }; canvas.setPointerCapture(e.pointerId); });
-canvas.addEventListener('pointermove', e => { if (!playing()) return; if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.m = Math.max(drag.m, Math.hypot(dx, dy)); if (drag.m > 7 && !modal.mesh.visible) { const k = camera.fov / 60 * .0032; yaw = clamp(drag.yaw + dx * k, -2.6, 2.6); pitch = clamp(drag.pitch + dy * k, -1.1, .9); } } else { const h = pick(e); hover(h); canvas.classList.toggle('hot', !!(h && (h.t || h.i >= 0))); } });
+canvas.addEventListener('pointermove', e => { if (!playing()) return; if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.m = Math.max(drag.m, Math.hypot(dx, dy)); if (drag.m > 7 && !modal.mesh.visible) { const k = camera.fov / 60 * .0032; yaw = drag.yaw + dx * k; pitch = clamp(drag.pitch + dy * k, -1.1, .9); } } else { const h = pick(e); hover(h); canvas.classList.toggle('hot', !!(h && (h.t || h.floor || h.i >= 0))); } });
 canvas.addEventListener('pointerup', e => { if (!drag) return; const m = drag.m; drag = null; if (m <= 7) fire(pick(e)); });
 canvas.addEventListener('pointercancel', () => { drag = null; });
 canvas.addEventListener('wheel', e => { if (!playing()) return; e.preventDefault(); zoom = clamp(zoom * (1 + e.deltaY * .0008), .45, 1.15); size(); }, { passive: false });
 addEventListener('keydown', e => {
+  if (playing() && !modal.mesh.visible) { const w = { w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] }[e.key.toLowerCase()]; if (w) { const c = Math.cos(yaw), q = Math.sin(yaw), x = here.x + (w[0] * c + w[1] * q) * .22, z = here.z + (w[1] * c - w[0] * q) * .22; if (free(x, z)) goTo(x, z); return; } if (e.key === 'Escape' && S.hold) return putBack(); }
   if (!playing() || document.activeElement?.tagName === 'BUTTON') return; const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-  if (d) { e.preventDefault(); if (modal.mesh.visible) { const n = modal.buttons.length; modal.setHover((modal.hover + d + n) % n); } else if (S.on) { focus = (focus + d + targets.length) % targets.length; const t = targets[focus]; setHot(t); t.label.mesh.getWorldPosition(_v).sub(camera.getWorldPosition(new THREE.Vector3())); yaw = clamp(Math.atan2(-_v.x, -_v.z) * .8, -2.6, 2.6); pitch = clamp(Math.atan2(_v.y, Math.hypot(_v.x, _v.z)) * .6 - .05, -1, .9); live(t.label === clockT.label ? 'Đồng hồ' : t.id); } }
+  if (d) { e.preventDefault(); if (modal.mesh.visible) { const n = modal.buttons.length; modal.setHover((modal.hover + d + n) % n); } else if (S.on) { do focus = (focus + d + targets.length) % targets.length; while ((targets[focus].box && !targets[focus].box.open) || !targets[focus].label.mesh.visible); const t = targets[focus]; setHot(t); t.label.mesh.getWorldPosition(_v).sub(camera.getWorldPosition(new THREE.Vector3())); yaw = Math.atan2(-_v.x, -_v.z); pitch = clamp(Math.atan2(_v.y, Math.hypot(_v.x, _v.z)) * .6 - .05, -1, .9); live(t.label === clockT.label ? 'Đồng hồ' : t.id); } }
   if (e.key === 'Enter') { e.preventDefault(); if (modal.mesh.visible) modal.buttons[Math.max(0, modal.hover)]?.cb(); else if (hot) act(hot.id); }
 });
 
@@ -457,13 +661,14 @@ function size() {
 }
 addEventListener('resize', size);
 const pink = new THREE.Color('#c96a63'), blue = new THREE.Color('#8a7fb0'), lipC = new THREE.Color(); let tPrev = 0, br = 0, sec = -1, blink = 2, lift = 0;
-const desk = () => { rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); camera.position.set(0, 1.62, .95); camera.rotation.set(pitch, yaw, 0); };
+const desk = () => { rig.position.set(here.x, 0, here.z); rig.rotation.set(0, 0, 0); camera.position.set(0, 1.62, 0); camera.rotation.set(pitch, yaw, 0); };
 renderer.setAnimationLoop(ms => {
   const dt = Math.min(.2, (ms - tPrev) / 1000 || 0); tPrev = ms;
-  const run = S.on && !modal.mesh.visible;
+  const run = S.on && !modal.mesh.visible; earTick();
   if (run) {
-    S.t += dt; if (S.sed > 0) S.sed -= dt; if (!(S.o2 || S.neb) || !S.nebs) S.worse = clamp(S.worse + dt / (S.o2 || S.neb ? 400 : 160) * (S.t > 60 ? 1 : 0), 0, 1); else S.worse = Math.max(0, S.worse - dt / 20);
-    if (S.show.hold && (S.show.hold[1] -= dt) < 0) { S.show.hold[0].visible = false; S.show.hold = null; }
+    S.t += dt; if (S.sed > 0) S.sed += dt; const treated = S.rounds > 0, oxy = goalSp(S.sev, 0) >= 92;
+    if (!(oxy && treated)) S.worse = clamp(S.worse + (S.t > 60 ? dt / (oxy ? 400 : 200) : 0), 0, 1); else S.worse = Math.max(0, S.worse - dt / 20);
+    if (!('o2' in S.pts) && fio2() > .21 && goalSp(S.sev, 0) >= 94) { S.o2At = S.t; S.pts.o2 = S.t <= O2_FAST ? 15 : S.t <= O2_OK ? 10 : 5; }
     if (Math.floor(S.t) !== sec) { sec = Math.floor(S.t); drawBoard(); }
   }
   const G = goal(), k = 1 - Math.exp(-dt / 3.5); for (const q in G) S.v[q] += (G[q] - S.v[q]) * k;
@@ -473,10 +678,11 @@ renderer.setAnimationLoop(ms => {
   K.mouth.scale.set(1, .7 + b * .6 * eff, 1); K.lip.color.copy(lipC.copy(pink).lerp(blue, clamp((92 - S.v.spo2) / 13, 0, .9)));
   blink -= dt; if (blink < -.12) blink = 2 + Math.random() * 3; const ey = blink < 0 ? .12 : S.sed > 0 ? .3 : 1; for (const e of K.eyes) e.scale.y = ey;
   K.momHead.rotation.y = -.12 + Math.sin(ms / 1900) * .12;
+  for (const b of boxes) { const k2 = 1 - Math.exp(-dt * 9); b.k += ((b.open ? 1 : 0) - b.k) * k2; b.move(b.k); }
   if (K.neb.visible) for (const m of K.mist) { const p = m.userData.p = (m.userData.p + dt * .55) % 1, a = m.id * 2.4; m.position.set(Math.cos(a) * .05 * p, p * .11 - .01, .055 + Math.sin(a) * .03 * p + p * .02); m.scale.setScalar(.5 + p * 2.2); m.material.opacity = .42 * (1 - p); }
   handM.rotation.z = -S.t / 3600 * Math.PI * 2; handS.rotation.z = -Math.floor(S.t % 60) / 60 * Math.PI * 2;
   stepWaves(dt); if ((monAcc += dt) > .075) { monAcc = 0; drawMon(); }
-  if (fx) { fx.t += dt; fade.visible = true; fade.material.opacity = clamp(fx.t < .9 ? fx.t / .6 : (1.7 - fx.t) / .7, 0, 1); if (!fx.mid && fx.t > .75) { fx.mid = true; fx.cb(); } if (fx.t > 1.7) { fade.visible = false; const e = fx.end; fx = null; e(); } }
+  if (fx) { fx.t += Math.min(dt, .1); fade.visible = true; fade.material.opacity = clamp(fx.t < .9 ? fx.t / .6 : (1.7 - fx.t) / .7, 0, 1); if (!fx.mid && fx.t > .75) { fx.mid = true; fx.cb(); } if (fx.t > 1.7) { fade.visible = false; const e = fx.end; fx = null; e(); } }
   if (renderer.xr.isPresenting) { if (lift && ms > lift) { lift = 0; camera.getWorldPosition(_v); if (_v.y < 1.35) rig.position.y += 1.5 - _v.y; placeModal(); } xrTick(dt); } else camera.rotation.set(pitch, yaw, 0);
   renderer.render(scene, camera);
 });
@@ -485,14 +691,14 @@ renderer.setAnimationLoop(ms => {
 const play = () => { document.body.classList.add('play'); size(); restart(); canvas.focus({ preventScroll: true }); };
 $('flat').onclick = () => { audio(); play(); };
 $('again').onclick = () => { restart(); canvas.focus({ preventScroll: true }); };
-$('snd').onclick = e => { muted = !muted; if (master) master.gain.value = muted ? 0 : 1; e.target.textContent = muted ? 'Bật tiếng' : 'Tắt tiếng'; e.target.setAttribute('aria-pressed', String(!muted)); };
+$('snd').onclick = e => { muted = !muted; if (muted) hush(); if (master) master.gain.value = muted ? 0 : 1; e.target.textContent = muted ? 'Bật tiếng' : 'Tắt tiếng'; e.target.setAttribute('aria-pressed', String(!muted)); };
 async function enter() {
   audio(); $('why').textContent = '';
   try {
     const s = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'hand-tracking'] });
-    const started = document.body.classList.contains('play'); document.body.classList.add('play'); rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0);
-    s.addEventListener('end', () => { setTimeout(() => { desk(); size(); }, 50); });
-    await renderer.xr.setSession(s); if (!started) restart(); lift = performance.now() + 900;
+    const started = document.body.classList.contains('play'); document.body.classList.add('play'); here.x = here.z = 0; rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); face();
+    s.addEventListener('end', () => { setTimeout(() => { yaw = 0; carry(); desk(); size(); }, 50); });
+    await renderer.xr.setSession(s); if (!started) restart(); carry(); lift = performance.now() + 900;
   } catch (err) { document.body.classList.remove('play'); $('why').textContent = 'Kính không mở được chế độ VR (' + err.message + '). Vẫn chạy được trên màn hình.'; }
 }
 $('vr').onclick = $('vr2').onclick = enter;
@@ -501,6 +707,6 @@ $('vr').onclick = $('vr2').onclick = enter;
   $('vr').disabled = !ok; $('vr').textContent = ok ? 'Vào VR' : 'Không thấy kính VR'; $('vr2').hidden = !ok;
   if (!ok) $('why').textContent = 'Trình duyệt này chưa mở được VR. Hãy mở địa chỉ này bằng trình duyệt trong kính, hoặc chạy trên màn hình.';
 })();
-S = fresh(); desk(); size(); face(); drawBoard(); drawTag(); drawMon();
-Promise.all([500, 700].flatMap(w => ['BVP', 'BVPV'].map(f => document.fonts.load(`${w} 30px ${f}`, 'aếộ')))).then(() => { for (const t of targets) t.label.draw(); drawBoard(); drawTag(); if (modal.mesh.visible) modal.draw(); }).catch(() => { });
-window.sim = { get S() { return S; }, act, targets, modal, board, camera, renderer, rig };
+S = fresh(); here.z = .95; desk(); size(); face(); drawBoard(); drawTag(); drawMon();
+Promise.all([500, 700].flatMap(w => ['BVP', 'BVPV'].map(f => document.fonts.load(`${w} 30px ${f}`, 'aếộ')))).then(() => { for (const t of targets) t.label.draw(); signDraw(logoIm); drawBoard(); drawTag(); if (modal.mesh.visible) modal.draw(); }).catch(() => { });
+window.sim = { get S() { return S; }, boxes, goTo, here, missing, listen, speak, get AC() { return AC; }, get vq() { return vq; }, get ear() { return ear; }, get master() { return master; }, get yaw() { return yaw; }, set yaw(v) { yaw = v; }, act, targets, modal, board, camera, renderer, rig };

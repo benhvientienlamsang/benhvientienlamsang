@@ -22,6 +22,7 @@ button.alt{background:#fff;color:#0b4a4f}
 button:disabled{background:#5d8588;color:#d5e3e2;cursor:default}
 button:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}
 #intro{position:fixed;left:0;top:0;bottom:0;width:min(430px,100%);background:#0b4a4f;padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:auto}
+#brand{background:#fff;border-radius:10px;padding:14px 16px;text-align:center}#brand img{display:block;height:84px;margin:0 auto 8px}#brand img[hidden]{display:none}#brand b{color:#0a7d33;font-size:21px;line-height:1.25}
 #intro h1{font-size:34px;line-height:1.12;margin:0;text-wrap:balance}
 #intro p{margin:0;color:#dcebe9}
 #intro .row{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}
@@ -37,17 +38,18 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <body>
 <canvas id="c" tabindex="0" aria-label="Phòng cấp cứu nhi 3D. Dùng phím mũi tên trái phải để chuyển mục, Enter để chọn."></canvas>
 <section id="intro">
+<div id="brand"><img id="logo" alt="Logo DNC" hidden><b id="sign">BỆNH VIỆN TIỀN LÂM SÀNG</b></div>
 <h1>Bé trai 4 tuổi khó thở ở phòng cấp cứu</h1>
 <p>Bạn có vài phút để đánh giá theo ABCDE, cho oxy, chọn thuốc và theo dõi đáp ứng. Cuối ca có bảng điểm và phân tích.</p>
 <div class="row"><button id="vr" disabled>Đang kiểm tra kính</button><button id="flat" class="alt">Chạy trên màn hình</button></div>
 <p id="why"></p>
-<small>Trong kính: chĩa tay cầm vào vật, bóp cò để chọn. Cần gạt trái phải để xoay, lên xuống để chỉnh độ cao.<br>Trên máy tính: kéo chuột để nhìn quanh, bấm để chọn.</small>
+<small>Trong kính: chĩa tay cầm vào vật, bóp cò để chọn. Chĩa xuống sàn để di chuyển. Cần gạt để xoay và chỉnh độ cao.<br>Trên máy tính: kéo chuột để nhìn quanh, bấm vật để cầm, bấm sàn hoặc phím W A S D để đi.</small>
 <small>Bản thử của BV Tiền lâm sàng. Nội dung chuyên môn và thang điểm đang chờ duyệt, chưa dùng để thi.</small>
 </section>
 <div id="bar"><button id="vr2" class="alt" hidden>Vào VR</button><button id="snd" class="alt" aria-pressed="true">Tắt tiếng</button><button id="again" class="alt">Làm lại</button></div>
-<div id="hint">Kéo để nhìn quanh, bấm vào vật có nhãn để dùng</div>
+<div id="hint">Kéo để nhìn quanh, bấm vật có nhãn để dùng, bấm sàn để di chuyển</div>
 <div id="live" aria-live="polite"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
