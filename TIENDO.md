@@ -172,3 +172,18 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Bài làm mẫu (`?mau=a|b|c|d`) chạy trọn trên máy: cả năm vết thương tới bảng điểm; bốn kiểu khâu mới đều được nhận đúng; không tuột chỉ. Khoảng 62 lệnh vẽ, 13.000 tam giác, 1 mili giây tính mỗi khung hình. CHƯA thử trong kính.
 - Do nhóm dựng đặt, chưa có nguồn: kích thước và bề dày lớp của từng vết thương, trọng số điểm, các ngưỡng (mép khít 80%, lệch mép 1,5 mm, lực siết), cách xử trí vết thương 5.
 - Giản lược: buộc nút bằng nút A; đường khâu liên tục có đầu chỉ neo sẵn (khâu trong da) hoặc neo sau mũi đầu (khâu vắt); kim đi xuyên mô không bị cản.
+
+## VR khâu: bàn tay và tia chọn (29/12/2026, chờ duyệt)
+- Hai bàn tay đeo găng hiện ở vị trí tay cầm, ngón khép theo cò và nắm lấy dụng cụ.
+- Tia chọn chỉ hiện ở bàn tay đang trống khi hướng vào dụng cụ hoặc gói chỉ; có vòng tiêu điểm ở đích; bóp cò để chọn. Tay phải đã cầm dụng cụ thì mất tia, tay trái chọn thay. Tay trái đang giữ chỉ hoặc đỡ kim thì cũng mất tia.
+- Đã thử bằng tay cầm giả lập trên máy. CHƯA thử trong kính. VR nội soi và phòng Nhi, Sản chưa có bàn tay.
+
+## VR khâu: buộc nút bằng dụng cụ, cắt chỉ, băng, camera cận (29/12/2026, chờ duyệt)
+- Buộc nút bằng dụng cụ: nhíp đỡ kim, đầu kìm đi một vòng quanh sợi chỉ dài, kẹp đuôi chỉ ngắn, kéo hai tay ngược nhau. Chiều quấn phải đổi giữa các vòng thì mới tính nút vuông. Cách nhanh bằng nút A vẫn còn.
+- Cắt chỉ bằng kéo: đuôi để lại dài bằng khoảng cách từ nút tới kéo (2 đến 12 mm), nằm sát da. Mẩu chỉ thừa rơi xuống săng. Nút X vẫn cắt được, để lại 5 mm.
+- Băng dày hơn và phủ kín đường khâu, không còn lộ chỉ.
+- Camera cận: cần gạt tay trái xoay ngang, dọc; giữ cò trái và gạt để lại gần, ra xa; bấm cần để về góc đầu. Góc nhìn được nhớ. Độ cao bàn chuyển sang cần gạt tay phải.
+- Đã thử trên máy bằng tay cầm giả lập: ba vòng nút đổi chiều, cắt bằng kéo để lại 8 mm; các bài mẫu cũ vẫn chạy trọn. CHƯA thử trong kính.
+- Nhãn gói chỉ đổi sang tiếng Anh như bao bì thật (tên chỉ, cấu trúc sợi, tính tiêu, loại kim): Nylon, Polyglactin 910, Silk.
+- Kéo, nhíp và các dụng cụ khác tì lên mặt da (và mặt băng), không còn chìm xuống dưới. Nhíp vẫn đưa được vào lòng vết thương; kim tê vẫn đâm được qua da.
+- Bài mẫu chạy lại trên vết thương 1, 2, 3, 5: đều tới bảng điểm, 100 điểm.
