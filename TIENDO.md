@@ -137,3 +137,14 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Đo trên máy: màn hình nội soi 26 lệnh vẽ, 23.000 tam giác; phòng 32 lệnh vẽ, 14.000 tam giác (kính vẽ hai mắt); tính mô mềm 0,3 mili giây mỗi khung hình; tải 0,9 MB.
 - Đã thử: chạy trọn chuỗi 3 lượt; giả lập tay cầm (hướng đảo quanh trocar, giữ nút bên, đổi người cầm camera, nâng hạ bàn). CHƯA thử trong kính thật.
 - Chưa làm: đặt trocar, buộc và cắt gốc, túi bệnh phẩm, chảy máu, chấm điểm, kíp mổ, phòng mổ đẹp.
+
+## Huấn luyện kỹ năng: xử lý và khâu vết thương, chặng 1 (29/12/2026, Dr Huy đã duyệt)
+- `BANGVETTHUONG.md`: 5 vết thương, 7 kiểu khâu, chỉ và kim, 10 bước, thiết kế rung, 5 điểm cần quyết định. Chưa viết mã, chưa dựng hình.
+
+## Khâu vết thương, chặng 2: bản thử một mũi rời (29/12/2026, chờ thử trong kính)
+- Trang riêng `thuKhau.html`; tệp `khau.js` (da nhiều lớp, kim, chỉ, nút, rung, màn hình góc cận, bảng số) và `khauMau.js` (bài làm mẫu tự chạy). Không sửa app chính. Hình tự dựng bằng mã.
+- Mô hình phóng to 2,5 lần (đổi bằng `?tile=`). Buộc nút được giản lược: nút A quấn một vòng, kéo hai tay để siết.
+- Đã thử trên máy bằng bài làm mẫu: 3 mũi liên tiếp chạy trọn, đủ các mẫu rung (lõm da, xuyên bì, trong bì, trong mỡ, ra da, kéo chỉ, siết nút, nút khít). Khoảng 34 lệnh vẽ, 12.000 tam giác, tính 0,9 mili giây mỗi khung hình. CHƯA thử trong kính thật.
+- Chưa làm: 4 vết thương còn lại, 6 kiểu khâu còn lại, chọn chỉ và kim, các bước trước và sau khâu, chấm điểm.
+- Thêm theo yêu cầu của Dr Huy: bảng mặt cắt ngang (các lớp có ghi tên, kim và chỉ hiện theo thời gian thực, lớp đang đi qua được tô sáng) và bảng thiết diện dọc (từng mũi sâu tới lớp nào, khoảng cách giữa các mũi, mép đã khít hay còn hở). Bề dày các lớp là thông số minh họa, chưa có nguồn.
+- Ba bảng (góc cận, mặt cắt ngang, thiết diện dọc) vẽ cùng nhịp 10 lần/giây từ cùng một trạng thái. Kéo đặt được từng bảng: chĩa tay cầm, giữ nút bên; cần gạt để đẩy xa, kéo gần; vị trí lưu trên máy; nút Y trả về chỗ cũ. Đã thử bằng chuột và tay cầm giả lập, chưa thử trong kính.
