@@ -1,0 +1,53 @@
+{
+  "ghiChu": "Ca trình diễn viêm phổi, dùng lại nguyên bé 4 tuổi, chỉ đổi số trong tệp này. Dr Huy duyệt ngày 29/12/2026. Nguồn và phần giả định ghi ở BANGVIEMPHOI.md.",
+  "ma": "viemPhoi", "ten": "Viêm phổi", "tuoi": 4, "canNang": 16, "nhanVat": "beBonTuoi",
+  "khoiDau": { "spo2": 86, "rr": 58, "hr": 158, "sys": 98, "dia": 62, "nang": 1 },
+  "sinhHieu": {
+    "spo2": { "khiNang": 86, "themKhiNhe": 0, "truKhiXau": 0, "tranOxy": 98.6, "hieuQuaOxy": 0.7, "hangSoFiO2": 0.18, "truKhiNen": 2, "gioiHan": [60, 99] },
+    "rr": { "nen": 58, "theoNang": 0, "theoXau": 0, "gioiHan": [10, null] },
+    "hr": { "nen": 158, "theoNang": 0, "moiLuotThuoc": 0, "theoXau": 0 },
+    "anThan": { "giayDatDinh": 5, "truSpo2": 14, "truRr": 32 },
+    "giayChuyen": 3.5
+  },
+  "dienTien": { "batDauSauGiay": 60, "giayXauKhiCoOxy": 400, "giayXauKhiThieuOxy": 200, "giayHoiPhuc": 20, "spo2CoiLaDuOxy": 92 },
+  "dapUng": { "salbutamolThapMg": 2.5, "ipratropiumDuMcg": 250, "heSoLieuThap": 1, "heSoCoIpratropium": 1, "heSoChiSalbutamol": 1, "heSoCoCorticoid": 1, "danhGiaSauGiay": 1200 },
+  "dauHieu": {
+    "nguPhai": { "coDinh": 0.55 }, "nguTrai": { "coDinh": 1 }, "bungPhong": { "coDinh": 0.7 },
+    "rutDuoiSuon": { "coDinh": 1 }, "rutLienSuon": { "coDinh": 0.8 }, "rutHomUc": { "coDinh": 0.6 }, "canhMui": { "coDinh": 1 }, "gatGu": { "coDinh": 0.35 },
+    "tim": { "theo": "spo2", "diem": [[79, 0.9], [92, 0]] }, "tai": { "coDinh": 0.25 }, "hong": { "coDinh": 0 }, "liBi": { "coDinh": 0.6 }
+  },
+  "bienDoTho": { "nen": 0.8, "theoNang": 0, "tiLeHitVao": 0.36 },
+  "triGiac": { "liBiKhiAnThan": 0.8, "liBiKhiKietSuc": 0.8 },
+  "amThanh": { "thoRen": { "coDinh": 0.8 } },
+  "ongNghe": { "ran": 0, "riRao": 1, "ranAm": { "pb": 1, "pd": 0.35 }, "riRaoTheoCho": { "pb": 0.4 } },
+  "mucDo": {
+    "viemPhoi": {
+      "ten": "Viêm phổi", "chamDiem": false, "moTa": "Tỉnh, sốt, thở nhanh, rút lõm lồng ngực vừa, ran ẩm đáy phổi phải.",
+      "khoiDau": { "spo2": 94, "rr": 46, "hr": 136, "nang": 0.5 },
+      "sinhHieu": { "spo2": { "khiNang": 94 }, "rr": { "nen": 46 }, "hr": { "nen": 136 } },
+      "dauHieu": { "nguPhai": { "coDinh": 0.8 }, "rutDuoiSuon": { "coDinh": 0.5 }, "rutLienSuon": { "coDinh": 0.2 }, "rutHomUc": { "coDinh": 0 }, "canhMui": { "coDinh": 0.3 }, "gatGu": { "coDinh": 0 }, "tai": { "coDinh": 0 }, "hong": { "coDinh": 0.5 }, "liBi": { "coDinh": 0 } },
+      "bienDoTho": { "nen": 0.7 },
+      "amThanh": { "thoRen": { "coDinh": 0 } },
+      "ongNghe": { "ranAm": { "pb": 0.6, "pd": 0 }, "riRaoTheoCho": { "pb": 0.7 } },
+      "loiKham": {
+        "A": ["A. Đường thở", "Đường thở thông. Trẻ tỉnh, thở nhanh, rút lõm lồng ngực."],
+        "B": ["B. Nghe phổi", "Ran ẩm ở đáy phổi phải, rì rào phế nang chỗ đó giảm nhẹ."],
+        "C": ["C. Tuần hoàn", "Mạch {hr} lần/phút. Huyết áp 98/62 mmHg."],
+        "D": ["D. Thần kinh", "Trẻ tỉnh."],
+        "E": ["E. Bộc lộ", "Nhiệt độ 38,6 °C. Da ấm."],
+        "ongNghe": "Viêm phổi: so hai bên, ran ẩm ở đáy phổi phải."
+      }
+    },
+    "nang": {
+      "ten": "Viêm phổi nặng", "chamDiem": false, "moTa": "Lơ mơ, thở rên, rút lõm rất nặng, phập phồng cánh mũi, tím môi.",
+      "loiKham": {
+        "A": ["A. Đường thở", "Đường thở thông. Trẻ lơ mơ, thở rên, rút lõm lồng ngực rất nặng."],
+        "B": ["B. Nghe phổi", "Nhiều ran ẩm ở phổi phải, rõ nhất ở đáy, rì rào phế nang giảm."],
+        "C": ["C. Tuần hoàn", "Mạch {hr} lần/phút. Huyết áp 98/62 mmHg."],
+        "D": ["D. Thần kinh", "Trẻ lơ mơ, gọi còn mở mắt."],
+        "E": ["E. Bộc lộ", "Nhiệt độ 39,2 °C. Môi tím."],
+        "ongNghe": "Viêm phổi nặng: ran ẩm nhiều ở phổi phải, rì rào phế nang giảm."
+      }
+    }
+  }
+}

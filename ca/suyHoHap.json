@@ -1,6 +1,6 @@
 {
   "ghiChu": "Ca suy hô hấp, bé trai 4 tuổi. Mọi số ở đây chép nguyên từ bản gốc (app.js, scenario.js, thẻ bangoc). Muốn làm ca hô hấp mới cùng nhóm tuổi thì chép tệp này và đổi số, không sửa mô hình.",
-  "ma": "suyHoHap", "ten": "Suy hô hấp, bé trai 4 tuổi", "tuoi": 4, "canNang": 16, "nhanVat": "beBonTuoi",
+  "ma": "suyHoHap", "ten": "Suy hô hấp, bé trai 4 tuổi", "tenNgan": "Cơn hen", "tuoi": 4, "canNang": 16, "nhanVat": "beBonTuoi",
   "khoiDau": { "spo2": 87, "rr": 52, "hr": 156, "sys": 98, "dia": 62, "nang": 1 },
   "sinhHieu": {
     "spo2": { "khiNang": 87, "themKhiNhe": 6.5, "truKhiXau": 6, "tranOxy": 98.6, "hieuQuaOxy": 0.8, "hangSoFiO2": 0.18, "truKhiNen": 2, "gioiHan": [60, 99] },

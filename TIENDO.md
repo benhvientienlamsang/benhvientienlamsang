@@ -98,3 +98,16 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Không dùng bộ cài KTX-Software vì đòi quyền quản trị; dùng ktx2-encoder đặt ở `D:\Claude VR\congcu`. Lệnh nén: `node nen.mjs`.
 - Còn lại: vài sợi tóc nhỏ lọt qua mặt gối; ngăn dưới của xe trái hơi chói.
 - Hướng dẫn thử kính: `THUKINH.md`. Chưa commit, chưa đẩy GitHub.
+- Dr Huy đồng ý đẩy lên GitHub để thử (29/12/2026). Đã gộp vào nhánh chính, bản acec43d. Trang thật: có `?thu=1` ra bản mới, không có thì bản cũ (363 và 349 lệnh vẽ như "bangoc"), console không lỗi. Chờ kết quả đo trên Quest 3 trước khi đổi bản mới thành mặc định.
+- Dr Huy báo bản mới ĐẠT khi thử trên Quest 3 (29/12/2026), chưa có số hình/giây cụ thể.
+
+## Bản mới thành mặc định (ở máy, chờ duyệt đẩy lên)
+- Không cần `?thu` nữa. Thêm `?cu` vào địa chỉ thì ra bản cũ. Trong lúc tải, nút vào ca bị khóa và ghi "Đang tải phòng và nhân vật"; tải lỗi thì tự dùng bản cũ.
+- Hai ảnh chân dung trong bảng vào ca và bảng hỏi mẹ đổi sang ảnh nhân vật mới, có nhãn (`img/chanDungBe.jpg`, `img/chanDungMe.jpg`). Mẹ đổi sang tóc dài, bớt mếu.
+
+## Giai đoạn 6: ca hô hấp thứ hai (29/12/2026, chờ duyệt)
+- Ca viêm phổi gồm hai mức, dựng bằng một tệp `ca/viemPhoi.json`. Không sửa mô hình 3D.
+- Bộ điều khiển được bổ sung một lần để dùng chung cho mọi ca sau: danh sách ca `ca/danhSach.json`, bảng giảng viên chọn ca, ran ẩm theo vị trí đặt ống nghe. Từ ca thứ ba chỉ cần thêm tệp JSON và ghi tên vào danh sách.
+- Kiểm tra: ca viêm phổi hiện đúng sinh hiệu, dấu hiệu, câu khám; ngực phải nở kém hơn trái; thở oxy SpO2 tăng; không chấm điểm. Chạy lại trọn hai ca: ca Nhi trùng bản gốc hoàn toàn, ca Sản trùng điểm, vài số lệch 1 đơn vị lúc đang chuyển.
+- Thông số, nguồn, giả định và danh sách dấu hiệu còn thiếu: `BANGVIEMPHOI.md`.
+- Dr Huy duyệt giai đoạn 6 và cho đẩy bản mới lên làm mặc định (29/12/2026).

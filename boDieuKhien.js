@@ -23,6 +23,7 @@ const tron = (a, b) => { const o = { ...a }; for (const k in b) o[k] = b[k] && t
 export class BoDieuKhien {
   constructor(goc) { this.goc = goc; this.muc = null; this.am = null; this.loi = []; this.chonMuc('nang'); }
   // mỗi mức chỉ ghi những số khác mức nặng; mức nặng là số gốc của ca
+  doiCa(goc, ma = 'nang') { this.goc = goc; this.chonMuc(ma); }
   chonMuc(ma) { this.maMuc = ma; this.ca = tron(this.goc, this.goc.mucDo?.[ma] || {}); }
   apMuc(S, ngay) { const c = this.ca, { nang, ...v } = c.khoiDau; Object.assign(S, { sev: nang, worse: 0, sed: 0, kietSuc: c.kietSuc?.muc || 0, tKhong: 0, tMuc: 0, hoTro: false, spTT: v.spo2 }); if (ngay) Object.assign(S.v, v); }
   // mức dọa ngưng thở: xấu dần khi không hỗ trợ thở, hồi phục SpO2 khi bóp bóng với oxy
@@ -57,4 +58,4 @@ export class BoDieuKhien {
   datLai() { this.muc = this.am = null; }
 }
 export const kiemTra = d => QUY_TAC.filter(([, sai]) => sai(d)).map(q => q[0]);
-export const napCa = async tep => new BoDieuKhien(await (await fetch(tep)).json());
+export const napCa = async () => { const doc = async t => (await fetch(`ca/${t}.json`)).json(), ds = await Promise.all((await doc('danhSach')).map(doc)); return { dk: new BoDieuKhien(ds[0]), ds }; };

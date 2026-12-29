@@ -1,4 +1,4 @@
-// Bản chạy thử nhân vật mới: chỉ nạp khi địa chỉ có ?thu. Mọi dấu hiệu lấy từ thông số có sẵn của ca, không thêm số mới.
+// Nhân vật mới, phòng và bộ điều khiển. Mọi dấu hiệu lấy từ thông số có sẵn của ca, không thêm số mới.
 import * as THREE from 'three';
 import { khoiNap, napGlb } from './nap.js';
 import { napBe } from './beBonTuoi.js';
@@ -13,15 +13,15 @@ const khoiCu = g => { const a = []; g.traverse(o => { if (o.isMesh && !o.userDat
 async function napMe(cha) {
   const g = (await napGlb('mohinh/meThu.glb')).scene;
   g.traverse(o => {
-    if (!o.isMesh) return; o.frustumCulled = false; const m = o.material, t = m.name, toc = /ponytail/.test(t), mo = /eyebrow|eyelashes/.test(t);
+    if (!o.isMesh) return; o.frustumCulled = false; const m = o.material, t = m.name, toc = /long01/.test(t), mo = /eyebrow|eyelashes/.test(t);
     m.transparent = mo; m.depthWrite = !mo; m.side = mo || toc ? THREE.DoubleSide : THREE.FrontSide; if (toc) m.alphaTest = .35; if (/high-poly/.test(t)) m.alphaTest = .5;
-    m.metalness = 0; if (/high-poly|ponytail/.test(t)) m.userData.mt = .4; m.roughness = /high-poly/.test(t) ? .4 : /casualsuit/.test(t) ? .95 : .62;
+    m.metalness = 0; if (/high-poly|long01/.test(t)) m.userData.mt = .4; m.roughness = /high-poly/.test(t) ? .4 : /casualsuit/.test(t) ? .95 : .62;
   });
   cha.add(g); return g;
 }
 
 export async function napNhanVat(bed, bedS, kid, mom, K, tieng, app) {
-  khoiNap(app.renderer); const beCu = khoiCu(kid), meCu = khoiCu(mom), [B, me, dk] = await Promise.all([napBe(bed), napMe(mom), napCa('ca/suyHoHap.json')]);
+  khoiNap(app.renderer); const beCu = khoiCu(kid), meCu = khoiCu(mom), [B, me, { dk, ds: dsCa }] = await Promise.all([napBe(bed), napMe(mom), napCa()]);
   for (const o of beCu) o.layers.set(5); kid.position.set(0, .60, -.08); // vùng bấm ở đầu khớp với đầu mới
   ganNhan(bed); ganNhan(bedS, .17, .22); // sản phụ nằm cao hơn nên bảng đầu giường nâng lên
   // sương khí dung: chuyển sang mặt nạ mới, gắn theo xương đầu
@@ -32,7 +32,7 @@ export async function napNhanVat(bed, bedS, kid, mom, K, tieng, app) {
   const gom = gomVe(canh, [suong, B.be, me]);
   const meDau = me.getObjectByName('head'), goc = meDau?.quaternion.clone(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), hit = dk.ca.bienDoTho.tiLeHitVao;
   const pha = p => { p -= Math.floor(p); return p < hit ? .5 * p / hit : .5 + .5 * (p - hit) / (1 - hit); }; // hít vào ngắn, thở ra dài, cùng tỉ lệ với tiếng thở trong ống nghe
-  let am = null, cu = null, giu = 0; const gv = taoGiangVien(dk, app);
+  let am = null, cu = null, giu = 0; const gv = taoGiangVien(dk, dsCa, app);
   return { B, me, dk, gv, gom, get am() { return am; }, song: p => (.5 - .5 * Math.cos(pha(p) * Math.PI * 2)) * (1 - (dk.muc?.ngungTho || 0)), chay(dt, br, ca, S, ms, dangNghe) {
     const nhi = ca === 'nhi'; me.visible = nhi; for (const o of meCu) o.userData.an = nhi; if (!nhi) { if (am) am.ra.gain.value = 0; return; } // ca Sản vẫn dùng người chị cũ
     if (S !== cu) { cu = S; dk.datLai(); }

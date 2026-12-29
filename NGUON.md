@@ -2,7 +2,7 @@
 
 | Tài nguyên | Dùng cho | Nguồn | Giấy phép |
 |---|---|---|---|
-| MakeHuman system assets (hình thể, da young_asian_female, mắt, mày, mi, răng, lưỡi, tóc short02 và ponytail01, quần áo female_casualsuit01, giày shoes01) | `mohinh/beBonTuoi.glb`, `mohinh/meThu.glb` | files.makehumancommunity.org/asset_packs/makehuman_system_assets | CC0 |
+| MakeHuman system assets (hình thể, da young_asian_female, mắt, mày, mi, răng, lưỡi, tóc short02 và long01, quần áo female_casualsuit01, giày shoes01) | `mohinh/beBonTuoi.glb`, `mohinh/meThu.glb` | files.makehumancommunity.org/asset_packs/makehuman_system_assets | CC0 |
 | three.js r184: GLTFLoader.js, SkeletonUtils.js | nạp mô hình GLB | github.com/mrdoob/three.js | MIT |
 | three.js r184: KTX2Loader.js (đã bỏ phần Zstandard), WorkerPool.js, ColorSpaces.js | nạp ảnh nén | github.com/mrdoob/three.js | MIT |
 | ktx-parse, meshopt_decoder | đọc KTX2, giải nén lưới | github.com/donmccurdy/KTX-Parse, github.com/zeux/meshoptimizer | MIT |

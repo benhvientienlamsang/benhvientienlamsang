@@ -385,7 +385,7 @@ const live = t => { $('live').textContent = t; };
 const frame = (p, g, W, H, title) => { p.rr(0, 0, W, H, 28, C.white); g.save(); g.beginPath(); g.roundRect(0, 0, W, H, 28); g.clip(); g.fillStyle = C.deep; g.fillRect(0, 0, W, 104); g.restore(); p.text(title, 48, 68, W - 96, 42, { b: true, c: '#fff' }); };
 
 /* ---------- trạng thái ca ---------- */
-let S, THU = null; // THU: nhân vật mới và bộ điều khiển chung, chỉ có khi địa chỉ có ?thu
+let S, THU = null; // THU: nhân vật mới và bộ điều khiển chung. Thêm ?cu vào địa chỉ để xem bản cũ
 const fresh = () => ({ on: false, over: false, t: 0, done: {}, pts: {}, pen: {}, lost: {}, rounds: 0, wait: false, nebOn: false, gas: 'oxy', cup: {}, lastCup: null, nebT: 0, dev: null, hold: null, iv: false, sev: 1, worse: 0, sed: 0, hrx: 0, o2At: 0, find: ['Chưa có kết quả', CA === 'san' ? 'Sản phụ đang co giật. Giữ an toàn trước, rồi thở oxy, lập đường truyền, dùng thuốc. Dụng cụ khám ở xe trái.' : 'Khám: chọn đầu trẻ, dụng cụ ở xe trái hoặc hỏi mẹ. Điều trị: mở tủ hoặc ngăn thuốc, cầm vật rồi dùng cho trẻ.'], v: CA === 'san' ? { spo2: 88, rr: 6, hr: 138, sys: 186, dia: 120, fhr: 92 } : { spo2: 87, rr: 52, hr: 156, sys: 98, dia: 62, fhr: 0 }, sz: CA === 'san' ? 75 : 0, ended: 0, re: false, stage: 0, tox: false, toxT: 0, side: false, pose: 'fowler', mg: false, mnt: false, rate: 0, bp: false, bpAt: 0, calci: false, apnea: false, late: false, ctg: false });
 const fio2 = () => S.nebOn ? (S.gas === 'oxy' ? .5 : .21) : S.dev ? S.dev.fi : .21;
 const goalSp = (s, w) => { if (THU) return THU.dk.spo2(S, s, w, fio2()); const base = 87 + 6.5 * (1 - s) - w * 6, f = fio2(); return base + (98.6 - base) * .8 * (1 - Math.exp(-(f - .21) / .18)) - (S.nebOn && S.gas !== 'oxy' ? 2 : 0); };
@@ -559,7 +559,7 @@ function stetho() {
     y = p.text(`Nhịp thở ${Math.round(S.v.rr)}, tim ${Math.round(S.v.hr)} lần/phút`, x, y, w, 30) + 20;
     if (CA === 'san') p.text('Tìm ran ẩm ở hai đáy phổi. Phù phổi cấp là biến chứng nặng của tiền sản giật.', x, y + 20, w, 30, { c: '#35615c' }); else {
     y = p.text('Tách tiếng để nhận biết', x, y + 14, w, 28, { c: '#35615c' }) - 10;
-    for (const [k, n] of [['all', 'Nghe đầy đủ'], ['w', 'Chỉ ran rít'], ['g', 'Chỉ ran ngáy']]) y = p.button(x, y, w, (on === k ? '✓ ' : '') + n, () => { audio(); on = k; play(); modal.draw(); }, { alt: on !== k }) + 12;
+    for (const [k, n] of [['all', 'Nghe đầy đủ'], ['w', 'Chỉ ran rít'], ['g', 'Chỉ ran ngáy']].slice(0, demo() && !THU.dk.ca.ongNghe.ran ? 1 : 3)) y = p.button(x, y, w, (on === k ? '✓ ' : '') + n, () => { audio(); on = k; play(); modal.draw(); }, { alt: on !== k }) + 12;
     p.text(demo() && on === 'all' && THU.dk.ca.loiKham?.ongNghe || { all: 'Trên trẻ này hai loại ran có cùng lúc.', w: 'Ran rít: âm cao như tiếng huýt, rõ ở thì thở ra, do đường thở nhỏ hẹp.', g: 'Ran ngáy: âm trầm, rung như tiếng ngáy, do dịch nhầy ở đường thở lớn, có thể đổi sau khi ho.' }[on], x, y + 34, w, 28); }
     p.button(48, H - 110, W - 96, 'Nghe xong, ghi kết quả', () => { listen(null); const h = S.heard, ok = (h.has('pd') || h.has('pb')) && (h.has('td') || h.has('tb')); if (!ok) { beep(180, .2); closeModal(); return tell('Nghe phổi chưa đủ', 'Cần nghe cả phổi phải và phổi trái để so sánh hai bên.'); } closeModal(); if (!S.sz) mark('B'); if (CA === 'nhi') score('B', maxOf('B')); beep(660, .12); found('B', view()); });
   }, 'Ống nghe. ' + Q.SITES.map((q, i) => `${i + 1}. ${q.n}`).join(', '));
@@ -594,7 +594,7 @@ function learn() { openModal((p, g, W, H) => { frame(p, g, W, H, 'Phân tích ca
 function restart() {
   listen(null); if (S?.hold) putBack(true); THU?.gv.thoat(); S = fresh(); aimLabels(); for (const b of boxes) setOpen(b, false); goTo(0, renderer.xr.isPresenting ? 0 : .95, 0, -1.7);
   $('hint').textContent = 'Kéo để nhìn quanh, bấm vật có nhãn để dùng, bấm sàn để di chuyển'; drawTag(); for (const t of targets) { t.label.done = false; t.label.draw(); } for (const k of ['probe', 'leads', 'iv']) K0[k].visible = false; for (const k of ['cuff', 'belt', 'pads']) W[k].visible = false; wo.rotation.z = 0; drawPump(); dress(); fx = null; fade.visible = false; closeModal(); drawBoard();
-  openModal((p, g, W, H) => { frame(p, g, W, H, Q.BRIEF.title); const cut = CA === 'nhi' ? portrait(p, g, W, 'kid') : 0; let y = 178; for (const t of Q.BRIEF.text) y = p.text(t, 48, y, W - 96 - cut, 37) + 22; if (THU && CA === 'nhi') p.button(48, H - 222, W - 96 - cut, 'Giảng viên: trình diễn ba mức', () => THU.gv.mo(), { alt: true, px: 28 }); p.button(792, H - 126, W - 840, 'Chọn ca khác', lobby, { alt: true }); p.button(48, H - 126, 720, Q.BRIEF.go, () => { closeModal(); S.on = true; drawBoard(); audio(); speak([Q.LINES.start]); }); }, Q.BRIEF.title + '. ' + Q.BRIEF.text.join(' ')); speak(N(Q.BRIEF.title, ...Q.BRIEF.text));
+  openModal((p, g, W, H) => { frame(p, g, W, H, Q.BRIEF.title); const cut = CA === 'nhi' ? portrait(p, g, W, 'kid') : 0; let y = 178; for (const t of Q.BRIEF.text) y = p.text(t, 48, y, W - 96 - cut, 37) + 22; if (THU && CA === 'nhi') p.button(48, H - 222, W - 96 - cut, 'Giảng viên: trình diễn các mức', () => THU.gv.mo(), { alt: true, px: 28 }); p.button(792, H - 126, W - 840, 'Chọn ca khác', lobby, { alt: true }); p.button(48, H - 126, 720, Q.BRIEF.go, () => { closeModal(); S.on = true; drawBoard(); audio(); speak([Q.LINES.start]); }); }, Q.BRIEF.title + '. ' + Q.BRIEF.text.join(' ')); speak(N(Q.BRIEF.title, ...Q.BRIEF.text));
 }
 
 /* ---------- ca sản giật: diễn tiến theo từng chặng ---------- */
@@ -717,7 +717,8 @@ function rg(t, d, v) { // ran ngáy: âm trầm, rung như tiếng ngáy
   tone('sawtooth', f, t, d, [[t, 0], [t + d * .15, .15 * v], [t + d * .6, .12 * v], [t + d, 0]], lp, f * .82); tone('sawtooth', f * 1.51, t, d, [[t, 0], [t + d * .2, .05 * v], [t + d, 0]], lp, f * 1.2);
 }
 function breath(t, T, s, on) {
-  if (THU && CA === 'nhi') { const n = THU.dk.ca.ongNghe; if (THU.dk.muc?.ngungTho > .5) return; s = { ...s, w: s.w * n.ran, g: s.g * n.ran, p: s.p * n.riRao }; }
+  if (THU && CA === 'nhi') { const n = THU.dk.ca.ongNghe, a = n.ranAm?.[s.id] || 0; if (THU.dk.muc?.ngungTho > .5) return; if (a) for (let k = 0; k < 6 + 12 * a; k++) { const q = t + T * .36 * (.35 + .65 * Math.random()), d = .008 + Math.random() * .008; hush1(q, d, 420 + Math.random() * 500, 3, [[q, 0], [q + d * .2, .9 * a], [q + d, 0]]); } // ran ẩm theo vị trí đặt ống nghe
+    s = { ...s, w: s.w * n.ran, g: s.g * n.ran, p: s.p * n.riRao * (n.riRaoTheoCho?.[s.id] ?? 1) }; }
   const e = S.sev, i = T * .36, x = T * .6, p = s.p * (.5 + .5 * (1 - e)); hush1(t, i, 420, .7, [[t, 0], [t + i * .5, .1 * p], [t + i, .01]]); hush1(t + i, x, 300, .7, [[t + i, 0], [t + i + x * .2, .06 * p], [t + i + x, 0]]);
   if (on !== 'g') { wz(t + i * 1.02, x * .95, s.w * (.35 + .75 * e)); if (e > .8) wz(t + i * .25, i * .7, s.w * .5); }
   if (on !== 'w') { rg(t + i, x * .62, s.g * (.12 + e)); if (e > .6) rg(t + i * .1, i * .75, s.g * .55 * e); }
@@ -822,7 +823,8 @@ function size() {
 addEventListener('resize', size);
 const pink = new THREE.Color('#c96a63'), blue = new THREE.Color('#8a7fb0'), lipC = new THREE.Color(); let tPrev = 0, br = 0, sec = -1, blink = 2, lift = 0;
 const desk = () => { rig.position.set(here.x, 0, here.z); rig.rotation.set(0, 0, 0); camera.position.set(0, 1.62, 0); camera.rotation.set(pitch, yaw, 0); };
-if (new URLSearchParams(location.search).has('thu')) import('./nhanVatThu.js').then(m => m.napNhanVat(bed, bedS, kid, mom, K, () => [AC, master], { get S() { return S; }, get CA() { return CA; }, restart, closeModal, openModal, frame, tell, info, dongHo: t => T('clock')?.label.setText(t), gan() { K.probe.visible = K.leads.visible = true; mark('spo2'); }, fio2, renderer })).then(t => { THU = t; window.sim.THU = t; });
+const CU = new URLSearchParams(location.search).has('cu'); if (!CU) canvas.style.opacity = 0; canvas.style.transition = 'opacity .5s';
+const CHO = new URLSearchParams(location.search).has('cu') ? Promise.resolve() : import('./nhanVatThu.js').then(m => m.napNhanVat(bed, bedS, kid, mom, K, () => [AC, master], { get S() { return S; }, get CA() { return CA; }, restart, closeModal, openModal, frame, tell, info, dongHo: t => T('clock')?.label.setText(t), gan() { K.probe.visible = K.leads.visible = true; mark('spo2'); }, fio2, renderer })).then(t => { THU = t; window.sim.THU = t; FACE.kid.src = 'img/chanDungBe.jpg'; FACE.mom.src = 'img/chanDungMe.jpg'; }).catch(err => console.error('Không nạp được nhân vật mới, dùng bản cũ.', err));
 renderer.setAnimationLoop(ms => {
   const dt = Math.min(.2, (ms - tPrev) / 1000 || 0); tPrev = ms;
   const run = S.on && !modal.mesh.visible; earTick();
@@ -869,6 +871,7 @@ async function enter() {
 $('vr').onclick = $('vr2').onclick = enter;
 (async () => {
   let ok = false; try { ok = !!(await navigator.xr?.isSessionSupported('immersive-vr')); } catch { }
+  canvas.style.opacity = THU || CU ? 1 : 0; const nut = $('flat'), chu = nut.textContent; if (!THU) { nut.disabled = $('vr').disabled = true; nut.textContent = 'Đang tải phòng và nhân vật'; await CHO; canvas.style.opacity = 1; nut.disabled = false; nut.textContent = chu; } // chờ nạp xong mới cho vào ca
   $('vr').disabled = !ok; $('vr').textContent = ok ? 'Vào VR' : 'Không thấy kính VR'; $('vr2').hidden = !ok;
   if (!ok) $('why').textContent = 'Trình duyệt này chưa mở được VR. Hãy mở địa chỉ này bằng trình duyệt trong kính, hoặc chạy trên màn hình.';
 })();
