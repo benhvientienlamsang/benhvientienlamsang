@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>VR cấp cứu nhi, ca suy hô hấp</title>
-<meta name="claude:search" content="Mô phỏng thực tế ảo (WebXR) phòng cấp cứu nhi: bé trai 4 tuổi suy hô hấp. Người học nhìn quanh phòng, chọn dụng cụ và thuốc, xử trí theo ABCDE, theo dõi monitor và nhận bảng điểm cuối ca. Chạy trên kính VR hoặc bằng chuột trên máy tính.">
+<title>VR Bệnh viện Tiền lâm sàng</title>
+<meta name="claude:search" content="Mô phỏng thực tế ảo (WebXR) của Bệnh viện Tiền lâm sàng. Người học chọn chuyên khoa: Nhi khoa (suy hô hấp) hoặc Sản khoa (sản giật), khám, mở tủ và xe thuốc, xử trí, theo dõi monitor và nhận bảng điểm. Chạy trên kính VR hoặc bằng chuột trên máy tính.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Dr Huy">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4a4f'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='%23ffd45e' stroke-width='2.6'/%3E%3C/svg%3E">
@@ -21,9 +21,10 @@ button{font:700 16px/1.2 BVP,BVPV,"Segoe UI",Roboto,sans-serif;min-height:48px;p
 button.alt{background:#fff;color:#0b4a4f}
 button:disabled{background:#5d8588;color:#d5e3e2;cursor:default}
 button:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}
-#intro{position:fixed;left:0;top:0;bottom:0;width:min(430px,100%);background:#0b4a4f;padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:auto}
-#brand{background:#fff;border-radius:10px;padding:14px 16px;text-align:center}#brand img{display:block;height:84px;margin:0 auto 8px}#brand img[hidden]{display:none}#brand b{color:#0a7d33;font-size:21px;line-height:1.25}
-#intro h1{font-size:34px;line-height:1.12;margin:0;text-wrap:balance}
+#intro{position:fixed;left:0;top:0;bottom:0;width:min(430px,100%);background:#0b4a4f;padding:20px 26px;display:flex;flex-direction:column;justify-content:safe center;gap:12px;overflow:auto}
+#brand{background:#fff;border-radius:10px;padding:10px 14px;text-align:center}#brand img{display:block;height:66px;margin:0 auto 6px}#brand img[hidden]{display:none}#brand b{color:#0a7d33;font-size:21px;line-height:1.25}
+#dept{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#dept button{display:block;text-align:left;min-height:88px;padding:12px;background:#12636a;color:#fff;border:2px solid transparent}#dept b{display:block;font-size:20px;margin-bottom:6px}#dept span{font-weight:500;font-size:14px;line-height:1.35;color:#d6ebe7}#dept button[aria-pressed=true]{background:#fff;border-color:#ffd45e;color:#0b4a4f}#dept button[aria-pressed=true] span{color:#35615c}
+#intro h1{font-size:28px;line-height:1.12;margin:0;text-wrap:balance}
 #intro p{margin:0;color:#dcebe9}
 #intro .row{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}
 #intro small{font-size:14px;color:#b9d3d0}
@@ -39,8 +40,9 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <canvas id="c" tabindex="0" aria-label="Phòng cấp cứu nhi 3D. Dùng phím mũi tên trái phải để chuyển mục, Enter để chọn."></canvas>
 <section id="intro">
 <div id="brand"><img id="logo" alt="Logo DNC" hidden><b id="sign">BỆNH VIỆN TIỀN LÂM SÀNG</b></div>
-<h1>Bé trai 4 tuổi khó thở ở phòng cấp cứu</h1>
-<p>Bạn có vài phút để đánh giá theo ABCDE, cho oxy, chọn thuốc và theo dõi đáp ứng. Cuối ca có bảng điểm và phân tích.</p>
+<h1>Chọn chuyên khoa</h1>
+<div id="dept" role="group" aria-label="Chọn chuyên khoa"><button data-ca="nhi" aria-pressed="true"><b>Nhi khoa</b><span>Suy hô hấp, bé trai 4 tuổi</span></button><button data-ca="san" aria-pressed="false"><b>Sản khoa</b><span>Sản giật, thai 35 tuần</span></button></div>
+<p><b id="case">Bé trai 4 tuổi khó thở</b>. Đánh giá, xử trí, theo dõi đáp ứng. Cuối ca có bảng điểm và phân tích.</p>
 <div class="row"><button id="vr" disabled>Đang kiểm tra kính</button><button id="flat" class="alt">Chạy trên màn hình</button></div>
 <p id="why"></p>
 <small>Trong kính: chĩa tay cầm vào vật, bóp cò để chọn. Chĩa xuống sàn để di chuyển. Cần gạt để xoay và chỉnh độ cao.<br>Trên máy tính: kéo chuột để nhìn quanh, bấm vật để cầm, bấm sàn hoặc phím W A S D để đi.</small>
@@ -50,6 +52,6 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <div id="hint">Kéo để nhìn quanh, bấm vật có nhãn để dùng, bấm sàn để di chuyển</div>
 <div id="live" aria-live="polite"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
