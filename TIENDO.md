@@ -351,3 +351,11 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Thầy yêu cầu thêm nhánh IMCI trong Nhi khoa, dựng phòng bằng Blender; Toa 2 đến 10 Nhà thuốc gác sang hôm sau.
 - Nguồn nội dung: "HLKN2 - IMCI - BM Nhi - DNC.docx" (khám đánh giá và phân loại trẻ bệnh 2 tháng đến 5 tuổi). Tài liệu có bảng đánh giá, phân loại và hướng xử trí; không có ca bệnh mẫu, không có bảng vấn đề về tai, không có liều kháng sinh và phác đồ A, B, C chi tiết.
 - [DUYỆT] Kịch bản và ca bệnh đề xuất đã gửi thầy trong phiên làm việc; chưa dựng gì.
+
+## 31/12/2026: Phòng khám IMCI (Nhi khoa), xong trên máy, chưa đẩy
+
+- Thẻ Nhi khoa mở ra hai bài: Cấp cứu suy hô hấp (bài cũ) và Phòng khám IMCI (`VRimci.html`, `imci.js`).
+- Phòng `mohinh/phongImci.glb` dựng bằng Blender theo ảnh mẫu thầy gửi: tranh tường, sàn gỗ, trần giật cấp, đèn mây, cửa sổ có rèm, giường cá voi, cân trẻ nhỏ, thước hươu cao cổ, bàn bác sĩ, tủ và bồn rửa, góc chơi. Không gắn nhãn bệnh nhân ảo, người nhà ảo trong phòng.
+- 5 bài học có hướng dẫn (HD1 đến HD5) và 5 bài tự làm có chấm điểm (TL1 đến TL5). Luồng: nghe lời mẹ, hỏi và khám theo 7 nhóm (dùng được đồng hồ, nhiệt kế, thước MUAC, cốc nước, ống nghe, sổ tiêm chủng, cân), đếm nhịp thở 60 giây, phân loại 11 mục theo ba màu, chọn xử trí, xem tổng kết.
+- Đã thử trên máy tính bằng lệnh: cả 10 bài chạy hết, làm đúng được 100 điểm; bài TL3 cố ý làm sai ra 36,9 điểm và "không đạt" vì sót hai phân loại hồng; 42 câu giọng mẹ đủ; console không lỗi. Chưa thử trong kính.
+- [CHỜ DUYỆT] Số liệu 10 ca do Claude soạn. Thang điểm 30/50/20, mục chính hệ số 3, sót phân loại hồng thì không đạt. Chưa có phần vấn đề về tai, liều thuốc, lịch tiêm chủng. Trẻ mọi tuổi dùng chung một mô hình bé trai co giãn theo tuổi.

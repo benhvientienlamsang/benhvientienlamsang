@@ -10,7 +10,7 @@
 ["giuongSan.js",3863],
 ["gomVe.js",3297],
 ["hieu.js",2105],
-["index.html",13750],
+["index.html",14512],
 ["khau.js",134370],
 ["khauMau.js",11047],
 ["kimLuon.js",161021],
@@ -124,4 +124,13 @@
 ["mohinh/nhaThuoc.glb",1664968],
 ["img/bai/nhaThuoc.webp",38600],
 ["ca/thuocNhaThuoc.json",28019],
-["ca/thuocThongTin.json",151044]]
+["ca/thuocThongTin.json",151044],
+["VRimci.html",3227],
+["imci.js",36668],
+["ca/imci.json",32702],
+["mohinh/phongImci.glb",3471084],
+["mohinh/aoMeTron.jpg",76339],
+["mohinh/quanBeTron.jpg",42612],
+["img/bai/imci.webp",75522],
+["audio/imci.json",2935],
+["audio/imci.mp3",385944]]
