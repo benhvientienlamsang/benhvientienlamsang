@@ -273,3 +273,6 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - `sw.js`: trang và mã (html, js, json) luôn hỏi lại máy chủ khi có mạng, nên mở app là có mã mới; tệp lớn vẫn dùng bộ nhớ đệm thường.
 - Đã thử trên máy: lần đầu cất 104 tệp, bấm lại báo "Đang là bản mới nhất", đổi một tệp thì báo "Đã cập nhật 1 tệp". CHƯA thử trên kính. Biểu tượng trong Thư viện do kính tự đọc lại từ `manifest.json`, nút này không ép được.
 - Bỏ dòng "Cả hai cách đều nhận tay cầm Meta Quest 3S..." ở màn hình đầu.
+
+## Màn hình đầu: ảnh nền và nút kính mờ (30/12/2026, chờ duyệt)
+- Màn hình "Bạn muốn dùng theo cách nào?" dùng ảnh nền thầy gửi (`img/nenCua.webp`) thay nền xanh; khung và nút kiểu kính mờ, bo góc lớn. Chỉ đổi màn hình đầu, màn hình chọn bài giữ nguyên. Đã xem trên máy, chưa xem trên kính.
