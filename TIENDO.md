@@ -250,3 +250,10 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Sửa thêm: lướt bông cồn ngang chỗ khác không còn làm mất phần sát khuẩn; điểm chọn thùng rác nằm ở miệng thùng; mũi kim lướt ngang nắp ống không còn tự chia máu; ấn kim xuống cũng được tính là tiến kim; đâm hỏng hai lần vẫn được hướng dẫn làm tiếp để tập (mục đó 0 điểm).
 - Nút THOÁT gắn trên vách ở mọi phòng (Nhi, Sản, nội soi, khâu, Điều dưỡng), vật phía trước che được nút.
 - `kimLuonThu.js` có thêm `chayTheoDau()`: người máy chỉ đi theo dấu chỉ, làm trọn 29 bước. CHƯA thử trong kính.
+
+## Điều dưỡng: bốn bài, truyền máu, lau máu, sửa bảng hồ sơ; ứng dụng tên VR BVTLS (30/12/2026)
+- Vào Điều dưỡng chọn một trong bốn bài: rút máu, đặt kim luồn và truyền dịch, phối hợp (29 bước), truyền máu. Bài 1 và 2 dùng đúng các mục của thang 29 bước, quy về 100 điểm. Địa chỉ: `VRkimluon.html?bai=mau|dich|phoi|truyenmau`.
+- Truyền máu (`truyenMau.js`): kịch bản, thang điểm, nguồn và các điểm chờ duyệt ở `BANGTRUYENMAU.md`. Có túi máu sai lệch và phản ứng truyền máu xuất hiện ngẫu nhiên. Định nhóm bằng anti-A, anti-B, anti-D. Câu nói mới chỉ có chữ, chưa có giọng đọc.
+- Hồ sơ: trước đây bảng chỉ hiện 6 dòng nên dòng "Ký tên" bị cắt mất, người học kẹt lại. Nay hiện đủ, có dòng quay lại bảng ngoài, mũi tên chỉ đúng từng dòng cần chọn.
+- Máu ở chỗ chọc: lau bằng gòn hoặc gạc thì sạch, giữ khoảng 3 giây thì cầm máu; vết kim và quầng đỏ còn lại.
+- Ứng dụng cài về đổi tên thành VR BVTLS. Màn hình tải về ghi rõ còn một bước cài vào Thư viện; lời mời cài của trình duyệt được bắt sớm hơn. Chưa xác nhận được trên kính thật.
