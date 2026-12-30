@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Dr Huy">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4a4f'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='%23ffd45e' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4a4f">
 <style>
 @font-face{font-family:BVP;font-weight:500;src:url(lib/be-vietnam-pro-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:BVP;font-weight:700;src:url(lib/be-vietnam-pro-latin-700-normal.woff2) format("woff2")}
@@ -33,22 +34,38 @@ button:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}
 #bar button{min-height:44px;padding:8px 16px;font-size:15px}
 #hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#0b4a4fe6;padding:8px 16px;border-radius:8px;font-size:15px;display:none;width:max-content;max-width:min(760px,94vw);text-align:center}
 body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) #hint{display:block}
+[hidden]{display:none!important}
+#cua{position:fixed;inset:0;z-index:20;background:#0b4a4f;overflow:auto;display:grid;place-items:safe center;padding:24px 20px}
+#cua .hop{width:min(620px,100%);display:flex;flex-direction:column;gap:18px}
+#cua .logo{background:#fff;border-radius:12px;padding:18px;text-align:center}#cua .logo img{display:block;height:110px;margin:0 auto 10px}#cua .logo b{color:#0a7d33;font-size:28px;line-height:1.2}
+#cua h1{font-size:26px;line-height:1.2;margin:0}#cua p{margin:0;color:#dcebe9}
+#buocChon{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}#buocChon h1,#buocChon p{grid-column:1/-1}
+#buocChon button{text-align:left;min-height:120px;padding:16px;display:flex;flex-direction:column;gap:8px;justify-content:flex-start}#buocChon button span{font-weight:500;font-size:15px;line-height:1.4}
+#buocMk,#buocCai{display:flex;flex-direction:column;gap:14px}#cua input{font:700 20px/1.2 BVP,BVPV,"Segoe UI",sans-serif;min-height:52px;padding:10px 14px;border:0;border-radius:8px;background:#fff;color:#0b2d32;width:100%}#cua input:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}
+#cua .hang{display:flex;flex-wrap:wrap;gap:12px}#mkLoi{color:#ffd45e;min-height:1.5em}#cua progress{width:100%;height:14px;accent-color:#ffd45e}
+#moCua{background:none;color:#ffd45e;padding:4px 0;min-height:36px;text-align:left;text-decoration:underline;font-size:15px}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:700px){#intro{padding:20px;top:auto;max-height:78%}#intro h1{font-size:28px}}
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="Phòng cấp cứu nhi 3D. Dùng phím mũi tên trái phải để chuyển mục, Enter để chọn."></canvas>
+<div id="cua" role="dialog" aria-modal="true" aria-label="Chọn cách dùng ứng dụng"><div class="hop">
+<div class="logo"><img src="img/logo.png" alt="Logo DNC"><b>BỆNH VIỆN TIỀN LÂM SÀNG</b></div>
+<div id="buocChon"><h1>Bạn muốn dùng theo cách nào?</h1><button id="trucTiep"><b>Dùng trực tiếp</b><span>Vào ngay trên trình duyệt, không cần cài. Cần có mạng.</span></button><button id="taiVe" class="alt"><b>Tải về cài</b><span>Có biểu tượng trong Thư viện của kính, dùng được khi mất mạng. Cần mật khẩu.</span></button><p>Cả hai cách đều nhận tay cầm Meta Quest 3S. Phòng Điều dưỡng nhận thêm tay trần.</p></div>
+<form id="buocMk" hidden autocomplete="off"><h1>Nhập mật khẩu để tải về</h1><input id="mk" type="password" aria-label="Mật khẩu tải ứng dụng" autocomplete="off" autocapitalize="characters" spellcheck="false" required><p id="mkLoi" role="alert"></p><div class="hang"><button>Tải ứng dụng</button><button type="button" id="mkLui" class="alt">Quay lại</button></div></form>
+<div id="buocCai" hidden><h1>Cài ứng dụng</h1><progress id="caiThanh" max="1" value="0" aria-label="Tiến độ tải"></progress><p id="caiTin" role="status">Đang chuẩn bị.</p><div class="hang"><button id="caiNgay" hidden>Cài vào Thư viện</button><button id="caiLai" hidden>Tải lại</button><button id="vaoLuon" class="alt">Vào chọn bài</button></div></div>
+</div></div>
 <section id="intro">
 <div id="brand"><img id="logo" src="img/logo.png" alt="Logo DNC"><b id="sign">BỆNH VIỆN TIỀN LÂM SÀNG</b></div>
 <h1>Chọn bài</h1>
 <h2 class="nh">OSCE</h2>
 <div id="dept" role="group" aria-label="Chọn chuyên khoa"><button data-ca="nhi" aria-pressed="true"><b>Nhi khoa</b><span>Suy hô hấp, bé trai 4 tuổi</span></button><button data-ca="san" aria-pressed="false"><b>Sản khoa</b><span>Sản giật, thai 35 tuần</span></button><a class="o" href="VRnoisoi.html"><b>Ngoại khoa</b><span>Cắt ruột thừa nội soi</span></a></div>
 <h2 class="nh">Huấn luyện kỹ năng (HLKN)</h2>
-<div id="hlkn"><a class="o" href="VRkhau.html"><b>Khâu vết thương</b><span>Xử lý vết thương, các kiểu khâu da</span></a><a class="o" href="VRkimluon.html"><b>Điều dưỡng: kim luồn</b><span>Lấy máu, đặt kim luồn, truyền dịch</span></a></div>
+<div id="hlkn"><a class="o" href="VRkhau.html"><b>Khâu vết thương</b><span>Xử lý vết thương, các kiểu khâu da</span></a><a class="o" href="VRkimluon.html"><b>Điều dưỡng</b><span>Lấy máu, đường truyền tĩnh mạch, truyền dịch</span></a></div>
 <p><b id="case">Bé trai 4 tuổi khó thở</b>. Đánh giá, xử trí, theo dõi đáp ứng. Cuối ca có bảng điểm và phân tích.</p>
 <div class="row"><button id="vr" disabled>Đang kiểm tra kính</button><button id="flat" class="alt">Chạy trên màn hình</button></div><p id="nogl" hidden>Trình duyệt này đang tắt WebGL nên không dựng được phòng 3D. Hãy mở bằng Chrome, Edge hoặc trình duyệt trong kính và bật tăng tốc phần cứng.</p>
-<p id="why"></p>
+<p id="why"></p><button id="moCua">Tải ứng dụng về cài</button>
 <p id="moPhong"><b>Hình ảnh mô phỏng phục vụ đào tạo, không phải người bệnh thật.</b><br>Simulated image for training purposes, not a real patient.</p>
 <small>Trong kính: chĩa tay cầm vào vật, bóp cò để chọn. Chĩa xuống sàn để di chuyển. Cần gạt để xoay và chỉnh độ cao. Nút đỏ THOÁT ở bên trái: bóp cò hai lần để ra ngoài.<br>Trên máy tính: kéo chuột để nhìn quanh, bấm vật để cầm, bấm sàn hoặc phím W A S D để đi.</small>
 <small>Sản phẩm được thiết kế bởi ThS. BSNT. Trần Quốc Huy đến từ Bệnh Viện Tiền Lâm Sàng và TT HLKN Y Khoa - Trường KHSK - DNC</small>
@@ -60,6 +77,7 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 addEventListener('DOMContentLoaded',()=>{const c=document.createElement('canvas');if(c.getContext('webgl2'))return;const v=document.getElementById('vr'),f=document.getElementById('flat');v.textContent='Không mở được 3D';f.disabled=true;document.getElementById('nogl').hidden=false});
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="caiDat.js?v=1"></script>
 <script type="module" src="app.js?v=9"></script>
 </body>
 </html>

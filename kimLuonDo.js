@@ -23,7 +23,7 @@ export function bomTiem(ml = 10, coKim = true, dich = null) { // bơm tiêm; pit
   const ruot = khoi(g, tru(R * .86, 1, 12), dich ? son(dich, { transparent: true, opacity: .55 }) : mau(), [0, 0, z0 + .001]); ruot.scale.z = .0001;
   const pit = new THREE.Group(); g.add(pit); khoi(pit, tru(R * .9, .004, 12), '#2c3236', [0, 0, 0]); khoi(pit, tru(.0018, L + .012, 8), '#dfe7ea', [0, 0, .004]); khoi(pit, tru(R * 1.3, .002, 14), '#dfe7ea', [0, 0, L + .016]);
   const dat = v => { pit.position.z = z0 + .002 + v * (L - .008); ruot.scale.z = Math.max(.0001, v * (L - .008)); ruot.visible = v > .005; }; dat(dich ? .62 : 0);
-  return Object.assign(g, { dat, dauSau: z0 + L, lamMau: () => { ruot.material = mau(); } });
+  return Object.assign(g, { dat, pit: v => z0 + L + .018 + v * (L - .008), dauSau: z0 + L, lamMau: () => { ruot.material = mau(); } });
 }
 export function holder() { // kim hai đầu vặn sẵn vào giá đỡ ống chân không
   const g = new THREE.Group(); kim(g, .00042, .03); khoi(g, tru(.003, .01, 10, .002), '#d9b13a', [0, 0, .024]); khoi(g, tru(.0095, .05, 18), trong('#f2f6f1', .4), [0, 0, .034]); khoi(g, new THREE.TorusGeometry(.0105, .0014, 6, 18), '#e8ece9', [0, 0, .084]);
@@ -60,6 +60,18 @@ export function chaiDich(dong) { // túi dịch treo: gốc ở lỗ treo, thân
   return Object.assign(g, { cong: new THREE.Vector3(0, -.24, 0), nuoc, tui });
 }
 export function hop(w, h, d, mauHop, chu, mauChu = '#fff') { const g = new THREE.Group(); khoi(g, new THREE.BoxGeometry(w, h, d), mauHop, [0, h / 2, 0]); const n = nhanChu(w * .92, h * .5, chu, { nen: mauHop, chu: mauChu, vien: null, px: 384 }); n.position.set(0, h * .5, d / 2 + .001); g.add(n); return g; }
+export function hopHo(w, h, d, mauHop, chu, mauChu = '#fff', { tui = null, khe = 0 } = {}) { // hộp có miệng mở: bốn vách, đáy, vành miệng, lòng tối; tui: màu túi lót; khe: nắp chừa miệng tròn (hộp sắc nhọn)
+  const g = new THREE.Group(), v = .004, m = son(mauHop, { side: THREE.DoubleSide }), toi = new THREE.MeshBasicMaterial({ color: '#11191b' });
+  khoi(g, new THREE.BoxGeometry(w, h, v), m, [0, h / 2, d / 2]); khoi(g, new THREE.BoxGeometry(w, h, v), m, [0, h / 2, -d / 2]); khoi(g, new THREE.BoxGeometry(v, h, d), m, [w / 2, h / 2, 0]); khoi(g, new THREE.BoxGeometry(v, h, d), m, [-w / 2, h / 2, 0]); khoi(g, new THREE.PlaneGeometry(w, d), toi, [0, .006, 0], [-PI / 2, 0, 0]);
+  if (khe) { const s = new THREE.Shape(); s.moveTo(-w / 2, -d / 2); s.lineTo(w / 2, -d / 2); s.lineTo(w / 2, d / 2); s.lineTo(-w / 2, d / 2); const lo = new THREE.Path(); lo.absarc(0, 0, khe, 0, PI * 2, true); s.holes.push(lo); khoi(g, new THREE.ShapeGeometry(s, 24), son('#c0392b', { side: THREE.DoubleSide }), [0, h, 0], [-PI / 2, 0, 0]); khoi(g, new THREE.TorusGeometry(khe, .004, 8, 28), '#ffffff', [0, h + .002, 0], [PI / 2, 0, 0]); }
+  else { const vien = son(tui || '#ffffff', { roughness: .5, side: THREE.DoubleSide }), R = .006; for (const z of [-d / 2, d / 2]) khoi(g, new THREE.CylinderGeometry(R, R, w + R, 8), vien, [0, h, z], [0, 0, PI / 2]); for (const x of [-w / 2, w / 2]) khoi(g, new THREE.CylinderGeometry(R, R, d + R, 8), vien, [x, h, 0], [PI / 2, 0, 0]); }
+  const n = nhanChu(w * .92, h * .5, chu, { nen: mauHop, chu: mauChu, vien: null, px: 384 }); n.position.set(0, h * .48, d / 2 + v / 2 + .001); g.add(n); return Object.assign(g, { mieng: [w, h, d], khe });
+}
+export function khayHatDau() { // khay hạt đậu: lòng trũng, thành loe, vành tròn; dài theo trục z, hai đầu cong về -x
+  const g = new THREE.Group(), N = 48, vanh = (k, y) => Array.from({ length: N }, (_, i) => { const a = i / N * PI * 2, z = Math.cos(a); return [(.029 * Math.sin(a) * k - .022 * z * z * k + .006), y, .07 * z * k]; }), tang = [vanh(.74, .002), vanh(.8, .005), vanh(.93, .02), vanh(1, .028)], p = [], ix = []; for (const t of tang) for (const q of t) p.push(...q);
+  for (let t = 0; t < 3; t++) for (let i = 0; i < N; i++) { const a = t * N + i, b = t * N + (i + 1) % N; ix.push(a, b, a + N, b, b + N, a + N); } const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); h.setIndex(ix); h.computeVertexNormals(); const m = son('#9fb0b8', { metalness: .25, roughness: .55, side: THREE.DoubleSide }); khoi(g, h, m);
+  const s = new THREE.Shape(tang[0].map(q => new THREE.Vector2(q[0], -q[2]))); khoi(g, new THREE.ShapeGeometry(s), m, [0, .002, 0], [-PI / 2, 0, 0]); khoi(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tang[3].map(q => new THREE.Vector3(...q)), true), 96, .0018, 8, true), son('#eef2f4', { metalness: .5, roughness: .3 })); return g;
+}
 export function chuong() { const g = new THREE.Group(); khoi(g, new THREE.BoxGeometry(.03, .016, .07), '#f4f4f0', [0, 0, .03]); khoi(g, new THREE.CylinderGeometry(.009, .009, .004, 14), '#d8442f', [0, .01, .02]); return g; }
 export function mayDo() { const g = new THREE.Group(); khoi(g, new THREE.BoxGeometry(.09, .06, .11), '#2c3a44', [0, 0, .055]); const n = nhanChu(.08, .05, [['SINH HIỆU', 1, 1], ['Vital signs', .9]], { nen: '#0d1b22', chu: '#7dffb0', vien: null, px: 256 }); n.position.set(0, .0305, .055); n.rotation.x = -PI / 2; g.add(n); return Object.assign(g, { man: n }); }
 export function bao(w, d, chu) { const g = new THREE.Group(); khoi(g, new THREE.BoxGeometry(w, .003, d), '#f1f3ee', [0, 0, d / 2]); const n = nhanChu(w * .96, d * .9, chu, { px: 384 }); n.position.set(0, .002, d / 2); n.rotation.x = -PI / 2; g.add(n); return g; }

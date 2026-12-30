@@ -230,3 +230,13 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Đã thử trên máy bằng tay cầm giả lập (`kimLuonMau.js`): làm đúng cả 29 bước đạt 100/100; bài cố ý làm sai bắt được N1, N2, N4, N5, N9, N12. CHƯA thử trong kính; tia chọn và giọng đọc chưa nghe thử trong kính.
 - Đã thêm nắp kim (đậy lại nắp kim đã dùng bằng hai tay thì ghi N8) và đổ máu giữa các ống (N10). Bài thử lỗi (`chayLoi`) bắt được N3, N6, N7, N8, N10, N11; cả 12 lỗi nặng đều đã chạy thử trên máy.
 - Chưa làm: màn hình để giảng viên nhập y lệnh và tổ hợp ống (đang dùng ví dụ 500 ml trong 4 giờ và ba ống citrat, huyết thanh, EDTA, có ghi rõ là ví dụ trên phiếu).
+
+## Điều dưỡng: kim cố định trên tay, cầm nắm, garô, bàn xanh, thùng có miệng; màn hình tải về (30/12/2026)
+- Tên thẻ ở màn hình chọn bài: "Điều dưỡng". Màn hình đầu tiên có logo DNC, tên bệnh viện và hai lựa chọn: dùng trực tiếp, tải về cài.
+- Nguyên nhân kim rớt: nút bên trước đây nghĩa là trả dụng cụ về xe, và kim luôn chạy theo tay. Nay cầm giống VR khâu (cò cùng nút bên, buông cả hai là đặt). Kim qua da thì ghim vào tay người bệnh: buông tay vẫn nằm yên, nắm lại làm tiếp, kéo lùi hoặc nhấc hẳn tay thì rút.
+- Mặt da và dải tĩnh mạch nay đo từ lưới người bệnh; trước đây tính gần đúng nên tĩnh mạch lệch ra mép tay. Đâm cách dải dưới 8 mm (quy ước cho dễ tập, không phải số liệu lâm sàng) thì vào tĩnh mạch.
+- Rút máu, luồn ống nhựa, bơm rửa: cần gạt, hoặc tay kia nắm đuôi pít tông, cánh ống nhựa. Garô: có hình xem trước, thả vào cánh tay là buộc, tĩnh mạch nổi rõ. Rút kim chưa đặt gạc thì máu chảy.
+- Bàn tay mới `banTay.js`: đủ khớp, theo tay cầm hoặc theo ngón tay thật (hand-tracking). Tay trần hiện chỉ có ở phòng Điều dưỡng.
+- Mặt bàn xanh, nới sang trái, dụng cụ không đè nhau; khay hạt đậu đúng hình; thùng rác và hộp sắc nhọn có miệng mở.
+- Cài đặt: ứng dụng web (`manifest.json`, `sw.js`, `caiDat.js`, danh sách tệp `taiVe.json`). Mật khẩu lưu dạng băm; trang tĩnh công khai nên chỉ là rào nhẹ. Thêm, bớt tệp trong app thì phải cập nhật `taiVe.json`.
+- Đã thử trên máy, hai bên giường: 29 bước 100/100; đủ các lỗi nặng; cầm nắm bằng tay cầm và tay trần giả lập (`kimLuonThu.js`). CHƯA thử trong kính.
