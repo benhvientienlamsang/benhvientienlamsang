@@ -27,7 +27,7 @@ function vietGoi(g, s, x, y, w, px, { dam = false, mau = '#10302f', gian = 1.28,
 const caoGoi = (g, s, w, px, dam = false, gian = 1.28) => { chu(g, px, dam); return tachDong(g, s, w).length * px * gian; };
 
 // biển tên, nhãn mô phỏng, nhãn DrHuy
-gan(phong, bienTen(1.3), [-.75, 2.3, -3.02]);
+gan(phong, bienTen(1.3), [-.3, 2.52, -3.02]);
 const nhanMP = bangChu(1.5, .2, 1500, (g, W, H) => { g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, W, H); g.strokeStyle = '#0b4a4f'; g.lineWidth = 10; g.strokeRect(5, 5, W - 10, H - 10); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#0b2d32'; chu(g, 50, true); g.fillText('Hình ảnh mô phỏng phục vụ đào tạo, không phải người bệnh thật.', W / 2, H * .32); chu(g, 42); g.fillText('Simulated image for training purposes, not a real patient.', W / 2, H * .72); });
 gan(phong, nhanMP.m, [0, .5, -.669]);
 const bienNN = bangChu(.5, .15, 900, (g, W, H) => { g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, W, H); g.strokeStyle = '#0b4a4f'; g.lineWidth = 12; g.strokeRect(6, 6, W - 12, H - 12); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#0b2d32'; chu(g, 84, true); g.fillText('NGƯỜI NHÀ ẢO', W / 2, H * .32); chu(g, 70, true); g.fillText('VIRTUAL RELATIVE', W / 2, H * .74); });
@@ -36,7 +36,7 @@ gan(phong, nhanHieu(.16, { mau: '#ffffff' }), [-.78, .78, -.668]);
 /* ---------- phòng dựng bằng Blender và người nhà ---------- */
 let ke = null; const KHAY = V(.48, .975, -.86), NN = new THREE.Group(); NN.position.set(-.95, 0, -1.55); NN.rotation.y = .5; phong.add(NN); gan(NN, bienNN.m, [0, 1.9, 0]);
 const sanSang = (async () => {
-  const { scene: g } = await new GLTFLoader().loadAsync('mohinh/nhaThuoc.glb'); phong.add(g); ke = g.getObjectByName('keThuoc'); g.updateMatrixWorld(true);
+  const { scene: g } = await new GLTFLoader().loadAsync('mohinh/nhaThuoc.glb'); phong.add(g); g.traverse(o => { if (o.material?.map) { o.material.map.anisotropy = 8; o.material.map.needsUpdate = true; } }); ke = g.getObjectByName('keThuoc'); g.updateMatrixWorld(true);
   try { khoiNap(renderer); const { scene: me } = await napGlb('mohinh/meThu.glb'); me.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; const m = o.material, t = m.name, toc = /long01|ponytail01/.test(t), mo = /eyebrow|eyelashes/.test(t); m.transparent = mo; m.depthWrite = !mo; m.side = mo || toc ? THREE.DoubleSide : THREE.FrontSide; if (toc) m.alphaTest = .35; if (/high-poly/.test(t)) m.alphaTest = .5; m.metalness = 0; m.roughness = /high-poly/.test(t) ? .4 : .7; });
     const hop = new THREE.Box3().setFromObject(me), cao = hop.max.y - hop.min.y; if (cao > .2) { const k = 1.58 / cao; me.scale.multiplyScalar(k); me.position.y -= hop.min.y * k; } NN.add(me); } catch (e) { console.warn('Không nạp được người nhà', e); }
 })();
@@ -201,7 +201,7 @@ function tim() { // vật đang bị tia chĩa vào: ô trên bảng hoặc hộ
   return { diem: hs.point, xa: hs.distance, hop: HOP.find(h => h.m === hs.object) };
 }
 function bam(k) { if (!k) return; if (k.hop) { S.lay.has(k.hop.k) ? S.lay.delete(k.hop.k) : S.lay.add(k.hop.k); datHop(); ve(); } else if (k.nut >= 0) NUT[k.nut].fn(); }
-const nutRa = taoNutThoat(() => thoatKinh(renderer, () => { location.href = './#nhathuoc'; }), .34, true); nutRa.m.position.set(-1.55, 1.75, -3.0); phong.add(nutRa.m); nutRa.que.forEach(l => phong.add(l));
+const nutRa = taoNutThoat(() => thoatKinh(renderer, () => { location.href = './#nhathuoc'; }), .34, true); nutRa.m.position.set(1.75, 2.48, -3.0); phong.add(nutRa.m); nutRa.que.forEach(l => phong.add(l));
 function docTay() { let chi = -1; nutRa.capNhat(DK.map(d => ({ src: d.c.userData.src, tro: d.c })));
   for (const d of DK) { const src = d.c.userData.src, gp = src?.gamepad; d.c.visible = !!src; d.cham.visible = false; if (!gp) { d.truoc = false; continue; } const b = src.handedness === 'left' ? 'L' : 'R', v = (gp.buttons[0]?.value || 0) > .5;
     _m.identity().extractRotation(d.c.matrixWorld); ray.ray.origin.setFromMatrixPosition(d.c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(_m); const k = tim(); d.que.scale.z = k ? k.xa : 2.5; if (k) { d.cham.visible = true; d.cham.position.copy(k.diem); if (k.nut >= 0) chi = k.nut; }
