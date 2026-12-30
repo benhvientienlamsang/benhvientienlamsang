@@ -228,4 +228,5 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Hai chế độ: có hướng dẫn từng bước (chữ và giọng đọc) và không hướng dẫn (như khi thi). Đổi được ở trang mở đầu và ngay trong kính.
 - Trong kính có biển DNC và Bệnh viện Tiền Lâm Sàng, một chữ DrHuy trên xe dụng cụ, dòng "Thoát ra màn hình chọn bài".
 - Đã thử trên máy bằng tay cầm giả lập (`kimLuonMau.js`): làm đúng cả 29 bước đạt 100/100; bài cố ý làm sai bắt được N1, N2, N4, N5, N9, N12. CHƯA thử trong kính; tia chọn và giọng đọc chưa nghe thử trong kính.
-- Chưa làm: màn hình để giảng viên nhập y lệnh và tổ hợp ống (đang dùng ví dụ 500 ml trong 4 giờ và ba ống citrat, huyết thanh, EDTA, có ghi rõ là ví dụ trên phiếu); đậy nắp kim (N8 phần đậy nắp), đổ máu giữa các ống (N10) chưa có thao tác tương ứng.
+- Đã thêm nắp kim (đậy lại nắp kim đã dùng bằng hai tay thì ghi N8) và đổ máu giữa các ống (N10). Bài thử lỗi (`chayLoi`) bắt được N3, N6, N7, N8, N10, N11; cả 12 lỗi nặng đều đã chạy thử trên máy.
+- Chưa làm: màn hình để giảng viên nhập y lệnh và tổ hợp ống (đang dùng ví dụ 500 ml trong 4 giờ và ba ống citrat, huyết thanh, EDTA, có ghi rõ là ví dụ trên phiếu).

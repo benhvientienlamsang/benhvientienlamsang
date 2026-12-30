@@ -38,3 +38,22 @@ export function chay(tuy = {}) {
   lay('R', ongs[0]); dung('R', theoMa.hopMau.o.getWorldPosition(V())); lay('R', 'layNhiem'); lay('R', 'gel'); noi('hoSo'); for (const m of ['gioMau', 'viTri', 'dich', 'tocDo', 'gioTruyen', 'tinhTrang']) noi('hs:' + m); noi('ky'); ghi('E29');
   k.nopBai(); const d = k.tt.diem; return { tong: d.tong, dat: d.dat, nang: d.nang, thieu: d.D.filter(x => x[2] < x[3]).map(x => `${x[0]}:${x[2]}/${x[3]}`), gy: d.gy, nk, so: k.so, nhatKy: c.nhatKy };
 }
+// Bài thử các lỗi nặng N3, N6, N7, N8, N10, N11: (await import('./kimLuonMau.js')).chayLoi()
+export function chayLoi() {
+  const k = window.kl, { THREE, tay, c, TAY, DS, theoMa, CHO, DT } = k, V = (x, y, z) => new THREE.Vector3(x, y, z); k.renderer.setAnimationLoop(null);
+  const T = TAY[k.ben], buoc = (n = 1, dt = .1) => { for (let i = 0; i < n; i++) k.buoc(dt); }, lay = (b, d) => k.layVat(b, typeof d === 'string' ? (theoMa[d] || CHO[d] || { ma: d }) : d), toi = (b, P) => { tay[b].p.copy(P); }, dung = (b, P) => { if (P) toi(b, P); k.dungVat(b); }, cho = ma => CHO[ma].o.getWorldPosition(V()).add(V(0, ma === 'sacNhon' ? .13 : .2, 0)), xa = V(0, 1.3, .1);
+  const huongKim = (b, goc) => { const s = k.tren(T, tay[b].p), n = s.n.clone(), h = T.a.clone().negate().multiplyScalar(Math.cos(goc * Math.PI / 180)).addScaledVector(n, -Math.sin(goc * Math.PI / 180)); tay[b].q.setFromRotationMatrix(new THREE.Matrix4().lookAt(V(0, 0, 0), h, n)); return h; };
+  const sat = (bong, t) => { lay('R', bong); toi('R', k.matDa(T, t, T.uV(t), .002)); buoc(55); dung('R', cho('layNhiem')); buoc(55); }, dam = (t, lech = 0) => { toi('R', k.matDa(T, t, T.uV(t) + lech, .012)); huongKim('R', 20); buoc(2); toi('R', k.matDa(T, t, T.uV(t) + lech, -.003)); buoc(3); }, rut = t => { toi('R', k.matDa(T, t, T.uV(t), .03)); buoc(2); };
+  lay('R', 'gel'); k.chonHang({ k: 'tenMo' }); k.chonHang({ k: 'khop' }); k.so = 10; lay('R', 'gang');
+  lay('R', DS.find(d => d.loai === 'tui' && d.dung)); dung('R', k.MOC); lay('R', 'dayTruyen'); lay('R', 'bopBau');                       // không đuổi khí
+  lay('R', 'garo'); dung('R', k.matDa(T, -.25, 0, .01)); sat('bong1', .05); lay('R', 'holder'); dam(.05, .012); rut(.05); const hong = c.mau.hong;
+  dam(.05); const o1 = DS.find(d => d.loai === 'ong' && d.chat === 'citrat'), o2 = DS.find(d => d.loai === 'ong' && d.chat === 'edta' && d.han !== k.HAN_HET);   // N6: dùng lại kim
+  lay('L', o1); dung('L', V(0, 0, theoMa.holder.o.ong + .05).applyQuaternion(tay.R.q).add(tay.R.p)); buoc(30); k.layVat('L', { ma: 'thaoGaro', tayNB: T.s }); lay('L', o1); k.thaVat('L'); rut(.05);
+  toi('R', xa); lay('L', 'napKim'); dung('L', tay.R.p); k.thaVat('R');                                                                 // N8: đậy nắp hai tay
+  lay('R', o1); dung('R', o2.o.getWorldPosition(V())); k.thaVat('R');                                                                 // N10: đổ máu sang ống khác
+  lay('R', 'garo'); dung('R', k.matDa(T, .15, 0, .01)); sat('bong2', .45); lay('R', 'kl20'); dam(.45); tay.R.y = -1; for (let i = 0; i < 60 && (theoMa.kl20.luon || 0) < .4; i++) buoc(1, .05); tay.R.y = 1; buoc(2); // N7
+  tay.R.y = -1; for (let i = 0; i < 80 && c.kl.luon < 1; i++) buoc(); tay.R.y = 0; k.layVat('L', { ma: 'thaoGaro', tayNB: T.s }); tay.R.p.addScaledVector(T.a, .04); buoc(3); dung('R', cho('sacNhon')); const K = T.kimLuon;
+  lay('R', 'nutChan'); dung('R', K.dauNoi); lay('R', 'dauDay'); dung('R', K.dauNoi); toi('R', k.viTriKhoa()); tay.R.y = -1; buoc(5); tay.R.y = 0;   // N3: mở khi còn khí
+  sat('bong3', .05); lay('R', 'bomTiem'); dam(.05); rut(.05);                                                                          // N11: lấy máu tay đang truyền, phía trên
+  return { hongLanDau: hong, nang: [...c.nang].sort(), nk: c.nhatKy.filter(x => /LỖI/.test(x)) };
+}
