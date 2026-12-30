@@ -276,3 +276,8 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 
 ## Màn hình đầu: ảnh nền và nút kính mờ (30/12/2026, chờ duyệt)
 - Màn hình "Bạn muốn dùng theo cách nào?" dùng ảnh nền thầy gửi (`img/nenCua.webp`) thay nền xanh; khung và nút kiểu kính mờ, bo góc lớn. Chỉ đổi màn hình đầu, màn hình chọn bài giữ nguyên. Đã xem trên máy, chưa xem trên kính.
+
+## 30/12/2026: chữ màn hình đầu, cách cầm dụng cụ khâu, video giới thiệu
+- Màn hình đầu: đổi chữ "mất mạng" thành "mất kết nối", "Cần có mạng" thành "Cần duy trì internet". Đã đẩy cùng nút Cập nhật và ảnh nền (3514630).
+- VR khâu: bàn tay cầm kìm, kéo kiểu ba điểm tựa (đốt xa ngón I và ngón IV trong vòng, ngón II duỗi dọc thân, ngón III đỡ trước vòng dưới), nhíp kiểu cầm bút, theo tài liệu "Cách cầm dụng cụ trong khâu vết thương" thầy gửi. Tư thế tính bằng tối ưu số trên máy, bảng CAM trong khau.js. Vòng kìm, kéo nới bán kính 10,5 mm. Chưa đẩy, chưa thử trong kính.
+- Video giới thiệu 74 giây dựng ngoài repo (D:\Claude VR\video): cảnh quay từ app, giọng Piper vi_VN vais1000 hạ cao độ, nhạc và hiệu ứng tự tổng hợp bằng numpy.
