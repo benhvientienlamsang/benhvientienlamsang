@@ -6,5 +6,5 @@ self.addEventListener('activate', e => e.waitUntil((async () => { for (const k o
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.origin !== location.origin || r.headers.has('range')) return;
   const khoa = u.origin + (u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname);
-  e.respondWith((async () => { const kho = await caches.open(KHO); try { const p = await (/\/$|\.(html|js|json)$/.test(u.pathname) ? fetch(r.url, { cache: 'no-cache' }) : fetch(r)); if (p.status === 200 && p.type === 'basic') e.waitUntil(kho.put(khoa, p.clone())); return p; } catch (loi) { const p = await kho.match(khoa); if (p) return p; throw loi; } })());
+  e.respondWith((async () => { const kho = await caches.open(KHO); try { const p = await (/\/$|\.(html|js|css|json)$/.test(u.pathname) ? fetch(r.url, { cache: 'no-cache' }) : fetch(r)); if (p.status === 200 && p.type === 'basic') e.waitUntil(kho.put(khoa, p.clone())); return p; } catch (loi) { const p = await kho.match(khoa); if (p) return p; throw loi; } })());
 });

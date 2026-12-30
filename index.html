@@ -30,7 +30,12 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 #buocCai .ben{justify-content:center}#buocCai p,#buocCai li{font-size:1.6rem;max-width:50rem}#buocCai ol{margin:0;padding-left:2rem}
 #caiBuoc{display:grid;gap:1.4rem}.bieuTuong{display:flex;align-items:center;gap:1.4rem;font-size:2rem;font-weight:700}.bieuTuong img{width:7.5rem;border-radius:.375rem}
 #buocCai .hang .nut{width:28rem;max-width:100%}progress{width:100%;max-width:50rem;height:1.6rem;accent-color:var(--vang)}
-#capNhatTin{font-size:1.05rem;line-height:1.35;color:var(--phu)}#capNhatTin:empty{display:none}#hangCN{display:grid;gap:.5rem}
+#capNhat{position:fixed;left:1.5rem;bottom:1.25rem;z-index:30;width:3.5rem;height:3.5rem;padding:0;border:0;border-radius:50%;background:rgba(238,243,241,.94);color:#10302f;cursor:pointer;display:grid;place-items:center}
+#capNhat svg{width:2.3rem;height:2.3rem}#capNhat:hover,#capNhat:focus-visible{outline:.3rem solid var(--vang)}
+#capNhat::after{content:"";position:absolute;inset:-.3rem;border-radius:50%;padding:.3rem;background:conic-gradient(var(--vong,#2fae6b) calc(var(--tien,0)*1turn),transparent 0);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+#capNhat.loi{--vong:#d3222a;--tien:1}
+body.play #capNhat,body:has(#manVao:not([hidden])):has(#cua[hidden]) #capNhat,body:has(#cua:not([hidden])):has(#buocChon[hidden]) #capNhat{display:none}
+#manChon .ray{padding-bottom:5.75rem}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (orientation:portrait){#buocMk,#buocCai{flex-direction:column}.oMk{grid-template-columns:1fr}.ben{padding:1.5rem}#buocChon{padding:1.5rem}}
 </style>
@@ -45,14 +50,14 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <div class="hang"><button id="caiNgay" class="nut chinh" hidden>Cài vào Thư viện</button><button id="caiLai" class="nut chinh" hidden>Tải lại</button></div></div></div>
 </div>
 <section id="intro">
-<div id="manChon" class="man"><nav class="ray" aria-label="Nhóm bài"><div class="hieu"><img id="logo" src="img/logo.png" alt="Logo DNC">Bệnh viện<br>Tiền lâm sàng</div><button class="nhom" data-nhom="osce" aria-pressed="true">OSCE</button><button class="nhom" data-nhom="kynang" aria-pressed="false">Huấn luyện kỹ năng</button><div class="cuoi"><div id="hangCN" hidden><button id="capNhat" class="nut">Cập nhật</button><span id="capNhatTin" role="status"></span></div><button id="moCua" class="nut">Tải về cài</button><button class="nut" data-dk>Cách điều khiển</button></div></nav>
+<div id="manChon" class="man"><nav class="ray" aria-label="Nhóm bài"><div class="hieu"><img id="logo" src="img/logo.png" alt="Logo DNC">Bệnh viện<br>Tiền lâm sàng</div><button class="nhom" data-nhom="osce" aria-pressed="true">OSCE</button><button class="nhom" data-nhom="kynang" aria-pressed="false">Huấn luyện kỹ năng</button><div class="cuoi"><button id="moCua" class="nut">Tải về cài</button><button class="nut" data-dk>Cách điều khiển</button></div></nav>
 <div id="nhomOsce" class="luoi ba"><button class="the" data-ca="nhi"><img src="img/bai/nhi.webp" alt="" style="object-position:60% 50%"><span><b>Nhi khoa</b>Bé trai 4 tuổi khó thở</span></button><button class="the" data-ca="san"><img src="img/bai/san.webp" alt="" style="object-position:57% 50%"><span><b>Sản khoa</b>Co giật, thai 35 tuần</span></button><a class="the" href="VRnoisoi.html"><img src="img/bai/ngoai.webp" alt="" style="object-position:62% 50%"><span><b>Ngoại khoa</b>Cắt ruột thừa nội soi</span></a></div>
 <div id="nhomKynang" class="luoi nam" hidden><a class="the" href="VRkhau.html"><img src="img/bai/khau.webp" alt="" style="object-position:50% 50%"><span><b>Khâu vết thương</b>Xử lý vết thương, các kiểu khâu da</span></a><a class="the" href="VRkimluon.html?bai=mau"><img src="img/bai/rutMau.webp" alt="" style="object-position:30% 80%"><span><b>Rút máu</b>Lấy máu tĩnh mạch, chia ống, dán nhãn</span></a><a class="the" href="VRkimluon.html?bai=dich"><img src="img/bai/truyenDich.webp" alt="" style="object-position:50% 50%"><span><b>Truyền dịch</b>Đặt kim luồn, chỉnh số giọt</span></a><a class="the" href="VRkimluon.html?bai=phoi"><img src="img/bai/phoiHop.webp" alt="" style="object-position:35% 50%"><span><b>Phối hợp</b>Rút máu và truyền dịch</span></a><a class="the" href="VRkimluon.html?bai=truyenmau"><img src="img/bai/truyenMau.webp" alt="" style="object-position:30% 90%"><span><b>Truyền máu</b>Đối chiếu, theo dõi</span></a></div></div>
 <div id="manVao" class="man" hidden><div class="canh"><img id="anhCa" src="img/bai/nhi.webp" alt="" style="object-position:60% 50%"><p class="kn">Sản phẩm được thiết kế bởi ThS. BSNT. Trần Quốc Huy đến từ Bệnh Viện Tiền Lâm Sàng và TT HLKN Y Khoa - Trường KHSK - DNC</p></div>
 <div class="vao"><p class="thuoc" id="khoaCa">Nhi khoa</p><h1 id="case">Bé trai 4 tuổi khó thở</h1><p>Đánh giá, xử trí, theo dõi đáp ứng. Cuối ca có bảng điểm và phân tích.</p><button id="vr" class="nut chinh" disabled>Đang kiểm tra kính</button><button id="flat" class="nut">Chạy trên màn hình</button><div class="doi"><button class="nut" data-dk>Cách điều khiển</button><button class="nut" id="baiKhac">Chọn bài khác</button></div><p id="nogl" class="loi" hidden>Trình duyệt này đang tắt WebGL nên không dựng được phòng 3D. Hãy mở bằng Chrome, Edge hoặc trình duyệt trong kính và bật tăng tốc phần cứng.</p><p id="why" class="loi" role="status"></p><p class="nho duoi"><b>Hình ảnh mô phỏng phục vụ đào tạo, không phải người bệnh thật.</b><br>Simulated image for training purposes, not a real patient.</p></div></div>
 </section>
 <dialog class="dk" id="dk" aria-labelledby="dkTen"><div class="dkDau"><h2 id="dkTen">Cách điều khiển</h2><form method="dialog"><button class="nut nhat">Đóng</button></form></div><div class="dkThan" tabindex="0"><p><b>Trong kính:</b> chĩa tay cầm vào vật, bóp cò để chọn. Chĩa xuống sàn để di chuyển. Cần gạt để xoay và chỉnh độ cao.</p><p><b>Thoát:</b> nút đỏ THOÁT gắn trên vách tường, chĩa vào, bóp cò hai lần để ra ngoài.</p><p><b>Trên máy tính:</b> kéo chuột để nhìn quanh, bấm vật để cầm, bấm sàn hoặc phím W A S D để đi.</p><p>Bài Ngoại khoa và các bài kỹ năng có cách cầm dụng cụ riêng, xem ở màn hình vào bài đó.</p></div></dialog>
-<div id="bar"><button id="vr2" class="alt" hidden>Vào kính</button><button id="snd" class="alt" aria-pressed="true">Tắt tiếng</button><button id="again" class="alt">Làm lại</button><button id="ra" class="alt">✕ Thoát</button></div>
+<button id="capNhat" aria-label="Lấy bản mới"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h-4v12a10 10 0 0 0 20 0V6h-4"/><path d="M20 28v5a9 9 0 0 0 18 0v-6"/><circle cx="38" cy="22" r="4.6"/><circle cx="38" cy="22" r="1" fill="currentColor"/></svg></button><div id="bar"><button id="vr2" class="alt" hidden>Vào kính</button><button id="snd" class="alt" aria-pressed="true">Tắt tiếng</button><button id="again" class="alt">Làm lại</button><button id="ra" class="alt">✕ Thoát</button></div>
 <div id="hint">Kéo để nhìn quanh, bấm vật có nhãn để dùng, bấm sàn để di chuyển</div>
 <div id="live" aria-live="polite"></div>
 <script>
@@ -71,7 +76,7 @@ for(const b of document.querySelectorAll('[data-dk]'))b.onclick=()=>$('dk').show
 const h=location.hash.slice(1);nhom(h==='kynang'||!h&&nho('nhom')==='kynang'?'kynang':'osce');if(CA[h])vaoCa(h)}
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="caiDat.js?v=5"></script>
+<script type="module" src="caiDat.js?v=6"></script>
 <script type="module" src="app.js?v=11"></script>
 </body>
 </html>

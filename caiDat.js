@@ -19,14 +19,14 @@ async function taiDu() { if (dang) return; dang = true; const tin = $('caiTin'),
     await Promise.all([1, 2, 3, 4].map(chay)); th.hidden = true; hienCai();
   } catch (e) { th.hidden = true; $('caiTen').textContent = 'Chưa tải xong'; tin.textContent = `${e.message}. Kiểm tra kết nối internet rồi thử lại, hoặc dùng trực tiếp.`; $('caiLai').hidden = false; } dang = false; }
 function hienCai() { if (dang && $('caiThanh').hidden === false) return; $('caiNgay').hidden = !moiCai; $('caiBuoc').hidden = false; $('caiCoNut').hidden = !moiCai; $('caiTay').hidden = !!moiCai; $('caiTen').textContent = 'Đã tải xong, còn một bước'; $('caiTin').textContent = 'Ứng dụng chưa nằm trong Thư viện.'; }
-// Nút Cập nhật (chỉ hiện ở bản đã cài): hỏi lại máy chủ từng tệp, cất bản mới rồi mở lại. Không phải cài lại.
-const nutCN = $('capNhat'), tinCN = $('capNhatTin'), dau = r => r ? (r.headers.get('etag') || r.headers.get('last-modified') || r.headers.get('content-length')) : null;
-if (daCai) { $('hangCN').hidden = false; $('moCua').hidden = true; }
-nutCN.onclick = async () => { if (dang) return; dang = true; nutCN.disabled = true; let doi = 0, xong = 0;
-  try { if (!navigator.onLine) throw new Error('đang mất kết nối'); const reg = await navigator.serviceWorker?.register('sw.js').catch(() => null); await reg?.update().catch(() => { });
-    const ds = await fetch('taiVe.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('không đọc được danh sách tệp'); return r.json(); }), kho = await caches.open(KHO), hang = ds.map(x => x[0]);
-    const chay = async () => { while (hang.length) { const f = hang.shift(), u = new URL(f, location.href).href, cu = await kho.match(u), p = await fetch(u, { cache: 'no-cache' }); if (!p.ok) throw new Error('không tải được ' + f); if (dau(cu) !== dau(p)) doi++; await kho.put(u, p); tinCN.textContent = `Đang kiểm tra ${++xong}/${ds.length} tệp`; } };
-    await Promise.all([1, 2, 3, 4].map(chay));
-    if (doi) { tinCN.textContent = `Đã cập nhật ${doi} tệp. Đang mở lại.`; setTimeout(() => location.reload(), 900); } else tinCN.textContent = 'Đang là bản mới nhất.';
-  } catch (e) { tinCN.textContent = `Chưa cập nhật được: ${e.message}. Kiểm tra kết nối internet rồi bấm lại.`; } dang = false; nutCN.disabled = false; };
+// Nút hình ống nghe: lấy bản mới rồi mở lại. Bản đã cài: hỏi lại máy chủ từng tệp và cất vào kho. Trên trình duyệt: chỉ lấy lại trang và mã, tệp lớn dùng bộ nhớ đệm.
+// Vòng xanh chạy quanh nút là tiến độ, vòng đỏ là chưa lấy được.
+const nutCN = $('capNhat'), dau = r => r ? (r.headers.get('etag') || r.headers.get('last-modified') || r.headers.get('content-length')) : null;
+if (daCai) $('moCua').hidden = true;
+nutCN.onclick = async () => { if (dang) return; dang = true; nutCN.disabled = true; nutCN.classList.remove('loi'); let xong = 0; const tien = v => nutCN.style.setProperty('--tien', v); tien(.03);
+  try { if (!navigator.onLine) throw new Error('đang mất kết nối'); const reg = await navigator.serviceWorker?.getRegistration().catch(() => null); await reg?.update().catch(() => { });
+    const ds = (await fetch('taiVe.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('không đọc được danh sách tệp'); return r.json(); })).map(x => x[0]), kho = daCai && window.caches ? await caches.open(KHO) : null, hang = kho ? ds : ds.filter(f => /\.(html|js|css|json)$/.test(f)), tong = hang.length;
+    const chay = async () => { while (hang.length) { const f = hang.shift(), u = new URL(f, location.href).href, p = await fetch(u, { cache: 'no-cache' }); if (!p.ok) throw new Error('không tải được ' + f); if (kho) { if (dau(await kho.match(u)) !== dau(p)) await kho.put(u, p); else p.body?.cancel(); } else await p.arrayBuffer(); tien(++xong / tong); } };
+    await Promise.all([1, 2, 3, 4].map(chay)); setTimeout(() => location.reload(), 500);
+  } catch (e) { nutCN.classList.add('loi'); console.warn('Chưa lấy được bản mới:', e.message); } dang = false; nutCN.disabled = false; };
 $('caiLai').onclick = taiDu; $('caiNgay').onclick = async () => { if (!moiCai) return hienCai(); const m = moiCai; moiCai = null; m.prompt(); const r = await m.userChoice; if (r.outcome !== 'accepted') hienCai(); };

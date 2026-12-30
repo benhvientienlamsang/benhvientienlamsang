@@ -269,7 +269,7 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Người máy thử `chayTheoDau()` làm cả động tác chà tay. Giọng chưa được người nghe kiểm tra.
 
 ## Nút Cập nhật cho bản đã cài (30/12/2026, chờ duyệt)
-- Bản đã cài vào Thư viện có nút "Cập nhật" ở màn hình chọn bài: hỏi lại máy chủ từng tệp trong `taiVe.json`, cất bản mới, báo số tệp đã đổi rồi tự mở lại. Không phải gỡ hay cài lại.
+- (Từ 30/12 tối: nút này là hình ống nghe nhỏ ở góc dưới bên trái, không chữ, hiện cả trên trình duyệt.) Bản đã cài vào Thư viện có nút "Cập nhật": hỏi lại máy chủ từng tệp trong `taiVe.json`, cất bản mới, báo số tệp đã đổi rồi tự mở lại. Không phải gỡ hay cài lại.
 - `sw.js`: trang và mã (html, js, json) luôn hỏi lại máy chủ khi có mạng, nên mở app là có mã mới; tệp lớn vẫn dùng bộ nhớ đệm thường.
 - Đã thử trên máy: lần đầu cất 104 tệp, bấm lại báo "Đang là bản mới nhất", đổi một tệp thì báo "Đã cập nhật 1 tệp". CHƯA thử trên kính. Biểu tượng trong Thư viện do kính tự đọc lại từ `manifest.json`, nút này không ép được.
 - Bỏ dòng "Cả hai cách đều nhận tay cầm Meta Quest 3S..." ở màn hình đầu.
