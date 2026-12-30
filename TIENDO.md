@@ -336,3 +336,4 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - 12 hộp không in hàm lượng vì Dược thư không nêu đúng dạng đó: Ibuprofen hỗn dịch uống (chỉ có sirô 20 mg/ml), Calci ống uống, Nystatin bột rơ miệng, Oresol, Albendazol viên nhai, Mebendazol viên nhai, Insulin trộn sẵn lọ, Kẽm gluconat siro, Sắt + acid folic, Ringer lactat, Glucose 5%, Natri clorid 0,9% (hai mục cuối đã có nồng độ trong tên).
 - [DUYỆT] Số mg trong 1 giọt: Dược thư chỉ nêu theo giọt ở Vitamin D3; các thuốc khác chưa ghi, chờ thầy quyết có quy đổi theo quy ước 1 ml khoảng 20 giọt hay không.
 - Thẻ thu chữ xuống 17 đến 18 px ở 31 thuốc để đủ chỗ; cần xem trong kính có đọc được không. Đã thử trên máy tính, chưa đẩy lên GitHub.
+- Theo góp ý của thầy: chỉ thuốc uống dạng nhỏ giọt mới ghi theo giọt. Vitamin D3 in trên hộp 200 IU/giọt (Dược thư nêu); Simethicon ghi Dược thư không nêu lượng trong 1 giọt. Bỏ ý định quy đổi 20 giọt/ml cho mọi chế phẩm nước.
