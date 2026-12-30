@@ -22,3 +22,5 @@ Giọng đọc bài truyền máu và các câu nhắc thêm (`audio/truyenmau.*
 Giọng đọc bài nội soi (`audio/noisoi.*`): cùng Piper vi_VN vais1000 (dữ liệu VAIS-1000, CC BY 4.0), tạo ngày 30/12/2026.
 Giọng đọc bài kim luồn: Piper vi_VN vais1000 (dữ liệu VAIS-1000, CC BY 4.0), chạy trên máy; giọng người bệnh là cùng giọng đã hạ cao độ.
 Ảnh nền màn hình đầu `img/nenCua.webp`: do thầy Trần Quốc Huy cung cấp ngày 30/12/2026; nguồn gốc và giấy phép CHỜ thầy xác nhận.
+Trình tự buộc nút bằng dụng cụ: Boston University School of Medicine, Instrument Tie (bumc.bu.edu/surgery/training/technical-training/instrument-tie) và University of Bristol, Clinical Skills: Instrument Tie. Cách cầm bơm tiêm, giá đỡ khi lấy máu: Indian Hills Community College MLT112, unit 3 procedure; Greiner Bio-One, Blood Collection Manual.
+Giọng đọc `audio/thaotac.*`: cùng Piper vi_VN vais1000, tạo ngày 30/12/2026.

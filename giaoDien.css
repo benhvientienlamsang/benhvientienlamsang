@@ -63,7 +63,7 @@ dialog.dk[open]{display:flex;flex-direction:column}
 dialog.dk::backdrop{background:rgba(4,16,16,.72)}
 .dkDau{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.5rem}
 .dkDau h2{margin:0;font-size:2rem;line-height:1.2}.dkDau .nut{min-width:10rem}
-.dkThan{overflow:auto;padding:0 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.9rem}.dkThan p{margin:0;max-width:62rem}
+.dkThan{overflow:auto;padding:0 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.9rem}.dkThan p,.dkThan ol{margin:0;max-width:62rem}.dkThan ol{padding-left:2rem}
 .dkThan>*{flex:none}#tayCam{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 @media (orientation:portrait){ /* điện thoại dựng đứng: vẫn dùng được, xếp dọc và cuộn */
 :root{font-size:12.5px}.man{flex-direction:column;overflow:auto}.ray,.vao{width:100%}.ray{padding:1.25rem}.cuoi{margin-top:0}.luoi,.luoi.ba,.luoi.nam{flex:none;grid-template-columns:1fr;grid-template-rows:none}.luoi .the,.luoi.nam .the:nth-child(n){grid-column:auto}.the img{flex:none;height:14rem}.canh{flex:none}.canh>img{flex:none;height:22rem}.vao{overflow:visible}

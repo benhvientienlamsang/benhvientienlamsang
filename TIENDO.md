@@ -294,3 +294,10 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Khâu: kim móc da nhạy hơn (POP0, TENT, GAN, TAM_KEP), da đội lên trước khi mũi kim ló ra. Móc nông 0,25 mm cũng ăn vào da.
 - Nội soi: hướng dẫn 9 bước và 3 lời nhắc, có mũi tên, bảng đánh dấu bước, giọng đọc `audio/noisoi.*` (lời nằm ở `HD` trong noiSoi.js, sửa lời phải tạo lại giọng). Tắt, bật bằng ô chọn ở màn hình vào bài hoặc bấm cần gạt tay trái; thêm `?thi` thì tắt.
 - Đã chạy người máy trên máy tính: kim luồn 100 điểm, bốn bài khâu mẫu giữ nguyên điểm, nội soi đi hết các bước. CHƯA thử trong kính.
+
+## Thế cầm bơm tiêm, ống nghiệm, buộc nút bằng kìm, cắt chỉ bằng kéo (30/12/2026, tối)
+- `CAM_DC` trong banTay.js: vị trí từng ngón cho bơm tiêm khi đâm (cái trên, trỏ giữa áp út dưới), khi bơm (trỏ, giữa móc tai bơm, cái ấn pít tông), khi rút (tay kia kẹp đuôi pít tông), giá đỡ chân không, cầm ống nghiệm, ấn ống vào giá đỡ. Giải bằng bình phương tối thiểu theo kích thước dụng cụ trong kimLuonDo.js: đổi kích thước dụng cụ thì phải giải lại.
+- Trong kính, cần gạt không còn điều khiển pít tông. Rút: tay kia nắm đuôi pít tông kéo lùi. Bơm rửa: giữ nút bên, bóp cò từ từ.
+- Khâu: bỏ nút A (quấn nhanh), nút X (cắt) và cách quấn tay. Một vòng nút phải đủ: nhíp giữ đầu dài, kìm đi trọn vòng, kẹp đuôi, lùi cho đuôi chui qua (17 mm), kéo hai phía đối nhau. Nhả giữa chừng thì tuột.
+- Cắt chỉ chỉ bằng kéo, từng đầu một, kéo mở ngậm theo cò, ngón cái và áp út theo vòng kéo. Khâu vắt: mũi đầu chỉ cắt đuôi ngắn.
+- Bài máy làm mẫu viết lại theo đúng các động tác này; bốn bài mẫu đều đủ ba vòng, đổi chiều. CHƯA thử trong kính.
