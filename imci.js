@@ -72,7 +72,7 @@ const conThieu = () => S.c.can.filter(i => !S.da[i]);
 
 /* ---------- bảng thao tác ---------- */
 const W = 1600, H = 1000; let NUT = [], chiVao = -1;
-const B = bangChu(1.44, .9, W); B.m.position.set(1.12, 1.5, -1.25); B.m.rotation.set(-.08, -.62, 0, 'YXZ'); phong.add(B.m); gan(B.m, bienTen(.62), [0, .575, 0]); // logo và tên bệnh viện luôn đi cùng bảng thao tác
+const B = bangChu(1.44, .9, W); B.m.position.set(1.12, 1.5, -1.25); B.m.rotation.set(-.08, -.62, 0, 'YXZ'); phong.add(B.m);
 function nut(g, x, y, w, h, nhan, fn, { chon = false, tat = false, px = 34, mau = null, trai = false, nen = null, phu = null } = {}) {
   const i = NUT.length, dangChi = i === chiVao && !tat; NUT.push({ x, y, w, h, nhan, fn: tat ? null : fn });
   g.beginPath(); g.roundRect(x, y, w, h, 16); g.fillStyle = tat ? '#d5dcda' : chon ? (mau || '#0b6b62') : dangChi ? '#ffe9a8' : (nen || '#ffffff'); g.fill(); g.lineWidth = chon || dangChi ? 5 : 3; g.strokeStyle = tat ? '#b5c0bd' : chon ? '#063f3a' : dangChi ? '#c98a00' : (mau || '#6f9b97'); g.stroke();
