@@ -24,7 +24,7 @@ function tachDong(g, s, w) { const ra = []; let d = ''; for (const tu of String(
 function vietGoi(g, s, x, y, w, px, { dam = false, mau = '#10302f', gian = 1.28, giua = false } = {}) { chu(g, px, dam); g.fillStyle = mau; g.textAlign = giua ? 'center' : 'left'; g.textBaseline = 'top'; for (const d of tachDong(g, s, w)) { g.fillText(d, giua ? x + w / 2 : x, y); y += px * gian; } return y; }
 const caoGoi = (g, s, w, px, dam = false, gian = 1.28) => { chu(g, px, dam); return tachDong(g, s, w).length * px * gian; };
 
-gan(phong, bienTen(.8), [-1.0, 2.43, -3.485]); gan(phong, bienTen(1.7), [-2.585, 2.05, -1.25], [0, Math.PI / 2, 0]); // biển lớn trên tường trái, thấy rõ từ chỗ đứng khám // biển logo DNC và tên bệnh viện trên tường sau, bên trái cửa sổ, thấy ngay khi vào phòng
+gan(phong, bienTen(1.7), [-2.585, 2.05, -1.25], [0, Math.PI / 2, 0]); // biển lớn trên tường trái, thấy rõ từ chỗ đứng khám // biển logo DNC và tên bệnh viện trên tường sau, bên trái cửa sổ, thấy ngay khi vào phòng
 
 /* ---------- phòng dựng bằng Blender, trẻ và mẹ ---------- */
 const DUNG_CU = { dcDongHo: ['ho2', 'Đồng hồ đếm nhịp thở'], dcNhietKe: ['s0', 'Nhiệt kế'], dcMuac: ['dd2', 'Thước đo vòng cánh tay MUAC'], dcCoc: ['tc5', 'Cốc nước và thìa'], dcOngNghe: ['ho4', 'Ống nghe'], dcSo: ['k1', 'Sổ tiêm chủng'], dcCan: ['dd3', 'Cân trẻ nhỏ'] };
