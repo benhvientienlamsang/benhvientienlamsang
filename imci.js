@@ -24,7 +24,7 @@ function tachDong(g, s, w) { const ra = []; let d = ''; for (const tu of String(
 function vietGoi(g, s, x, y, w, px, { dam = false, mau = '#10302f', gian = 1.28, giua = false } = {}) { chu(g, px, dam); g.fillStyle = mau; g.textAlign = giua ? 'center' : 'left'; g.textBaseline = 'top'; for (const d of tachDong(g, s, w)) { g.fillText(d, giua ? x + w / 2 : x, y); y += px * gian; } return y; }
 const caoGoi = (g, s, w, px, dam = false, gian = 1.28) => { chu(g, px, dam); return tachDong(g, s, w).length * px * gian; };
 
-gan(phong, bienTen(.95), [1.9, 2.28, -3.485]);
+gan(phong, bienTen(.8), [-1.0, 2.43, -3.485]); // biển logo DNC và tên bệnh viện trên tường sau, bên trái cửa sổ, thấy ngay khi vào phòng
 
 /* ---------- phòng dựng bằng Blender, trẻ và mẹ ---------- */
 const DUNG_CU = { dcDongHo: ['ho2', 'Đồng hồ đếm nhịp thở'], dcNhietKe: ['s0', 'Nhiệt kế'], dcMuac: ['dd2', 'Thước đo vòng cánh tay MUAC'], dcCoc: ['tc5', 'Cốc nước và thìa'], dcOngNghe: ['ho4', 'Ống nghe'], dcSo: ['k1', 'Sổ tiêm chủng'], dcCan: ['dd3', 'Cân trẻ nhỏ'] };
@@ -72,7 +72,7 @@ const conThieu = () => S.c.can.filter(i => !S.da[i]);
 
 /* ---------- bảng thao tác ---------- */
 const W = 1600, H = 1000; let NUT = [], chiVao = -1;
-const B = bangChu(1.44, .9, W); B.m.position.set(1.12, 1.5, -1.25); B.m.rotation.set(-.08, -.62, 0, 'YXZ'); phong.add(B.m);
+const B = bangChu(1.44, .9, W); B.m.position.set(1.12, 1.5, -1.25); B.m.rotation.set(-.08, -.62, 0, 'YXZ'); phong.add(B.m); gan(B.m, bienTen(.62), [0, .575, 0]); // logo và tên bệnh viện luôn đi cùng bảng thao tác
 function nut(g, x, y, w, h, nhan, fn, { chon = false, tat = false, px = 34, mau = null, trai = false, nen = null, phu = null } = {}) {
   const i = NUT.length, dangChi = i === chiVao && !tat; NUT.push({ x, y, w, h, nhan, fn: tat ? null : fn });
   g.beginPath(); g.roundRect(x, y, w, h, 16); g.fillStyle = tat ? '#d5dcda' : chon ? (mau || '#0b6b62') : dangChi ? '#ffe9a8' : (nen || '#ffffff'); g.fill(); g.lineWidth = chon || dangChi ? 5 : 3; g.strokeStyle = tat ? '#b5c0bd' : chon ? '#063f3a' : dangChi ? '#c98a00' : (mau || '#6f9b97'); g.stroke();
