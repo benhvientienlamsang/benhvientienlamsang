@@ -219,3 +219,13 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Con trỏ: bàn tay trống luôn có tia thẳng; trúng dụng cụ thì tia xanh và có vòng tròn.
 - Bàn tay: ngón 3, 4, 5 nắm trọn cán, ngón 2 duỗi theo thân, ngón cái tì lên. Kìm, kéo, nhíp, bơm tiêm có cán dài hơn cho vừa tay.
 - Đã thử trên máy: 32 kiểu chuyển động ngẫu nhiên và một lượt buộc ba vòng bằng tay cầm giả lập, không có khung hình nào hai cọng xuyên nhau khi hai tay giữ chỉ. Bản này CHƯA thử trong kính.
+## HLKN Điều dưỡng: VR lấy máu, đặt kim luồn, truyền dịch (30/12/2026, bản thử, chờ duyệt)
+- Trang mới `VRkimluon.html` (mã `kimLuon.js`, `kimLuonDo.js`), có trong mục HLKN của màn hình chọn. Kịch bản và nguyên văn quy trình của thầy ở `BANGKIMLUON.md`.
+- Làm theo đúng tài liệu 29 bước, thang điểm 100, 12 lỗi nặng. Lấy máu bằng kim riêng (bơm tiêm hoặc kim chân không), không lấy qua kim luồn.
+- Người bệnh nam 32 tuổi hư cấu (`mohinh/benhNhanNam.glb`), mặc bộ pyjama bệnh nhân nam kẻ sọc (áo cài nút, quần dài), nhãn BỆNH NHÂN ẢO trên ngực và vòng tay.
+- Người bệnh sợ kim: có chỉ số lo sợ ẩn, giảm khi điều dưỡng giải thích thật, báo trước; tăng khi nói dối "không đau" hoặc gạt đi. Khi kim qua da: nhăn mặt, kêu đau, mức cao thì giật tay làm trượt kim. Không tính vào 100 điểm.
+- Giọng đọc tạo sẵn bằng Piper (cùng cách ca Nhi, Sản): 55 câu hướng dẫn, 25 câu của người bệnh (`audio/kimluon.*`, tạo lại bằng `congcu/giongKim.py` khi sửa lời).
+- Hai chế độ: có hướng dẫn từng bước (chữ và giọng đọc) và không hướng dẫn (như khi thi). Đổi được ở trang mở đầu và ngay trong kính.
+- Trong kính có biển DNC và Bệnh viện Tiền Lâm Sàng, một chữ DrHuy trên xe dụng cụ, dòng "Thoát ra màn hình chọn bài".
+- Đã thử trên máy bằng tay cầm giả lập (`kimLuonMau.js`): làm đúng cả 29 bước đạt 100/100; bài cố ý làm sai bắt được N1, N2, N4, N5, N9, N12. CHƯA thử trong kính; tia chọn và giọng đọc chưa nghe thử trong kính.
+- Chưa làm: màn hình để giảng viên nhập y lệnh và tổ hợp ống (đang dùng ví dụ 500 ml trong 4 giờ và ba ống citrat, huyết thanh, EDTA, có ghi rõ là ví dụ trên phiếu); đậy nắp kim (N8 phần đậy nắp), đổ máu giữa các ống (N10) chưa có thao tác tương ứng.

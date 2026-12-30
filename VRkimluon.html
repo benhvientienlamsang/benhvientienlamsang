@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>VR lấy máu, đặt kim luồn, truyền dịch - Bệnh viện Tiền lâm sàng</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:BVP;font-weight:500;src:url(lib/be-vietnam-pro-latin-500-normal.woff2) format("woff2")}@font-face{font-family:BVP;font-weight:700;src:url(lib/be-vietnam-pro-latin-700-normal.woff2) format("woff2")}@font-face{font-family:BVPV;font-weight:500;src:url(lib/be-vietnam-pro-vietnamese-500-normal.woff2) format("woff2")}@font-face{font-family:BVPV;font-weight:700;src:url(lib/be-vietnam-pro-vietnamese-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;overflow:hidden;background:#0b4a4f;color:#fff;font:500 16px/1.5 BVP,BVPV,"Segoe UI",sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+section{position:fixed;left:0;top:0;bottom:0;width:min(460px,100%);background:#0b4a4f;padding:24px 26px;display:flex;flex-direction:column;justify-content:safe center;gap:14px;overflow:auto}.chay section{display:none}h1{font-size:26px;line-height:1.15;margin:0}p{margin:0;color:#dcebe9}b{color:#fff}
+button{font:700 16px/1.2 BVP,BVPV,"Segoe UI",sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:8px;cursor:pointer;background:#ff6b57;color:#2a0a05}button.phu{background:#fff;color:#0b4a4f}button:disabled{background:#5d8588;color:#d5e3e2;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}.hang{display:flex;flex-wrap:wrap;gap:12px}.mp{background:#fff;color:#0b2d32;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.4}.mp b{color:#0b2d32}
+#brand{background:#fff;border-radius:10px;padding:10px 14px;text-align:center}#brand img{display:block;height:66px;margin:0 auto 6px}#brand b{color:#0a7d33;font-size:21px;line-height:1.25}.kn{font-size:13px;color:#b9d3d0}
+label.hd{display:flex;gap:10px;align-items:center;background:#12636a;border-radius:8px;padding:10px 12px;cursor:pointer}label.hd input{width:22px;height:22px;accent-color:#ffd45e}
+#thoat{position:fixed;right:14px;top:14px;display:none;background:#fff;color:#0b4a4f;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px}.chay #thoat{display:block}
+</style></head><body><canvas id="c" aria-label="Phòng bệnh 3D"></canvas><a id="thoat" href="./">Thoát</a>
+<section><div id="brand"><img src="img/logo.png" alt="Logo DNC"><b>BỆNH VIỆN TIỀN LÂM SÀNG</b></div><h1>VR lấy máu tĩnh mạch, đặt kim luồn, truyền dịch</h1>
+<p>Huấn luyện kỹ năng điều dưỡng: 29 bước theo đúng thứ tự, thang điểm 100, 12 lỗi nặng. Người bệnh nam 32 tuổi, sợ kim: cần tư vấn trước khi đâm, người bệnh phản ứng đau khi kim qua da. Máu xét nghiệm lấy bằng kim riêng, không lấy qua kim luồn.</p>
+<label class="hd"><input type="checkbox" id="hd" checked><span><b>Có hướng dẫn từng bước</b> (hiện gợi ý và đọc to). Bỏ chọn để tự làm như khi thi, chỉ chấm điểm ở cuối.</span></label>
+<div class="hang"><button id="kinh" disabled>Đang kiểm tra kính</button><button id="may" class="phu">Xem trên máy tính</button></div>
+<p><b>Chọn bằng tia:</b> bàn tay trống hướng vào dụng cụ, câu nói hoặc nút thì hiện tia vàng; bóp cò để lấy hoặc chọn. Dừng tia trên dụng cụ để đọc nhãn và hạn dùng.</p>
+<p><b>Dùng dụng cụ:</b> đưa dụng cụ đang cầm tới đúng chỗ rồi bóp cò (garô lên cánh tay, bông cồn lau trên da, ống nghiệm vào holder, rác vào đúng thùng). Nút bên: đặt dụng cụ về xe.</p>
+<p><b>Kim:</b> đưa mũi kim vào da theo góc cầm thật; xem màn hình cận và mặt cắt. Tay kia bóp cò cạnh chỗ chọc để căng da hoặc ấn chặn tĩnh mạch. Cần gạt của tay cầm kim: kéo về sau để rút pít tông, đẩy về trước để luồn ống nhựa hoặc bơm.</p>
+<p><b>Dây truyền:</b> đặt tay trống tại khóa con lăn, gạt cần để mở hoặc khóa; đếm giọt theo đồng hồ treo tường; nút A hoặc X để chốt tốc độ.</p>
+<p><b>Nói với người bệnh, ghi hồ sơ, nộp bài, thoát:</b> chọn dòng trên bảng bên phải.</p>
+<p class="mp"><b>Hình ảnh mô phỏng phục vụ đào tạo, không phải người bệnh thật.</b><br>Simulated image for training purposes, not a real patient.</p><p><a href="./" style="color:#ffd45e">← Về màn hình chọn bài</a></p><p class="kn">Sản phẩm được thiết kế bởi ThS. BSNT. Trần Quốc Huy đến từ Bệnh Viện Tiền Lâm Sàng và TT HLKN Y Khoa - Trường KHSK - DNC</p></section>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script><script type="module" src="kimLuon.js?v=1"></script></body></html>
