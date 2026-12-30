@@ -62,7 +62,7 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <canvas id="c" tabindex="0" aria-label="Phòng cấp cứu nhi 3D. Dùng phím mũi tên trái phải để chuyển mục, Enter để chọn."></canvas>
 <div id="cua" role="dialog" aria-modal="true" aria-label="Chọn cách dùng ứng dụng"><div class="hop">
 <div class="logo"><img src="img/logo.png" alt="Logo DNC"><b>BỆNH VIỆN TIỀN LÂM SÀNG</b></div>
-<div id="buocChon"><h1>Bạn muốn dùng theo cách nào?</h1><button id="trucTiep"><b>Dùng trực tiếp</b><span>Vào ngay trên trình duyệt, không cần cài. Cần có mạng.</span></button><button id="taiVe" class="alt"><b>Tải về cài</b><span>Có biểu tượng trong Thư viện của kính, dùng được khi mất mạng. Cần mật khẩu.</span></button></div>
+<div id="buocChon"><h1>Bạn muốn dùng theo cách nào?</h1><button id="trucTiep"><b>Dùng trực tiếp</b><span>Vào ngay trên trình duyệt, không cần cài. Cần duy trì internet.</span></button><button id="taiVe" class="alt"><b>Tải về cài</b><span>Có biểu tượng trong Thư viện của kính, dùng được khi mất kết nối. Cần mật khẩu.</span></button></div>
 <form id="buocMk" hidden autocomplete="off"><h1>Nhập mật khẩu để tải về</h1><input id="mk" type="password" aria-label="Mật khẩu tải ứng dụng" autocomplete="off" autocapitalize="characters" spellcheck="false" required><p id="mkLoi" role="alert"></p><div class="hang"><button>Tải ứng dụng</button><button type="button" id="mkLui" class="alt">Quay lại</button></div></form>
 <div id="buocCai" hidden><h1>Cài ứng dụng</h1><progress id="caiThanh" max="1" value="0" aria-label="Tiến độ tải"></progress><p id="caiTin" role="status">Đang chuẩn bị.</p><div id="caiBuoc" hidden><p><b>Còn một bước nữa. Ứng dụng CHƯA nằm trong Thư viện.</b></p><ol><li>Bấm nút "Cài vào Thư viện" bên dưới nếu có. Nếu không có, mở menu ba chấm của trình duyệt trong kính và chọn mục cài đặt (Install).</li><li>Kính hỏi thì chọn đồng ý.</li><li>Mở Thư viện ứng dụng, tìm tên <b>VR BVTLS</b>.</li></ol></div><div class="hang"><button id="caiNgay" hidden>Cài vào Thư viện</button><button id="caiLai" hidden>Tải lại</button><button id="vaoLuon" class="alt">Vào chọn bài</button></div></div>
 </div></div>
@@ -87,7 +87,7 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 addEventListener('DOMContentLoaded',()=>{const c=document.createElement('canvas');if(c.getContext('webgl2'))return;const v=document.getElementById('vr'),f=document.getElementById('flat');v.textContent='Không mở được 3D';f.disabled=true;document.getElementById('nogl').hidden=false});
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="caiDat.js?v=3"></script>
+<script type="module" src="caiDat.js?v=4"></script>
 <script type="module" src="app.js?v=10"></script>
 </body>
 </html>
