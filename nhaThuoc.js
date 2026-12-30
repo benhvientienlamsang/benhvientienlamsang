@@ -212,7 +212,7 @@ function theThuoc(i, diem) {
   const co = tt && MUC_TT.some(([k]) => tt[k]);
   if (co) { for (const [k, n] of MUC_TT) if (tt[k]) muc.push([n, tt[k]]); if (tt.baoQuan) muc.push(['Bảo quản', tt.baoQuan]); if (!tt.lieuNguoiLon && !tt.lieuTreEm) muc.push(['Liều dùng', 'Bản Dược thư tra cứu được không có mục liều dùng cho thuốc này.']); muc.push(['Nguồn', tt.nguon || 'Dược thư Quốc gia Việt Nam 2022']); }
   else muc.push(['Thông tin thuốc', khongThuoc ? 'Sản phẩm này không phải là thuốc nên không có chuyên luận trong Dược thư Quốc gia Việt Nam.' : 'Dược thư Quốc gia Việt Nam 2022 không có chuyên luận riêng cho mục này.']);
-  moThe(t.ten, `${t.dang} · Hãng giả định: ${t.hang}`, muc, diem, co ? 'Tóm tắt theo Dược thư Quốc gia Việt Nam 2022' : '');
+  moThe(t.ten, t.dang, muc, diem, co ? 'Tóm tắt theo Dược thư Quốc gia Việt Nam 2022' : '');
 }
 const baoTin = (ten, loi, diem) => moThe(ten, '', [['', loi]], diem);
 
