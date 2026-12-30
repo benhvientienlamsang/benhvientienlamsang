@@ -346,3 +346,8 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Giọng: thêm 63 câu vào `audio/san.*` bằng `congcu/giongSanThem.py` (Piper vi_VN vais1000). Chưa nghe lại.
 - [DUYỆT] Hàm lượng 1,5 g/10 ml cho hộp Magnesi sulfat; có thêm bước pha loãng riêng (chọn dung môi, thể tích) hay không, thể tích pha cần thầy cho; các hộp khác còn ghi đường dùng trên nhãn (Diazepam tĩnh mạch, Nicardipin truyền, Dexamethason tiêm bắp...) có đổi sang hàm lượng không.
 - Đã thử trên máy tính bằng lệnh: dùng được cả hai cách, điểm mg 15, mnt 6, iv 4; không câu nào thiếu giọng. CHƯA thử trong kính.
+
+## 31/12/2026 IMCI (Nhi khoa): đã đọc tài liệu, chờ duyệt kịch bản
+- Thầy yêu cầu thêm nhánh IMCI trong Nhi khoa, dựng phòng bằng Blender; Toa 2 đến 10 Nhà thuốc gác sang hôm sau.
+- Nguồn nội dung: "HLKN2 - IMCI - BM Nhi - DNC.docx" (khám đánh giá và phân loại trẻ bệnh 2 tháng đến 5 tuổi). Tài liệu có bảng đánh giá, phân loại và hướng xử trí; không có ca bệnh mẫu, không có bảng vấn đề về tai, không có liều kháng sinh và phác đồ A, B, C chi tiết.
+- [DUYỆT] Kịch bản và ca bệnh đề xuất đã gửi thầy trong phiên làm việc; chưa dựng gì.
