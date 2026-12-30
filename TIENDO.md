@@ -338,3 +338,11 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Thẻ thu chữ xuống 17 đến 18 px ở 31 thuốc để đủ chỗ; cần xem trong kính có đọc được không. Đã thử trên máy tính, chưa đẩy lên GitHub.
 - Theo góp ý của thầy: chỉ thuốc uống dạng nhỏ giọt mới ghi theo giọt. Vitamin D3 in trên hộp 200 IU/giọt (Dược thư nêu); Simethicon ghi Dược thư không nêu lượng trong 1 giọt. Bỏ ý định quy đổi 20 giọt/ml cho mọi chế phẩm nước.
 - Theo yêu cầu của thầy: thay hộp chung "Siro ho thảo dược" bằng ba hộp Siro cao lá thường xuân, Siro bổ phế chỉ khái lộ, Viên ngậm ho thảo dược (nhóm Thuốc từ dược liệu). Tấm nhãn 142 trên 143 ô. Ba loại này không có chuyên luận Dược thư, thẻ không có chỉ định và liều.
+
+## 31/12/2026 Sửa bài sản giật theo góp ý của thầy
+- Nhãn bơm: chỉ còn "Bơm tiêm điện". Ngăn 1 xe thuốc: hai hộp "Magnesi sulfat liều tấn công" và "bơm duy trì" gộp thành một hộp "Magnesi sulfat 1,5 g/10 ml" (hàm lượng lấy trong mục Dạng thuốc và hàm lượng của Dược thư Quốc gia 2022). Khi dùng, sinh viên tự chọn "Liều tấn công, truyền tĩnh mạch" hay "Duy trì bằng bơm tiêm điện" rồi mới chỉnh liều; thang điểm giữ nguyên (mục mg, mnt).
+- Ngăn 5 đổi tên "Dịch truyền, dụng cụ tiêm": Ringer lactat 500 ml, Glucose 5% 500 ml, Kim luồn 18G (chuyển từ tủ kính sang), Bơm tiêm 10 ml và 50 ml, Bông cồn và gạc vô khuẩn, Băng keo và dây garô. Ba món mới chỉ để đủ dụng cụ, không tính điểm.
+- Lời thoại: bỏ câu nhắc "Quyết định 1154", "Hướng dẫn của Bộ Y tế" ở 21 chỗ, chỉ giữ ở chỗ có so sánh (4 g và 6 g, 1 g/giờ và 2 g/giờ, labetalol, hydralazin). Con số không đổi. Nguồn vẫn ghi ở trang Phân tích ca.
+- Giọng: thêm 63 câu vào `audio/san.*` bằng `congcu/giongSanThem.py` (Piper vi_VN vais1000). Chưa nghe lại.
+- [DUYỆT] Hàm lượng 1,5 g/10 ml cho hộp Magnesi sulfat; có thêm bước pha loãng riêng (chọn dung môi, thể tích) hay không, thể tích pha cần thầy cho; các hộp khác còn ghi đường dùng trên nhãn (Diazepam tĩnh mạch, Nicardipin truyền, Dexamethason tiêm bắp...) có đổi sang hàm lượng không.
+- Đã thử trên máy tính bằng lệnh: dùng được cả hai cách, điểm mg 15, mnt 6, iv 4; không câu nào thiếu giọng. CHƯA thử trong kính.

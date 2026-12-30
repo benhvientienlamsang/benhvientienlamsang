@@ -4,7 +4,7 @@ import { taoNutThoat, thoatKinh } from './nutThoat.js?v=2';
 import { RoundedBoxGeometry } from './lib/RoundedBoxGeometry.js';
 import { mergeGeometries } from './lib/BufferGeometryUtils.js';
 import * as NHI from './scenario.js?v=4';
-import * as SAN from './san.js?v=4';
+import * as SAN from './san.js?v=5';
 const { SIGN, CABINET, CART, cupCheck, O2_FAST, O2_OK } = NHI;
 let CA = 'nhi', Q = NHI, curCa = '', K0;
 
@@ -280,6 +280,9 @@ const SHAPE = {
   spacer(g, c) { mk(g, cyl(.024, .024, .12, 22), soft('#e6eff6'), [0, .026, 0], [0, 0, Math.PI / 2]); const q = grp(g, [-.066, .026, 0], [0, 0, Math.PI / 2]); SHAPE.face(q, '#e8963a', 0, 0); q.scale.setScalar(.62); mk(g, box(.03, .024, .026, .008), c, [.072, .026, 0]); mk(g, box(.024, .062, .024, .008), c, [.084, .055, 0], [0, 0, -.12]); mk(g, cyl(.008, .008, .02, 12), steel, [.088, .09, 0]); },
   suction(g, c) { SHAPE.coil(g, '#dfe9ea', .04); mk(g, cyl(.007, .009, .024, 12), c, [.05, .01, .03], [Math.PI / 2, 0, 0]); },
   opa(g, c) { for (const [z, k] of [[-.025, 1.15], [.025, .9]]) { tube(g, [[-.035 * k, .035 * k, z], [-.01, .037 * k, z], [.02 * k, .025, z], [.03 * k, .004, z]], .007, z < 0 ? c : '#e88a8a'); mk(g, box(.004, .024, .022, .001), z < 0 ? c : '#e88a8a', [-.037 * k, .035 * k, z]); } },
+  syr(g, c) { [[-.03, .012, .1], [.006, .016, .12], [.05, .02, .13]].forEach(([x, r, l]) => { mk(g, cyl(r, r, l, 16), glass, [x, r + .002, 0], [Math.PI / 2, 0, 0]); mk(g, cyl(r * .8, r * .8, .012, 14), '#22323a', [x, r + .002, l * .12], [Math.PI / 2, 0, 0]); mk(g, cyl(r * .28, r * .28, l * .55, 8), '#ffffff', [x, r + .002, l * .5], [Math.PI / 2, 0, 0]); mk(g, cyl(r * 1.25, r * 1.25, .004, 14), '#ffffff', [x, r + .002, l * .78], [Math.PI / 2, 0, 0]); mk(g, cyl(r * .3, r * .45, .014, 10), c, [x, r + .002, -l / 2 - .006], [Math.PI / 2, 0, 0]); }); },
+  gauze(g, c) { for (let i = 0; i < 3; i++) mk(g, box(.062, .008, .062, .002), '#ffffff', [-.035, .005 + i * .009, .005 * i - .01], [0, i * .12, 0]); mk(g, cyl(.026, .026, .05, 22), '#f4f6f5', [.045, .025, -.01]); mk(g, cyl(.0265, .0265, .022, 22), c, [.045, .026, -.01]); mk(g, cyl(.027, .027, .01, 22), '#ffffff', [.045, .055, -.01]); for (const [x, z] of [[.02, .06], [.045, .068], [.07, .058]]) mk(g, ball(.012, 10), '#ffffff', [x, .011, z]); },
+  tape(g, c) { for (const [x, r] of [[-.04, .026], [.01, .02]]) { mk(g, new THREE.TorusGeometry(r, r * .42, 10, 28), '#fbfaf5', [x, r * .42, -.01], [Math.PI / 2, 0, 0]); mk(g, cyl(r * .6, r * .6, r * .86, 18), '#d9c9a8', [x, r * .42, -.01]); } tube(g, [[.035, .006, .05], [.07, .006, .02], [.085, .006, -.03], [.06, .006, -.06], [.04, .006, -.03]], .0045, c); },
   ett(g, c) { tube(g, [[-.06, .008, .03], [-.02, .008, -.01], [.03, .008, -.02], [.065, .008, .005]], .005, soft('#e6f1f4')); mk(g, cyl(.007, .007, .02, 12), '#4d8fd1', [-.066, .008, .036], [Math.PI / 2, 0, .8]); mk(g, cyl(.011, .011, .1, 16), steel, [0, .012, .045], [0, 0, Math.PI / 2]); mk(g, box(.01, .004, .07, .002), c, [-.052, .02, .015]); }
 };
 const boxes = [];
@@ -306,7 +309,7 @@ const M = grp(scene, [1.12, 0, -.92], [0, -.86, 0]); blob(1.12, -.92, 1.15, .85,
 // máy khí dung trên mặt xe
 curCa = 'nhi'; item('neb', M, [-.2, 1.0, -.06], 'Máy khí dung', g => { mk(g, new THREE.PlaneGeometry(.24, .188), pic('nebfront.webp', { transparent: true, alphaTest: .4 }), [0, .094, .0935]); mk(g, box(.226, .155, .17, .045), '#f1f1f0', [0, .095, 0]); for (const x of [-.075, .075]) mk(g, cyl(.012, .012, .02, 12), '#c9cbcb', [x, .01, .05]); }, { lp: [0, .245, .05], hb: [.26, .2, .22], w: .25 });
 const nebKit = grp(M, [.17, 1.0, .02]); curCa = 'san';
-item('pump', M, [0, 1.0, -.02], 'Bơm tiêm điện|magnesi', g => { mk(g, box(.34, .13, .15, .018), '#f1f2f0', [0, .066, 0]); mk(g, box(.3, .03, .05, .006), '#d9dfdd', [0, .145, .03]); mk(g, cyl(.017, .017, .15, 18), glass, [-.03, .172, .03], [0, 0, Math.PI / 2]); mk(g, cyl(.013, .013, .07, 14), '#3a8fd6', [-.02, .172, .03], [0, 0, Math.PI / 2]); mk(g, cyl(.005, .005, .09, 10), '#ffffff', [.09, .172, .03], [0, 0, Math.PI / 2]); mk(g, box(.02, .05, .04, .004), '#b9c2c0', [.135, .172, .03]); for (let i = 0; i < 3; i++) mk(g, cyl(.01, .01, .008, 14), ['#2f9e57', '#e23d3d', '#e8c53a'][i], [.06 + i * .035, .06, .077], [Math.PI / 2, 0, 0]); }, { lp: [0, .3, .06], hb: [.38, .24, .2], w: .29 }); targets.at(-1).noScale = true; curCa = '';
+item('pump', M, [0, 1.0, -.02], 'Bơm tiêm điện', g => { mk(g, box(.34, .13, .15, .018), '#f1f2f0', [0, .066, 0]); mk(g, box(.3, .03, .05, .006), '#d9dfdd', [0, .145, .03]); mk(g, cyl(.017, .017, .15, 18), glass, [-.03, .172, .03], [0, 0, Math.PI / 2]); mk(g, cyl(.013, .013, .07, 14), '#3a8fd6', [-.02, .172, .03], [0, 0, Math.PI / 2]); mk(g, cyl(.005, .005, .09, 10), '#ffffff', [.09, .172, .03], [0, 0, Math.PI / 2]); mk(g, box(.02, .05, .04, .004), '#b9c2c0', [.135, .172, .03]); for (let i = 0; i < 3; i++) mk(g, cyl(.01, .01, .008, 14), ['#2f9e57', '#e23d3d', '#e8c53a'][i], [.06 + i * .035, .06, .077], [Math.PI / 2, 0, 0]); }, { lp: [0, .3, .06], hb: [.38, .24, .2], w: .29 }); targets.at(-1).noScale = true; curCa = '';
 { const g = nebKit; mk(g, box(.3, .014, .29, .006), steel, [0, .008, 0]); mk(g, new THREE.PlaneGeometry(.28, .27), pic('nebkit.jpg'), [0, .0165, 0], [-Math.PI / 2, 0, 0]); }
 
 // tủ dụng cụ hô hấp: đặt đúng chỗ tủ trong ảnh tường, cánh là ảnh thật
@@ -471,16 +474,17 @@ function setup(def, title, note, yes, go, start) {
 }
 const WHO = () => Q.WHO || 'trẻ';
 const NAME = d => d.n.replace('|', ' ');
-function apply(t) {
-  const d = t.def; if (d.iv && !S.iv) return info('Chưa có đường truyền', [`${NAME(d)} cần đường tĩnh mạch. ${CA === 'san' ? 'Kim luồn 18G ở tủ kính.' : 'Kim luồn ở ngăn 5 của xe thuốc.'}`], 'Quay lại');
+function apply(t, sub) {
+  const d0 = t.def; if (d0.modes && !sub) { speak(N(d0.ask, ...d0.modes.map(m => m.n))); return openModal((p, g, W, H) => { frame(p, g, W, H, NAME(d0)); let y = p.text(d0.ask, 48, 176, W - 96, 38) + 30; for (const m of d0.modes) y = p.button(48, y, W - 96, m.n, () => { closeModal(); hush(); apply(t, m); }) + 22; p.button(48, H - 126, W - 96, 'Quay lại', closeModal, { alt: true }); }, d0.ask + ' ' + d0.modes.map(m => m.n).join('. ')); }
+  const d = sub ? { ...d0, ...sub } : d0; if (d0.iv && !S.iv) return info('Chưa có đường truyền', [`${NAME(d)} cần đường tĩnh mạch. ${CA === 'san' ? 'Kim luồn 18G ở ngăn 5 của xe thuốc.' : 'Kim luồn ở ngăn 5 của xe thuốc.'}`], 'Quay lại');
   if (d.id === 'mdi' && S.wait) return info('Đang chờ đáp ứng', ['Lượt giãn phế quản vừa rồi chưa đánh giá lại. Chọn đồng hồ trên tường trước.'], 'Quay lại');
-  setup(d, NAME(d), `${CA === 'san' ? 'Sản phụ 68 kg' : 'Trẻ 16 kg'}. ${d.f ? 'Chỉnh mức bằng nút trừ và cộng, sau đó xác nhận.' : 'Xác nhận để thực hiện.'}`, 'Dùng cho ' + WHO(), (v, ix) => result(t, v, ix));
+  setup(d, sub ? 'Magnesi sulfat: ' + sub.n.toLowerCase() : NAME(d), `${CA === 'san' ? 'Sản phụ 68 kg' : 'Trẻ 16 kg'}. ${d.f ? 'Chỉnh mức bằng nút trừ và cộng, sau đó xác nhận.' : 'Xác nhận để thực hiện.'}`, 'Dùng cho ' + WHO(), (v, ix) => result(t, v, ix, sub));
 }
-function result(t, v, ix) {
-  const d = t.def; if (demo() && d.id === 'bvm') { audio(); putBack(true); return THU.gv.bopBong(true); } const q = d.use(v, S); audio();
-  if (q.lost) { const lk = CA === 'san' ? d.id : 'ster'; S.lost[lk] = (S.lost[lk] || 0) + q.lost; beep(180, .25); return info(q.t, [q.m, 'Thuốc chưa được dùng. Hãy chỉnh lại liều.'], 'Chỉnh lại', () => apply(t)); }
-  if (q.bad) { beep(180, .25); return info(q.t, [q.m], 'Chỉnh lại', () => apply(t)); }
-  putBack(true); mark(d.id); const cost = penal(d.id, q.pen, q.t);
+function result(t, v, ix, sub) {
+  const d = sub || t.def; if (demo() && d.id === 'bvm') { audio(); putBack(true); return THU.gv.bopBong(true); } const q = d.use(v, S); audio();
+  if (q.lost) { const lk = CA === 'san' ? d.id : 'ster'; S.lost[lk] = (S.lost[lk] || 0) + q.lost; beep(180, .25); return info(q.t, [q.m, 'Thuốc chưa được dùng. Hãy chỉnh lại liều.'], 'Chỉnh lại', () => apply(t, sub)); }
+  if (q.bad) { beep(180, .25); return info(q.t, [q.m], 'Chỉnh lại', () => apply(t, sub)); }
+  putBack(true); mark(d.id); if (sub && t.def.modes.every(m => S.done[m.id])) mark(t.def.id); const cost = penal(d.id, q.pen, q.t);
   if (q.dev) wear({ ...q.dev, t: q.t, ix, def: d });
   if (q.fx) q.fx(S); if (q.pts) score(...q.pts); if (CA === 'san') drawPump();
   if (q.line) { S.iv = true; K0.iv.visible = true; }
@@ -626,7 +630,7 @@ function setPose(k) {
 }
 function actSan(id, first) { // trả về true nếu đã xử lý
   if (id === 'pump') {
-    if (!S.mnt) { info('Bơm tiêm điện', ['Chưa có magnesi duy trì. Lấy magnesi sulfat bơm duy trì ở ngăn 1, sau liều tấn công.'], 'Quay lại'); return true; }
+    if (!S.mnt) { info('Bơm tiêm điện', ['Chưa có magnesi duy trì. Lấy magnesi sulfat ở ngăn 1 và chọn duy trì bằng bơm tiêm điện, sau liều tấn công.'], 'Quay lại'); return true; }
     const o = [0, .5, 1, 2]; setup({ f: [['r', 'Tốc độ', o, 'g/giờ', o.indexOf(S.rate)]] }, 'Bơm magnesi sulfat', 'Đang chạy ' + num(S.rate) + ' g/giờ. Chỉnh về 0 để ngưng bơm.', 'Áp dụng', v => {
       if (S.tox) { if (v.r > 0) return info('Vẫn còn truyền magnesi', ['Mất phản xạ gân xương và thở dưới 10 lần/phút thì phải ngưng hẳn, không chỉ giảm tốc độ.'], 'Chỉnh lại', () => act('pump')); S.rate = 0; drawPump(); beep(660, .12); return tell('Đã ngưng magnesi', 'Đúng. Tiếp tục thở oxy và tiêm calci gluconat 10% 10 ml, chậm 5–10 phút.'); }
       if (v.r === 0) return info('Chưa có lý do ngưng magnesi', ['Còn phản xạ gân xương và thở tốt. Magnesi cần duy trì tới 24 giờ sau cơn cuối.'], 'Quay lại'); S.rate = v.r; drawPump(); tell('Đã chỉnh bơm', `Magnesi duy trì ${num(v.r)} g/giờ.`, false);
@@ -695,7 +699,7 @@ const hiss = d => noise(d, 4200, .6, (g, t) => { g.setValueAtTime(0, t); g.linea
 
 /* ---------- giọng đọc: một tệp chung, giải mã từng câu khi cần ---------- */
 let IDX = null, PACK = null, voiceOn = true, vq = [], vsrc = null, vtok = 0; const vbuf = new Map(), missing = new Set();
-const loadVoice = () => IDX ??= Promise.all([fetch(`audio/${CA === 'san' ? 'san' : 'voice'}.json?v=4`).then(r => r.json()), fetch(`audio/${CA === 'san' ? 'san' : 'voice'}.mp3?v=4`).then(r => r.arrayBuffer())]).then(([i, p]) => { PACK = p; return i; }).catch(() => null);
+const loadVoice = () => IDX ??= Promise.all([fetch(`audio/${CA === 'san' ? 'san' : 'voice'}.json?v=5`).then(r => r.json()), fetch(`audio/${CA === 'san' ? 'san' : 'voice'}.mp3?v=5`).then(r => r.arrayBuffer())]).then(([i, p]) => { PACK = p; return i; }).catch(() => null);
 const pieces = (idx, who, text) => { const k = who + '|' + text.trim(); if (idx[k]) return [k]; return text.split(/(\d+)/).map(x => x.trim()).filter(x => /[\p{L}\d%]/u.test(x)).map(x => who + '|' + x.replace(/^[.,\s]+/, '')).filter(k2 => { if (idx[k2]) return true; missing.add(k2); return false; }); };
 function hush() { vtok++; vq = []; try { vsrc?.stop(); } catch { } vsrc = null; }
 async function speak(list) {
