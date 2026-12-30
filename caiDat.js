@@ -19,4 +19,14 @@ async function taiDu() { if (dang) return; dang = true; const tin = $('caiTin'),
     await Promise.all([1, 2, 3, 4].map(chay)); th.hidden = true; hienCai();
   } catch (e) { th.hidden = true; tin.textContent = `Chưa tải xong: ${e.message}. Kiểm tra mạng rồi thử lại, hoặc dùng trực tiếp.`; $('caiLai').hidden = false; } dang = false; }
 function hienCai() { if (dang && $('caiThanh').hidden === false) return; $('caiNgay').hidden = !moiCai; $('caiBuoc').hidden = false; $('caiTin').textContent = 'Đã tải đủ dữ liệu, dùng được cả khi mất mạng.'; }
+// Nút Cập nhật (chỉ hiện ở bản đã cài): hỏi lại máy chủ từng tệp, cất bản mới rồi mở lại. Không phải cài lại.
+const nutCN = $('capNhat'), tinCN = $('capNhatTin'), dau = r => r ? (r.headers.get('etag') || r.headers.get('last-modified') || r.headers.get('content-length')) : null;
+if (daCai) { $('hangCN').hidden = false; $('moCua').hidden = true; }
+nutCN.onclick = async () => { if (dang) return; dang = true; nutCN.disabled = true; let doi = 0, xong = 0;
+  try { if (!navigator.onLine) throw new Error('đang mất mạng'); const reg = await navigator.serviceWorker?.register('sw.js').catch(() => null); await reg?.update().catch(() => { });
+    const ds = await fetch('taiVe.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('không đọc được danh sách tệp'); return r.json(); }), kho = await caches.open(KHO), hang = ds.map(x => x[0]);
+    const chay = async () => { while (hang.length) { const f = hang.shift(), u = new URL(f, location.href).href, cu = await kho.match(u), p = await fetch(u, { cache: 'no-cache' }); if (!p.ok) throw new Error('không tải được ' + f); if (dau(cu) !== dau(p)) doi++; await kho.put(u, p); tinCN.textContent = `Đang kiểm tra ${++xong}/${ds.length} tệp`; } };
+    await Promise.all([1, 2, 3, 4].map(chay));
+    if (doi) { tinCN.textContent = `Đã cập nhật ${doi} tệp. Đang mở lại.`; setTimeout(() => location.reload(), 900); } else tinCN.textContent = 'Đang là bản mới nhất.';
+  } catch (e) { tinCN.textContent = `Chưa cập nhật được: ${e.message}. Kiểm tra mạng rồi bấm lại.`; } dang = false; nutCN.disabled = false; };
 $('caiLai').onclick = taiDu; $('caiNgay').onclick = async () => { if (!moiCai) return hienCai(); const m = moiCai; moiCai = null; m.prompt(); const r = await m.userChoice; if (r.outcome !== 'accepted') hienCai(); };

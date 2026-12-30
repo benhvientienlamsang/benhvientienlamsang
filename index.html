@@ -43,7 +43,7 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 #buocChon button{text-align:left;min-height:120px;padding:16px;display:flex;flex-direction:column;gap:8px;justify-content:flex-start}#buocChon button span{font-weight:500;font-size:15px;line-height:1.4}
 #buocMk,#buocCai{display:flex;flex-direction:column;gap:14px}#cua input{font:700 20px/1.2 BVP,BVPV,"Segoe UI",sans-serif;min-height:52px;padding:10px 14px;border:0;border-radius:8px;background:#fff;color:#0b2d32;width:100%}#cua input:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}
 #caiBuoc ol{margin:8px 0 0;padding-left:22px;line-height:1.55}#cua .hang{display:flex;flex-wrap:wrap;gap:12px}#mkLoi{color:#ffd45e;min-height:1.5em}#cua progress{width:100%;height:14px;accent-color:#ffd45e}
-#moCua{background:none;color:#ffd45e;padding:4px 0;min-height:36px;text-align:left;text-decoration:underline;font-size:15px}
+#hangCN{display:flex;flex-wrap:wrap;align-items:center;gap:10px}#hangCN[hidden]{display:none}#capNhatTin{font-size:14px;color:#dcebe9}#moCua{background:none;color:#ffd45e;padding:4px 0;min-height:36px;text-align:left;text-decoration:underline;font-size:15px}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:700px){#intro{padding:20px;top:auto;max-height:78%}#intro h1{font-size:28px}}
 </style>
@@ -52,7 +52,7 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <canvas id="c" tabindex="0" aria-label="Phòng cấp cứu nhi 3D. Dùng phím mũi tên trái phải để chuyển mục, Enter để chọn."></canvas>
 <div id="cua" role="dialog" aria-modal="true" aria-label="Chọn cách dùng ứng dụng"><div class="hop">
 <div class="logo"><img src="img/logo.png" alt="Logo DNC"><b>BỆNH VIỆN TIỀN LÂM SÀNG</b></div>
-<div id="buocChon"><h1>Bạn muốn dùng theo cách nào?</h1><button id="trucTiep"><b>Dùng trực tiếp</b><span>Vào ngay trên trình duyệt, không cần cài. Cần có mạng.</span></button><button id="taiVe" class="alt"><b>Tải về cài</b><span>Có biểu tượng trong Thư viện của kính, dùng được khi mất mạng. Cần mật khẩu.</span></button><p>Cả hai cách đều nhận tay cầm Meta Quest 3S. Phòng Điều dưỡng nhận thêm tay trần.</p></div>
+<div id="buocChon"><h1>Bạn muốn dùng theo cách nào?</h1><button id="trucTiep"><b>Dùng trực tiếp</b><span>Vào ngay trên trình duyệt, không cần cài. Cần có mạng.</span></button><button id="taiVe" class="alt"><b>Tải về cài</b><span>Có biểu tượng trong Thư viện của kính, dùng được khi mất mạng. Cần mật khẩu.</span></button></div>
 <form id="buocMk" hidden autocomplete="off"><h1>Nhập mật khẩu để tải về</h1><input id="mk" type="password" aria-label="Mật khẩu tải ứng dụng" autocomplete="off" autocapitalize="characters" spellcheck="false" required><p id="mkLoi" role="alert"></p><div class="hang"><button>Tải ứng dụng</button><button type="button" id="mkLui" class="alt">Quay lại</button></div></form>
 <div id="buocCai" hidden><h1>Cài ứng dụng</h1><progress id="caiThanh" max="1" value="0" aria-label="Tiến độ tải"></progress><p id="caiTin" role="status">Đang chuẩn bị.</p><div id="caiBuoc" hidden><p><b>Còn một bước nữa. Ứng dụng CHƯA nằm trong Thư viện.</b></p><ol><li>Bấm nút "Cài vào Thư viện" bên dưới nếu có. Nếu không có, mở menu ba chấm của trình duyệt trong kính và chọn mục cài đặt (Install).</li><li>Kính hỏi thì chọn đồng ý.</li><li>Mở Thư viện ứng dụng, tìm tên <b>VR BVTLS</b>.</li></ol></div><div class="hang"><button id="caiNgay" hidden>Cài vào Thư viện</button><button id="caiLai" hidden>Tải lại</button><button id="vaoLuon" class="alt">Vào chọn bài</button></div></div>
 </div></div>
@@ -65,7 +65,7 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <div id="hlkn"><a class="o" href="VRkhau.html"><b>Khâu vết thương</b><span>Xử lý vết thương, các kiểu khâu da</span></a><a class="o" href="VRkimluon.html"><b>Điều dưỡng</b><span>Rút máu, truyền dịch, truyền máu</span></a></div>
 <p><b id="case">Bé trai 4 tuổi khó thở</b>. Đánh giá, xử trí, theo dõi đáp ứng. Cuối ca có bảng điểm và phân tích.</p>
 <div class="row"><button id="vr" disabled>Đang kiểm tra kính</button><button id="flat" class="alt">Chạy trên màn hình</button></div><p id="nogl" hidden>Trình duyệt này đang tắt WebGL nên không dựng được phòng 3D. Hãy mở bằng Chrome, Edge hoặc trình duyệt trong kính và bật tăng tốc phần cứng.</p>
-<p id="why"></p><button id="moCua">Tải ứng dụng về cài</button>
+<p id="why"></p><button id="moCua">Tải ứng dụng về cài</button><div id="hangCN" hidden><button id="capNhat" class="alt">Cập nhật</button><span id="capNhatTin" role="status"></span></div>
 <p id="moPhong"><b>Hình ảnh mô phỏng phục vụ đào tạo, không phải người bệnh thật.</b><br>Simulated image for training purposes, not a real patient.</p>
 <small>Trong kính: chĩa tay cầm vào vật, bóp cò để chọn. Chĩa xuống sàn để di chuyển. Cần gạt để xoay và chỉnh độ cao. Nút đỏ THOÁT gắn trên vách tường: chĩa vào, bóp cò hai lần để ra ngoài.<br>Trên máy tính: kéo chuột để nhìn quanh, bấm vật để cầm, bấm sàn hoặc phím W A S D để đi.</small>
 <small>Sản phẩm được thiết kế bởi ThS. BSNT. Trần Quốc Huy đến từ Bệnh Viện Tiền Lâm Sàng và TT HLKN Y Khoa - Trường KHSK - DNC</small>
@@ -77,7 +77,7 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 addEventListener('DOMContentLoaded',()=>{const c=document.createElement('canvas');if(c.getContext('webgl2'))return;const v=document.getElementById('vr'),f=document.getElementById('flat');v.textContent='Không mở được 3D';f.disabled=true;document.getElementById('nogl').hidden=false});
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="caiDat.js?v=2"></script>
+<script type="module" src="caiDat.js?v=3"></script>
 <script type="module" src="app.js?v=10"></script>
 </body>
 </html>

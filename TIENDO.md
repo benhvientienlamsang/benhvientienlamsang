@@ -267,3 +267,9 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Bốn bài Điều dưỡng: chọn chai sát khuẩn xong phải đưa hai tay lại chà vào nhau, đủ 30 giây (đồng hồ bài chạy nhanh gấp 6; đứng yên thì chậm hơn) mới tính là đã vệ sinh tay. Có bọt, tiếng chà, rung tay cầm. Đang cầm dụng cụ thì phải đặt xuống trước.
 - Giọng đọc: `audio/truyenmau.mp3`, `audio/truyenmau.json`, 64 câu (hướng dẫn truyền máu, lời người bệnh, các câu nhắc trước đây chưa có tiếng). Sửa lời hướng dẫn thì phải tạo lại giọng câu đó. Chuông báo khi có phản ứng, tiếng báo khi qua bước mới.
 - Người máy thử `chayTheoDau()` làm cả động tác chà tay. Giọng chưa được người nghe kiểm tra.
+
+## Nút Cập nhật cho bản đã cài (30/12/2026, chờ duyệt)
+- Bản đã cài vào Thư viện có nút "Cập nhật" ở màn hình chọn bài: hỏi lại máy chủ từng tệp trong `taiVe.json`, cất bản mới, báo số tệp đã đổi rồi tự mở lại. Không phải gỡ hay cài lại.
+- `sw.js`: trang và mã (html, js, json) luôn hỏi lại máy chủ khi có mạng, nên mở app là có mã mới; tệp lớn vẫn dùng bộ nhớ đệm thường.
+- Đã thử trên máy: lần đầu cất 104 tệp, bấm lại báo "Đang là bản mới nhất", đổi một tệp thì báo "Đã cập nhật 1 tệp". CHƯA thử trên kính. Biểu tượng trong Thư viện do kính tự đọc lại từ `manifest.json`, nút này không ép được.
+- Bỏ dòng "Cả hai cách đều nhận tay cầm Meta Quest 3S..." ở màn hình đầu.
