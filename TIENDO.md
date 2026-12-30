@@ -287,3 +287,10 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Màn hình chọn bài và vào bài làm lại cho cửa sổ ngang của kính: OSCE và Huấn luyện kỹ năng là hai nhóm bên trái, mỗi bài một ảnh chụp từ chính cảnh 3D (`img/bai/`), bấm vào thì mở màn hình vào bài. Bốn bài Điều dưỡng hiện thẳng ở nhóm kỹ năng, `VRkimluon.html` không có `?bai=` thì chuyển về `./#kynang`.
 - Kiểu dáng dùng chung nằm ở `giaoDien.css`. Hướng dẫn nút tay cầm gom vào hộp "Cách điều khiển".
 - Đã xem trên máy ở ba cỡ cửa sổ, chưa xem trong kính.
+
+## Thao tác tự nhiên hơn, hướng dẫn nội soi (30/12/2026)
+- Kim luồn: nòng kim trượt dần theo tay, rời hẳn khi mũi kim qua khỏi đốc (31 mm), đốc ống nhựa áp sát da. Đẩy nòng trở lại hơn 12 mm sau khi đã rút là lỗi N7. Nút chặn có ren: xoay cổ tay 110 độ theo chiều kim đồng hồ để vặn chặt, ngược lại để tháo, buông tay giữa chừng thì nút tự vặn nốt. Tháo nút mà không ấn chặn thì máu loang dần.
+- Khâu: sợi chỉ tự rơi, đung đưa, theo tay (`Day.chay`, `chiVong`, `haiTay`), chỉ thẳng khi bị kéo căng. Lực uốn để thấp, chỉ bện mềm hơn nylon. Khi hai tay giữ hai đầu mà hai cọng chưa vướng nhau thì cả hai chuyển động tự do.
+- Khâu: kim móc da nhạy hơn (POP0, TENT, GAN, TAM_KEP), da đội lên trước khi mũi kim ló ra. Móc nông 0,25 mm cũng ăn vào da.
+- Nội soi: hướng dẫn 9 bước và 3 lời nhắc, có mũi tên, bảng đánh dấu bước, giọng đọc `audio/noisoi.*` (lời nằm ở `HD` trong noiSoi.js, sửa lời phải tạo lại giọng). Tắt, bật bằng ô chọn ở màn hình vào bài hoặc bấm cần gạt tay trái; thêm `?thi` thì tắt.
+- Đã chạy người máy trên máy tính: kim luồn 100 điểm, bốn bài khâu mẫu giữ nguyên điểm, nội soi đi hết các bước. CHƯA thử trong kính.
