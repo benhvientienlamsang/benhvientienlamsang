@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { nhanHieu, gan } from './hieu.js';
-import { taoNutThoat, thoatKinh } from './nutThoat.js';
+import { taoNutThoat, thoatKinh } from './nutThoat.js?v=2';
 import { RoundedBoxGeometry } from './lib/RoundedBoxGeometry.js';
 import { mergeGeometries } from './lib/BufferGeometryUtils.js';
 import * as NHI from './scenario.js?v=4';
@@ -766,8 +766,9 @@ function drawMon() {
 
 /* ---------- tia chọn, tay cầm, bàn tay ---------- */
 const ray = new THREE.Raycaster(); let hot = null, focus = -1;
-const nutRa = taoNutThoat(() => raNgoai(), .34); nutRa.m.position.set(-.82, 1.12, -.62); nutRa.m.rotation.set(-.2, .92, 0, 'YXZ'); rig.add(nutRa.m); // đi theo người dùng, nằm bên trái, thấp hơn mắt
-const cast = () => { if (nutRa.m.visible) { const k = ray.intersectObject(nutRa.m)[0]; if (k) return { thoat: true, i: 0, d: k.distance, p: k.point }; } if (modal.mesh.visible) { const h = ray.intersectObject(modal.mesh)[0]; return h ? { panel: modal, i: modal.hit(h.uv), d: h.distance, p: h.point } : null; }
+const nutRa = taoNutThoat(() => raNgoai(), .8, true); nutRa.m.position.set(-1.45, 2.6, Z0 + .04); room.add(nutRa.m); // gắn cao trên vách sau, phía trên màn hình theo dõi, không che dụng cụ
+const cast = () => { const v = castVat(), k = nutRa.m.visible && ray.intersectObject(nutRa.m)[0]; return k && !(v && v.d < k.distance) ? { thoat: true, i: 0, d: k.distance, p: k.point } : v; }; // vật ở trước nút thì vật được chọn
+const castVat = () => { if (modal.mesh.visible) { const h = ray.intersectObject(modal.mesh)[0]; return h ? { panel: modal, i: modal.hit(h.uv), d: h.distance, p: h.point } : null; }
   if (!S.on) return null; const h = ray.intersectObjects([board.mesh, floor, ...targets.filter(t => alive(t) && (!t.box || t.box.open) && t.label.mesh.visible).flatMap(t => [t.hit, t.label.mesh])], false)[0]; if (!h) return null;
   if (h.object === floor) return free(h.point.x, h.point.z) ? { floor: h.point, d: h.distance, p: h.point } : null;
   return h.object === board.mesh ? { panel: board, i: board.hit(h.uv), d: h.distance, p: h.point } : { t: h.object.userData.t, d: h.distance, p: h.point }; };

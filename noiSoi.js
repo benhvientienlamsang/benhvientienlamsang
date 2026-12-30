@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { taoOBung, TROCAR, VOM, DAY } from './oBung.js';
 import { nhanHieu, bienTen, gan } from './hieu.js';
 import { NUT_NOISOI, taoBangTay, veTrang } from './tayCam.js';
-import { taoNutThoat, thoatKinh } from './nutThoat.js';
+import { taoNutThoat, thoatKinh } from './nutThoat.js?v=2';
 const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z), kep = (x, a, b) => Math.min(b, Math.max(a, x)), $ = i => document.getElementById(i), Q = new URLSearchParams(location.search);
 const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor'); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 const phong = new THREE.Scene(); phong.background = new THREE.Color('#dfe9e7'); const camera = new THREE.PerspectiveCamera(60, 1, .03, 20), rig = new THREE.Group(); rig.add(camera); phong.add(rig); camera.position.set(0, 1.55, .32);
@@ -131,7 +131,7 @@ function toi(b) { tt.buoc = b; tt.dem = 0; tieng(b === 4 ? 1046 : 700, .25); hud
 const tayCam = [0, 1].map(i => { const g = renderer.xr.getControllerGrip(i), c = renderer.xr.getController(i); rig.add(g, c); const t = { g, c: g, tro: c, src: null, lech: V(0, 0, 0), nha: false, cu: {} }; c.addEventListener('connected', e => { t.src = e.data; }); c.addEventListener('disconnected', () => { t.src = null; }); return t; });
 const rung = (ten, m, ms) => tayCam.find(t => t.src?.handedness === (ten === 'trai' ? 'left' : 'right'))?.src?.gamepad?.hapticActuators?.[0]?.pulse?.(m, ms);
 let choCao = 0; const _e = new THREE.Euler(), hd = taoBangTay(NUT_NOISOI, 1.3); phong.add(hd.m); veTrang($('tayCam'), NUT_NOISOI);
-const nutRa = taoNutThoat(() => thoatKinh(renderer, () => { location.href = './'; }), .36); nutRa.m.position.set(.46, .47, .03); mh.add(nutRa.m); phong.add(...nutRa.que);
+const nutRa = taoNutThoat(() => thoatKinh(renderer, () => { location.href = './'; }), .95, true); nutRa.m.position.set(2.05, 2.05, -2.57); phong.add(nutRa.m, ...nutRa.que);
 function docTay(dt) {
   hd.m.position.set(mh.position.x, mh.position.y + .02, mh.position.z + .25); hd.capNhat(dt, tayCam, camera); nutRa.capNhat(tayCam);
   for (const t of tayCam) {

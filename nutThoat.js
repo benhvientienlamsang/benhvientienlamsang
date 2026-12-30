@@ -5,9 +5,9 @@ const F = 'BVP,BVPV,"Segoe UI",sans-serif', CHO = 4000, NGHI = 300;
 export function thoatKinh(renderer, sau) { // đóng phiên VR rồi mới chạy việc kế tiếp
   const s = renderer.xr.getSession(); if (!s) return sau(); let xong = false; const ra = () => { if (!xong) { xong = true; setTimeout(sau, 80); } }; s.addEventListener('end', ra, { once: true }); s.end().catch(ra);
 }
-export function taoNutThoat(khiThoat, rong = .3) {
+export function taoNutThoat(khiThoat, rong = .3, tuong = false) { // tuong: gắn trên vách, vật đứng phía trước che được nút
   const W = 600, H = 190, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(rong, rong * H / W), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthTest: false, toneMapped: false })); m.renderOrder = 20; m.visible = false;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(rong, rong * H / W), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthTest: tuong, toneMapped: false })); m.renderOrder = tuong ? 0 : 20; m.visible = false;
   const que = [0, 1].map(() => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, 1)]), new THREE.LineBasicMaterial({ color: '#ffd45e', depthTest: false, transparent: true })); l.renderOrder = 21; l.visible = false; l.frustumCulled = false; return l; });
   let cu = '', lucBam = -1e9, chia = false, daRa = false; const ray = new THREE.Raycaster(), q = new THREE.Quaternion(), truoc = [false, false];
   const hoi = () => performance.now() - lucBam < CHO;

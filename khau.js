@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { nhanHieu, bienTen, gan } from './hieu.js';
 import { NUT_KHAU, MAU_TAY, TEN_TAY, taoBangTay, veTrang } from './tayCam.js';
-import { taoNutThoat, thoatKinh } from './nutThoat.js';
+import { taoNutThoat, thoatKinh } from './nutThoat.js?v=2';
 const PI = Math.PI, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), kep = (x, a, b) => Math.min(b, Math.max(a, x)), $ = i => document.getElementById(i), Q = new URLSearchParams(location.search), DO = PI / 180;
 const TL = +Q.get('tile') || 2.5, mm = TL / 1000;
 // Năm vết thương. Kích thước và bề dày lớp là thông số mô hình; cỡ chỉ, ngày cắt chỉ theo Forsch 2017 (Am Fam Physician). chiDa, chiSau: các gói chỉ phù hợp cho da và lớp sâu.
@@ -455,7 +455,7 @@ const matDoc = bang(.56, .42, 1120, (g, W, H) => {
 
 /* ---------- tay cầm ---------- */
 const dk = [0, 1].map(i => { const c = renderer.xr.getController(i), t = { c, src: null, lech: V(), cu: {} }; phong.add(c); c.addEventListener('connected', e => { t.src = e.data; const b = { left: 'L', right: 'R' }[e.data.handedness]; if (b) nguon[b] = e.data; }); c.addEventListener('disconnected', () => { t.src = null; }); return t; }); let choCao = 0;
-const hd = taoBangTay(NUT_KHAU); phong.add(hd.m); const nutRa = taoNutThoat(() => thoatKinh(renderer, () => { location.href = './'; }), .26); phong.add(nutRa.m, ...nutRa.que); const datHd = () => { nutRa.m.position.copy(mo.position).add(V(.55, .79, -.5)); nutRa.m.rotation.x = .12; hd.m.position.copy(mo.position).add(V(0, .44, -.42)); hd.m.rotation.x = -.12; };
+const hd = taoBangTay(NUT_KHAU); phong.add(hd.m); const nutRa = taoNutThoat(() => thoatKinh(renderer, () => { location.href = './'; }), .95, true); nutRa.m.position.set(2.05, 2, -2.37); phong.add(nutRa.m, ...nutRa.que); const datHd = () => { hd.m.position.copy(mo.position).add(V(0, .44, -.42)); hd.m.rotation.x = -.12; };
 function docTay(dt) {
   datHd(); hd.capNhat(dt, dk, camera); nutRa.capNhat(dk);
   for (const t of dk) { const gp = t.src?.gamepad; if (!gp || !['left', 'right'].includes(t.src.handedness)) continue; const b = t.src.handedness === 'left' ? 'L' : 'R', o = tay[b], nut_ = i => gp.buttons[i]?.value || 0, bam = i => { const v = nut_(i) > .5, k = v && !t.cu[i]; t.cu[i] = v; return k; };

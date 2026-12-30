@@ -2,10 +2,10 @@
 // Vị trí nút lấy theo mô hình meta-quest-touch-plus của WebXR Input Profiles. Chỉ số nút: 0 cò, 1 nút bên, 3 bấm cần, 4 X hoặc A, 5 Y hoặc B.
 import * as THREE from 'three';
 export const MAU_TAY = { L: '#2f7fb8', R: '#c8553d' }, TEN_TAY = { L: 'TRÁI', R: 'PHẢI' };
-export const NUT_KHAU = { ten: 'Tay cầm Quest 3S: khâu vết thương', dong: 'Giữ nút Y 1 giây: mở hoặc đóng bảng này. Nút đỏ THOÁT ở phía trên: bóp cò hai lần',
+export const NUT_KHAU = { ten: 'Tay cầm Quest 3S: khâu vết thương', dong: 'Giữ nút Y 1 giây: mở hoặc đóng bảng này. Nút đỏ THOÁT trên vách tường: bóp cò hai lần',
   L: { co: 'Bóp hàm nhíp: lấy gói chỉ, giữ đuôi chỉ, gắp và kéo kim', ben: 'Cùng cò: NẮM nhíp. Buông cả hai: đặt nhíp xuống', can: 'Xoay camera cận. Bấm cần: về góc ban đầu', duoi: 'Cắt chỉ', tren: 'Bấm: trả các bảng về chỗ. Giữ 1 giây: bảng này' },
   R: { co: 'Dùng dụng cụ: kẹp kim, bơm, cắt. Thả cò là nhả kim', ben: 'Cùng cò: NẮM dụng cụ. Buông cả hai: đặt xuống', can: 'Trái, phải: kiểu khâu. Lên, xuống: độ cao bàn. Bấm: bỏ qua chuẩn bị', duoi: 'Quấn một vòng nút', tren: 'Giữ hơn 1 giây: làm lại từ đầu (thoát kính)' } };
-export const NUT_NOISOI = { ten: 'Tay cầm Quest 3S: cắt ruột thừa nội soi', dong: 'Bấm nút Y: mở hoặc đóng bảng này. Nút đỏ THOÁT ở phía trên: bóp cò hai lần',
+export const NUT_NOISOI = { ten: 'Tay cầm Quest 3S: cắt ruột thừa nội soi', dong: 'Bấm nút Y: mở hoặc đóng bảng này. Nút đỏ THOÁT trên vách tường: bóp cò hai lần',
   L: { co: 'Bóp: kẹp ruột thừa. Thả: mở hàm kẹp', ben: 'Giữ để đổi thế tay, dụng cụ đứng yên', can: 'Lên, xuống: độ cao bàn mổ', duoi: 'Tự cầm camera, hoặc trả cho người phụ', tren: 'Mở hoặc đóng bảng này' },
   R: { co: 'Đóng, mở hàm dụng cụ đốt', ben: 'Giữ để đổi thế tay, dụng cụ đứng yên', can: 'Lên, xuống: độ cao bàn mổ', duoi: 'GIỮ để ĐỐT mạc treo, thả để ngừng', tren: 'Giữ hơn 1 giây: làm lại từ đầu' } };
 const MA = ['co', 'ben', 'can', 'duoi', 'tren'], F = 'BVP,BVPV,"Segoe UI",sans-serif', chu = (g, px, dam) => { g.font = `${dam ? 700 : 500} ${px}px ${F}`; };

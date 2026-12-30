@@ -240,3 +240,13 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Mặt bàn xanh, nới sang trái, dụng cụ không đè nhau; khay hạt đậu đúng hình; thùng rác và hộp sắc nhọn có miệng mở.
 - Cài đặt: ứng dụng web (`manifest.json`, `sw.js`, `caiDat.js`, danh sách tệp `taiVe.json`). Mật khẩu lưu dạng băm; trang tĩnh công khai nên chỉ là rào nhẹ. Thêm, bớt tệp trong app thì phải cập nhật `taiVe.json`.
 - Đã thử trên máy, hai bên giường: 29 bước 100/100; đủ các lỗi nặng; cầm nắm bằng tay cầm và tay trần giả lập (`kimLuonThu.js`). CHƯA thử trong kính.
+
+## Điều dưỡng: nối dây, băng dính, chỉnh giọt, dấu chỉ từng bước; nút thoát lên vách (30/12/2026, theo góp ý khi thử kính)
+- Nối dây: trước đây chưa gắn nút chặn thì bài từ chối mà không báo. Nay nối được (nối thẳng thì có lời nhắc quy trình chuẩn); chưa rút nòng hoặc còn gắn bơm tiêm thì báo rõ lý do. Đầu dây to hơn; thả giữa chừng thì nằm tại giường.
+- Băng dính: trước đây dán lệch về phía khuỷu và gần như trong suốt. Nay trùm đúng chân kim, có viền trắng.
+- Bảng chỉnh giọt cạnh cọc: số giọt/phút, vùng đúng y lệnh, nút tăng giảm, KHÓA, CHỐT, tiếng giọt rơi. Bầu đếm giọt to hơn, điểm bấm nằm đúng trên bầu (trước lệch 15 cm). Không hướng dẫn thì ẩn số, phải tự đếm.
+- Túi dịch màu trắng đục rõ; túi sai loại vẩn đục có màu ngả vàng.
+- Dấu chỉ từng bước: mũi tên cam (vật cần lấy, nút cần bấm), mũi tên xanh (chỗ làm). Tắt hướng dẫn thì tắt.
+- Sửa thêm: lướt bông cồn ngang chỗ khác không còn làm mất phần sát khuẩn; điểm chọn thùng rác nằm ở miệng thùng; mũi kim lướt ngang nắp ống không còn tự chia máu; ấn kim xuống cũng được tính là tiến kim; đâm hỏng hai lần vẫn được hướng dẫn làm tiếp để tập (mục đó 0 điểm).
+- Nút THOÁT gắn trên vách ở mọi phòng (Nhi, Sản, nội soi, khâu, Điều dưỡng), vật phía trước che được nút.
+- `kimLuonThu.js` có thêm `chayTheoDau()`: người máy chỉ đi theo dấu chỉ, làm trọn 29 bước. CHƯA thử trong kính.
