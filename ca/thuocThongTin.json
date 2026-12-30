@@ -1,32 +1,885 @@
 {
+"Amoxicilin": {
+"congDung": "Kháng sinh nhóm beta-lactam, aminopenicilin; trị nhiễm khuẩn do vi khuẩn Gram âm và Gram dương nhạy cảm.",
+"chiDinh": "Nhiễm khuẩn hô hấp trên (viêm tai giữa, xoang, họng, amiđan) và dưới (viêm phổi cộng đồng nhẹ - trung bình, đợt bùng phát viêm phế quản mạn); nhiễm khuẩn da, tiết niệu, răng miệng; phối hợp diệt H. pylori; bệnh Lyme, bệnh than; dự phòng viêm nội tâm mạc.",
+"chongChiDinh": "Dị ứng với bất kỳ kháng sinh penicilin nào. Tiền sử phản ứng dị ứng nghiêm trọng (phản vệ, hội chứng Stevens-Johnson) với bất kỳ kháng sinh beta-lactam nào khác.",
+"lieuNguoiLon": "Uống, người lớn và trẻ ≥ 12 tuổi: 500 mg mỗi 8 giờ, có thể tăng tới 1 g mỗi 8 giờ khi nhiễm khuẩn nặng. Diệt H. pylori (phối hợp clarithromycin và thuốc ức chế bơm proton): 1 g/lần x 2 lần/ngày, 10 - 14 ngày. Clcr 10 - 30 ml/phút: 250 - 500 mg mỗi 12 giờ; < 10 ml/phút: 250 - 500 mg mỗi 24 giờ.",
+"lieuTreEm": "Uống: sơ sinh 7 - 28 ngày tuổi 30 mg/kg mỗi 8 giờ (tối đa 125 mg); 1 - 11 tháng: 125 mg mỗi 8 giờ; 1 - 4 tuổi: 250 mg mỗi 8 giờ; 5 - 11 tuổi: 500 mg mỗi 8 giờ; khi cần có thể tăng tới 30 mg/kg mỗi 8 giờ (trẻ 5 - 11 tuổi tối đa 1 g mỗi liều). Từ 12 tuổi: như người lớn.",
+"cachDung": "Uống trong bữa ăn hoặc xa bữa ăn. Bột pha hỗn dịch hoàn nguyên ngay trước khi dùng và dùng ngay sau khi trộn.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Amoxicilin",
+"ghiChu": "Chỉ tóm tắt liều đường uống thông thường; liều tiêm và liều cho các chỉ định riêng (Lyme, bệnh than, áp xe răng, dự phòng...) không đưa vào thẻ."
+},
+"Amoxicilin + acid clavulanic": {
+"congDung": "Kháng sinh; chủ yếu trị nhiễm khuẩn do vi khuẩn sinh beta-lactamase nhạy cảm, đã kháng amoxicilin đơn độc.",
+"chiDinh": "Nhiễm khuẩn hô hấp trên (viêm xoang, viêm tai giữa cấp, viêm quanh amiđan...) và dưới (đợt bùng phát viêm phế quản mạn, viêm phổi cộng đồng); da và mô mềm (kể cả vết động vật cắn); tiết niệu; xương khớp; ổ bụng; phụ khoa; dự phòng nhiễm khuẩn phẫu thuật.",
+"chongChiDinh": "Dị ứng amoxicilin, kali clavulanat hoặc bất kỳ penicilin nào. Tiền sử dị ứng nghiêm trọng (phản vệ, Stevens-Johnson) với beta-lactam khác. Tiền sử rối loạn chức năng gan hoặc vàng da ứ mật liên quan đến amoxicilin và acid clavulanic.",
+"lieuNguoiLon": "Người lớn và trẻ ≥ 40 kg, uống: 250 mg/125 mg mỗi 8 giờ hoặc 500 mg/125 mg mỗi 12 giờ; nhiễm khuẩn nặng, nhiễm khuẩn hô hấp dưới: có thể tăng tới 500 mg/125 mg mỗi 8 giờ hoặc 875 mg/125 mg mỗi 12 giờ. Khó nuốt: có thể thay viên nén bằng hỗn dịch uống.",
+"lieuTreEm": "Trẻ < 40 kg, uống, tính theo amoxicilin, chia 2 lần/ngày: dưới 12 tuần tuổi 30 mg/kg/ngày; trên 12 tuần tuổi 20 mg/kg/ngày (hỗn dịch 125 hoặc 250 mg/5 ml) hoặc 25 mg/kg/ngày (hỗn dịch 200 hoặc 400 mg/5 ml); viêm xoang, hô hấp dưới, nhiễm khuẩn nặng: 40 hoặc 45 mg/kg/ngày tương ứng.",
+"cachDung": "Uống cùng bữa ăn. Các hỗn dịch có hàm lượng acid clavulanic khác nhau, không dùng thay thế cho nhau; 2 viên 250 mg/125 mg không tương đương 1 viên 500 mg/125 mg.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Amoxicilin và kali clavulanat",
+"ghiChu": "Trang ghi Loại thuốc chỉ là 'Kháng sinh'. Mục Chống chỉ định trên trang có một đoạn ký tự lỗi chen giữa chữ 'phản vệ'; đã đọc là 'phản ứng phản vệ'. Không đưa liều tiêm và bảng chỉnh liều suy thận vào thẻ."
+},
+"Cefixim": {
+"congDung": "Kháng sinh cephalosporin thế hệ 3.",
+"chiDinh": "Thay thế khi penicilin hoặc thuốc đầu tay không hiệu quả hay không sẵn có: viêm họng, amidan do S. pyogenes; viêm phế quản cấp và mạn; viêm tai giữa cấp (phối hợp clindamycin); nhiễm khuẩn tiết niệu không phức tạp; lậu không phức tạp (phối hợp azithromycin).",
+"chongChiDinh": "Tiền sử mẫn cảm với cefixim hoặc các kháng sinh nhóm cephalosporin khác. Tiền sử dị ứng nặng với penicilin.",
+"lieuNguoiLon": "400 mg uống 1 lần/ngày hoặc 200 mg uống 2 lần cách nhau 12 giờ; nhiễm khuẩn do S. pyogenes dùng ít nhất 10 ngày. Lậu không phức tạp: 400 mg một lần duy nhất. Clcr 21 - 60 ml/phút: 300 mg/ngày; < 20 ml/phút: 200 mg/ngày.",
+"lieuTreEm": "Trên 12 tuổi hoặc trên 50 kg: như người lớn. Trên 6 tháng đến 12 tuổi: hỗn dịch 8 mg/kg uống 1 lần/ngày hoặc 4 mg/kg uống 2 lần/ngày, cách nhau 12 giờ. Dưới 6 tháng tuổi: chưa xác minh được tính an toàn và hiệu quả.",
+"cachDung": "Pha hỗn dịch với lượng nước thích hợp, lắc kỹ trước khi dùng. Thường 5 - 10 ngày (hô hấp trên, tiết niệu không biến chứng); 10 - 14 ngày (hô hấp dưới, viêm tai giữa).",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Cefixim"
+},
+"Cefuroxim": {
+"congDung": "Kháng sinh nhóm cephalosporin thế hệ 2.",
+"chiDinh": "Nhiễm khuẩn hô hấp nhẹ đến vừa: viêm tai giữa, viêm xoang cấp, viêm amiđan, viêm họng tái phát, viêm phế quản, viêm phổi cộng đồng; lậu không biến chứng; bệnh Lyme; nhiễm khuẩn da và mô mềm, xương khớp, tiết niệu - sinh dục; dự phòng nhiễm khuẩn phẫu thuật.",
+"chongChiDinh": "Tiền sử dị ứng với kháng sinh nhóm cephalosporin; tiền sử quá mẫn nhanh (phản ứng phản vệ) với penicilin.",
+"lieuNguoiLon": "Uống thông thường 250 mg/lần, 2 lần/ngày; gấp đôi liều khi nhiễm khuẩn hô hấp dưới nặng hoặc nghi viêm phổi. Da, mô mềm, mũi họng: 250 hoặc 500 mg mỗi 12 giờ, 10 ngày. Viêm phổi cộng đồng ngoại trú: 500 mg mỗi 12 giờ, 10 - 14 ngày. Tiết niệu không biến chứng: 250 hoặc 500 mg mỗi 12 giờ, 7 - 10 ngày.",
+"lieuTreEm": "Uống (cefuroxim axetil), 12 giờ một lần: 3 tháng - 1 tuổi 10 mg/kg/lần (tối đa 125 mg/lần); 2 - 12 tuổi 15 mg/kg/lần (tối đa 250 mg/lần); 12 - 17 tuổi 250 mg/lần. Có thể gấp đôi liều khi nhiễm khuẩn hô hấp dưới nặng hoặc nghi viêm phổi.",
+"cachDung": "Uống trong bữa ăn. Viên nén và hỗn dịch không tương đương sinh học, không đổi mg/mg. Trẻ 3 tháng - 12 tuổi không nuốt được viên nên dùng bột pha hỗn dịch, không nghiền viên.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Cefuroxim",
+"ghiChu": "Chỉ tóm tắt liều uống (cefuroxim axetil); liều tiêm cefuroxim natri và phần chỉnh liều suy thận không đưa vào thẻ."
+},
+"Azithromycin": {
+"congDung": "Thuốc kháng sinh, nhóm macrolid.",
+"chiDinh": "Viêm xoang cấp, viêm tai giữa cấp do vi khuẩn; viêm họng, amidan do liên cầu; đợt cấp viêm phế quản mạn; viêm phổi cộng đồng; da, mô mềm không biến chứng; viêm niệu đạo, cổ tử cung do Chlamydia hoặc lậu; hạ cam; Lyme; thương hàn đa kháng nhẹ - trung bình.",
+"chongChiDinh": "Quá mẫn với azithromycin hoặc bất kỳ kháng sinh nhóm macrolid nào. Tiền sử vàng da ứ mật, rối loạn chức năng gan liên quan tới dùng azithromycin trước đó.",
+"lieuNguoiLon": "Viêm họng, amidan, viêm phổi cộng đồng nhẹ - trung bình, da và mô mềm: 500 mg ngày đầu, sau đó 250 mg x 1 lần/ngày vào ngày 2 - 5 (tổng 1,5 g). Viêm xoang cấp: 500 mg x 1 lần/ngày trong 3 ngày. Nhiễm Chlamydia không biến chứng, hạ cam: liều đơn 1 g.",
+"lieuTreEm": "Viêm tai giữa cấp (≥ 6 tháng): liều duy nhất 30 mg/kg (tối đa 1,5 g) hoặc 10 mg/kg x 1 lần/ngày, 3 ngày. Viêm họng, amidan (≥ 2 tuổi): 12 mg/kg (tối đa 500 mg) x 1 lần/ngày, 5 ngày. Viêm phổi cộng đồng (≥ 6 tháng): 10 mg/kg (tối đa 500 mg) ngày đầu, rồi 5 mg/kg (tối đa 250 mg/ngày) ngày 2 - 5.",
+"cachDung": "Hỗn dịch thông thường (100 hoặc 200 mg/5 ml) uống cùng hoặc không cùng thức ăn, lắc kỹ trước khi dùng. Gói liều đơn 1 g pha với 60 ml nước, uống ngay; không dùng dạng gói này cho trẻ em.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Azithromycin",
+"ghiChu": "Chưa đọc phần cuối mục liều trẻ em (từ dự phòng MAC trở đi) cùng liều truyền tĩnh mạch, thuốc nhỏ mắt và đối tượng đặc biệt; các phần này không đưa vào thẻ."
+},
+"Clarithromycin": {
+"congDung": "Kháng sinh nhóm macrolid bán tổng hợp.",
+"chiDinh": "Nhiễm khuẩn hô hấp trên (viêm xoang, amiđan, tai giữa, họng) và dưới (viêm phế quản cấp, mạn, viêm phổi); da và mô mềm nhẹ đến trung bình; phối hợp diệt Helicobacter pylori ở người loét dạ dày - tá tràng; dự phòng và điều trị MAC ở người nhiễm HIV nặng.",
+"chongChiDinh": "Mẫn cảm với thuốc hoặc macrolid. Dùng cùng astemizol, cisaprid, pimozid, terfenadin, alkaloid nấm cựa gà, lovastatin, simvastatin, colchicin, ticagrelor, midazolam uống, ranolazin. Tiền sử QT kéo dài, loạn nhịp thất; giảm kali huyết; suy gan nặng kèm suy thận.",
+"lieuNguoiLon": "Uống 250 - 500 mg/lần, cách 12 giờ một lần, trong 7 - 14 ngày (viên giải phóng kéo dài: 1.000 mg/lần, 1 lần/ngày). Clcr < 30 ml/phút: dùng 1/2 liều hoặc kéo dài gấp đôi khoảng cách liều, không quá 14 ngày. Người cao tuổi: như người lớn.",
+"lieuTreEm": "Trẻ từ 6 tháng tuổi trở lên: uống 7,5 mg/kg/lần, cách 12 giờ một lần (tối đa 500 mg/lần).",
+"cachDung": "Viên nén và hỗn dịch uống không cần chú ý tới bữa ăn; viên giải phóng kéo dài nên uống cùng thức ăn. Thời gian điều trị thường 7 - 14 ngày.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Clarithromycin"
+},
+"Aciclovir": {
+"congDung": "Thuốc kháng virus; điều trị và dự phòng nhiễm Herpes simplex, thủy đậu và zona.",
+"chiDinh": "Điều trị nhiễm Herpes simplex typ 1, 2 ở da và niêm mạc (kể cả herpes sinh dục lần đầu, tái phát); dự phòng ở người suy giảm miễn dịch và dự phòng tái phát (≥ 6 lần mỗi năm); điều trị thủy đậu (Varicella zoster) và zona (Herpes zoster).",
+"chongChiDinh": "Mẫn cảm với aciclovir hoặc valaciclovir.",
+"lieuNguoiLon": "Herpes simplex: uống 200 mg/lần, 5 lần/ngày (cách 4 giờ, trừ ban đêm), 5 - 10 ngày; suy giảm miễn dịch hoặc hấp thu kém: 400 mg/lần, 5 lần/ngày. Dự phòng tái phát: 200 mg x 4 lần/ngày hoặc 400 mg x 2 lần/ngày. Thủy đậu, zona: 800 mg/lần, 5 lần/ngày, 7 ngày.",
+"lieuTreEm": "Herpes simplex: 1 tháng đến < 2 tuổi dùng nửa liều người lớn; từ 2 tuổi dùng như người lớn. Thủy đậu, zona (uống 4 lần/ngày, 5 ngày): 1 tháng đến < 2 tuổi 200 mg/lần; 2 - 5 tuổi 400 mg/lần; 6 - 11 tuổi 800 mg/lần; ≥ 12 tuổi như người lớn.",
+"cachDung": "Uống không phụ thuộc bữa ăn. Bắt đầu sớm nhất có thể: trong 1 ngày từ khi có tổn thương đầu tiên (herpes), trong 24 giờ từ khi phát ban (thủy đậu, zona).",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Aciclovir",
+"ghiChu": "Chỉ tóm tắt liều uống; liều truyền tĩnh mạch, thuốc mỡ và bảng chỉnh liều suy thận không đưa vào thẻ."
+},
+"Oseltamivir": {
+"congDung": "Thuốc kháng virus cúm type A và B.",
+"chiDinh": "Điều trị cúm A và cúm B cấp, không biến chứng ở người lớn và trẻ trên 2 tuần tuổi có triệu chứng dưới 48 giờ. Dự phòng cúm A, B cho người lớn và trẻ trên 1 tuổi có tiếp xúc với người nhiễm hoặc sống trong cộng đồng đang có virus cúm lưu hành.",
+"chongChiDinh": "Tiền sử quá mẫn với thuốc.",
+"lieuNguoiLon": "Người lớn và trẻ vị thành niên (trên 13 tuổi). Điều trị: 75 mg/lần x 2 lần/ngày trong 5 ngày, bắt đầu trong vòng 48 giờ sau khi có triệu chứng. Dự phòng: 75 mg/lần x 1 lần/ngày ít nhất 10 ngày sau tiếp xúc, hoặc trong 6 tuần khi có dịch lưu hành.",
+"lieuTreEm": "2 tuần đến 1 tuổi: 3 mg/kg/lần x 2 lần/ngày (điều trị). 1 - 12 tuổi, mỗi lần: dưới 15 kg 30 mg; 15,1 - 23 kg 45 mg; 23,1 - 40 kg 60 mg; trên 40,1 kg 75 mg. Điều trị: 2 lần/ngày trong 5 ngày; dự phòng: 1 lần/ngày trong 10 ngày.",
+"cachDung": "Uống cùng hoặc không cùng thức ăn (dùng cùng thức ăn có thể tăng hấp thu). Không nuốt được viên nang: dùng hỗn dịch uống, hoặc mở viên nang trộn với dung dịch ngọt như siro.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Oseltamivir",
+"ghiChu": "Cần chỉnh liều khi suy thận vừa và nặng (bảng 2 của chuyên luận, không đưa vào thẻ). Bảng liều trẻ em không nêu liều dự phòng cho trẻ 2 tuần đến 1 tuổi."
+},
+"Fluconazol": {
+"congDung": "Thuốc chống nấm; điều trị và dự phòng nhiễm nấm Candida, Cryptococcus, nấm da, nấm móng.",
+"chiDinh": "Người lớn: nấm Candida niêm mạc (hầu - họng, thực quản), toàn thân, đường niệu, âm hộ - âm đạo và bao quy đầu (khi điều trị tại chỗ không hiệu quả); viêm màng não do Cryptococcus; nấm da, lang ben, nấm móng; dự phòng nhiễm nấm ở người nguy cơ cao.",
+"chongChiDinh": "Quá mẫn với fluconazol. Phối hợp terfenadin khi dùng fluconazol đa liều ≥ 400 mg/ngày. Phối hợp cisaprid, astemizol, erythromycin, pimozid, quinidin. Rối loạn chuyển hóa porphyrin cấp.",
+"lieuNguoiLon": "Candida âm hộ - âm đạo cấp, Candida bao quy đầu: uống 150 mg, 1 liều duy nhất; âm đạo tái phát: 150 mg vào ngày 1, 4 và 7. Candida thực quản: ngày đầu 200 - 400 mg, sau đó 100 - 200 mg, ngày 1 lần. Nấm da: 50 mg ngày 1 lần hoặc 150 mg tuần 1 lần, 2 - 4 tuần. Nấm móng: 150 mg tuần 1 lần.",
+"lieuTreEm": "Tối đa 400 mg/ngày. Trẻ 4 tuần - 11 tuổi: Candida niêm mạc ngày đầu 6 mg/kg, sau đó 3 mg/kg ngày 1 lần; Candida toàn thân, viêm màng não do Cryptococcus 6 - 12 mg/kg ngày 1 lần. Sơ sinh: liều theo cân nặng tương tự, cách 72 giờ (2 tuần đầu) hoặc 48 giờ (2 - 4 tuần tuổi).",
+"cachDung": "Uống không liên quan đến bữa ăn; liều uống bằng liều truyền tĩnh mạch. Điều trị liên tục đến khi lâm sàng và xét nghiệm chứng tỏ khỏi hẳn để tránh tái phát.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Fluconazol",
+"ghiChu": "Trẻ 12 - 17 tuổi: chuyên luận ghi 3, 6, 12 mg/kg tương ứng các mức liều 100, 200, 400 mg ở người lớn. Bảng liều người lớn trên trang bị lệch cột 'thời gian điều trị' ở vài dòng (Candida toàn thân, thực quản) nên không đưa thời gian điều trị của các dòng đó vào thẻ."
+},
+"Nystatin": {
+"congDung": "Thuốc chống nấm tại chỗ; dự phòng và điều trị nhiễm nấm Candida ở da và niêm mạc.",
+"chiDinh": "Dự phòng và điều trị nhiễm nấm Candida ở da và niêm mạc (miệng, đường tiêu hóa, âm đạo).",
+"chongChiDinh": "Tiền sử quá mẫn với nystatin.",
+"lieuNguoiLon": "Nấm Candida niêm mạc miệng (trẻ em và người lớn): viên ngậm hoặc hỗn dịch 400 000 - 600 000 đv/lần, 4 lần/ngày. Nấm Candida đường ruột, thực quản: uống 500 000 hoặc 1 000 000 đv/lần, 3 - 4 lần/ngày.",
+"lieuTreEm": "Nấm miệng: sơ sinh thiếu tháng 100 000 đv/lần, 4 lần/ngày (hoặc 50 000 đv mỗi bên miệng); sơ sinh 200 000 đv/lần, 4 lần/ngày (hoặc 100 000 đv mỗi bên miệng), bôi hỗn dịch vào các hốc trong khoang miệng; trẻ em 400 000 - 600 000 đv/lần, 4 lần/ngày.",
+"cachDung": "Lắc đều hỗn dịch; trẻ nhỏ: bôi vào niêm mạc miệng, nửa liều mỗi bên, giữ trong miệng càng lâu càng tốt. Dùng tiếp ít nhất 48 giờ sau khi hết triệu chứng; sau 14 ngày chưa hết: xem lại chẩn đoán.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Nystatin",
+"ghiChu": "Chuyên luận không mô tả riêng dạng 'bột rơ miệng'; liều nêu cho dạng hỗn dịch bôi khoang miệng. Trang in '50 000 v' (đã đọc là 50 000 đv) và '1000 000 đv' (đã ghi 1 000 000 đv)."
+},
+"Prednisolon": {
+"congDung": "Glucocorticoid tổng hợp; chống viêm, chống dị ứng và ức chế miễn dịch.",
+"chiDinh": "Khi cần chống viêm, chống dị ứng, ức chế miễn dịch: dị ứng nặng, hen phế quản, bệnh da nặng, bệnh khớp (viêm khớp dạng thấp, gút cấp, lupus), đợt nặng COPD, bệnh Crohn, viêm loét đại tràng, hội chứng thận hư, rối loạn huyết học, nội tiết, ghép tạng.",
+"chongChiDinh": "Quá mẫn với prednisolon; nhiễm trùng, nhiễm nấm toàn thân (trừ khi đang điều trị bằng thuốc kháng khuẩn đặc hiệu); dùng vắc xin sống hoặc giảm độc lực khi đang dùng liều ức chế miễn dịch; viêm mắt do Herpes simplex.",
+"lieuNguoiLon": "Uống thông thường 5 - 60 mg/ngày. Chống viêm, chống dị ứng: khởi đầu 10 - 20 mg/ngày, 1 lần sau ăn sáng (nặng có thể đến 60 mg/ngày), duy trì 2,5 - 15 mg/ngày. Cơn hen cấp (GINA 2021): 1 mg/kg/ngày (tối đa 50 mg/ngày), 1 lần/ngày trong 5 - 7 ngày. Đợt cấp COPD: 40 mg/ngày, 1 lần trong 5 - 7 ngày.",
+"lieuTreEm": "Chống viêm, ức chế miễn dịch: uống 0,1 - 2 mg/kg/ngày, chia 3 - 4 liều. Hen cấp: 1 - 2 mg/kg/ngày; ≤ 2 tuổi trong 5 ngày (tối đa 20 mg/ngày); 3 - 5 tuổi trong 5 ngày (tối đa 30 mg/ngày); 6 - 11 tuổi trong 3 - 5 ngày (tối đa 40 mg/ngày); > 12 tuổi: theo liều người lớn.",
+"cachDung": "Uống sau bữa ăn hoặc cùng thức ăn để giảm kích ứng tiêu hóa. Dùng dài ngày: cân nhắc uống cách nhật, 1 lần sau bữa sáng; phải giảm liều dần từng bước, không ngừng đột ngột.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Prednisolon",
+"ghiChu": "Thẻ chỉ tóm tắt liều uống cho các chỉ định thường gặp; chuyên luận còn nhiều phác đồ theo từng bệnh (gút, thận hư, lao màng não, ghép tạng...) và các chống chỉ định riêng của dạng nhỏ mắt, nhỏ tai, thụt trực tràng."
+},
+"Methylprednisolon": {
+"congDung": "Glucocorticoid tổng hợp; chống viêm, chống dị ứng và ức chế miễn dịch.",
+"chiDinh": "Khi cần chống viêm, chống dị ứng, ức chế miễn dịch: dị ứng nặng, bệnh da nặng, hen, bệnh khớp (viêm khớp dạng thấp, gút, lupus ban đỏ hệ thống), bệnh Crohn, viêm loét đại tràng, hội chứng thận hư, rối loạn huyết học, nội tiết, ghép tạng.",
+"chongChiDinh": "Mẫn cảm với methylprednisolon; nhiễm trùng, nhiễm nấm toàn thân (trừ khi đang điều trị bằng thuốc kháng khuẩn đặc hiệu); dùng vắc xin sống hoặc giảm độc lực ở người đang dùng liều ức chế miễn dịch.",
+"lieuNguoiLon": "Chống viêm, ức chế miễn dịch: uống khởi đầu 4 - 48 mg/ngày chia 1 - 4 liều, rồi giảm dần đến liều thấp nhất còn đáp ứng. Dị ứng: liệu trình uống giảm dần 6 ngày, tổng liều mỗi ngày lần lượt 24 - 20 - 16 - 12 - 8 - 4 mg. Cơn hen cấp: uống 40 - 60 mg/ngày chia 1 - 2 lần trong 3 - 10 ngày.",
+"lieuTreEm": "Chống viêm, ức chế miễn dịch: khởi đầu 0,11 - 1,6 mg/kg/ngày hoặc 3,2 - 48 mg/m2/ngày, chia 3 - 4 liều. Cơn hen cấp, trẻ < 12 tuổi: uống 1 - 2 mg/kg/ngày chia 1 hoặc 2 lần trong 3 - 10 ngày, tối đa 60 mg/ngày; trẻ ≥ 12 tuổi: theo liều người lớn.",
+"cachDung": "Uống viên nén sau bữa ăn, cùng thức ăn hoặc sữa để giảm kích ứng tiêu hóa. Nếu kê 1 lần/ngày, uống vào buổi sáng. Khi giảm liều phải giảm từ từ.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Methylprednisolon",
+"ghiChu": "Trang ghi 'khoảng liều thông thường 0,5 - 17 mg/kg/ngày' cho trẻ em; con số 17 nghi là lỗi đánh máy của trang nên không đưa vào thẻ, cần đối chiếu bản in. Chống chỉ định riêng của dạng tiêm không nêu vì thẻ dành cho viên nén."
+},
+"Dexamethason": {
+"congDung": "Glucocorticoid (corticosteroid chống viêm).",
+"chiDinh": "Dị ứng nặng đáp ứng kém với điều trị thông thường (hen phế quản, viêm da dị ứng, dị ứng thuốc, viêm mũi dị ứng); phù não; bệnh thấp (gút cấp, viêm khớp dạng thấp, lupus); bệnh da, hô hấp, máu, nội tiết; dự phòng nôn do hóa trị; chẩn đoán hội chứng Cushing.",
+"chongChiDinh": "Quá mẫn với dexamethason; nhiễm nấm toàn thân; nhiễm trùng toàn thân do vi khuẩn hoặc virus (trừ khi dùng cùng phác đồ đặc hiệu); không dùng đồng thời vắc xin sống khi đang dùng liều ức chế miễn dịch.",
+"lieuNguoiLon": "Bệnh viêm và dị ứng: uống 0,5 - 10 mg/ngày. Dự phòng nôn do hóa trị: nguy cơ cao uống 12 mg ngày đầu trước hóa trị, rồi 8 mg/lần/ngày vào ngày 2 - 4; nguy cơ trung bình liều đơn 12 mg, nguy cơ thấp liều đơn 8 mg vào ngày hóa trị. Phù não: có thể uống 1 - 3 mg/lần, 3 lần/ngày thay cho tiêm bắp.",
+"lieuTreEm": "Bệnh viêm và dị ứng: uống 10 - 100 microgam/kg mỗi ngày, 1 lần hoặc chia 2 lần/ngày, chỉnh theo đáp ứng; trường hợp khẩn cấp có thể tăng tới 300 microgam/kg mỗi ngày. Viêm thanh khí phế quản cấp mức độ nhẹ: uống một liều đơn 0,15 mg/kg.",
+"cachDung": "Ưu tiên đường uống; tiêm chỉ khi không uống được hoặc khẩn cấp. Khi đạt đáp ứng, giảm dần đến liều thấp nhất còn hiệu quả; sau điều trị dài hạn phải giảm liều dần trước khi ngừng.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Dexamethason",
+"ghiChu": "Đoạn mở đầu mục liều ghi liều uống trẻ em '10 - 100 microgam dexamethason/ngày' (không có /kg), còn mục 'Các bệnh lý viêm và dị ứng' ghi '10 - 100 microgam/kg mỗi ngày'; thẻ dùng số liệu của mục sau. Chuyên luận không nêu thời điểm uống so với bữa ăn."
+},
+"Celecoxib": {
+"congDung": "Thuốc chống viêm không steroid ức chế chọn lọc COX-2; chống viêm, giảm đau.",
+"chiDinh": "Điều trị triệu chứng thoái hóa khớp và viêm khớp dạng thấp ở người lớn; điều trị đau cấp; thống kinh nguyên phát.",
+"chongChiDinh": "Mẫn cảm celecoxib, sulfonamid; loét dạ dày tá tràng tiến triển, chảy máu tiêu hóa; thiếu máu cơ tim, bệnh mạch ngoại biên, mạch não; suy tim II - IV; suy thận nặng (Clcr < 30 ml/phút), suy gan nặng; bệnh viêm ruột; dị ứng aspirin/NSAID; mang thai, cho con bú.",
+"lieuNguoiLon": "Thoái hóa khớp: 200 mg/ngày, uống 1 lần hoặc chia 2 liều bằng nhau. Viêm khớp dạng thấp: 100 - 200 mg/lần, ngày 2 lần. Đau nói chung và thống kinh: 400 mg uống 1 lần, tiếp theo 200 mg nếu cần trong ngày đầu; sau đó 200 mg/lần, ngày 2 lần nếu cần. Suy gan vừa: giảm liều khoảng 50%.",
+"lieuTreEm": "Viêm khớp dạng thấp: trẻ 10 - 25 kg uống 50 mg/lần, ngày 2 lần; trẻ > 25 kg uống 100 mg/lần, ngày 2 lần.",
+"cachDung": "Nuốt cả nang với nước; nếu không được, hòa với nước hoặc dịch trái cây rồi uống ngay. Liều 200 mg x 2 lần/ngày: không cần chú ý bữa ăn; liều 400 mg x 2 lần/ngày: phải uống cùng thức ăn.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Celecoxib",
+"ghiChu": "Mục Chỉ định chỉ nêu người lớn nhưng mục Liều lượng có liều trẻ em cho viêm khớp dạng thấp (không ghi giới hạn tuổi). Chống chỉ định còn gồm: giảm đau trong phẫu thuật ghép nối tắt động mạch vành; phụ nữ có khả năng mang thai không dùng biện pháp tránh thai hiệu quả cao."
+},
+"Meloxicam": {
+"congDung": "Thuốc chống viêm không steroid (NSAID); giảm đau, chống viêm trong bệnh xương khớp.",
+"chiDinh": "Dạng uống: dùng dài ngày trong thoái hóa khớp, viêm cột sống dính khớp, các bệnh khớp mạn tính khác và viêm khớp lứa tuổi thanh thiếu niên có cân nặng > 60 kg.",
+"chongChiDinh": "Mẫn cảm; tiền sử dị ứng, hen, polyp mũi, phù mạch, mày đay do aspirin hoặc NSAID khác; loét dạ dày - tá tràng tiến triển; chảy máu dạ dày, não; đau sau mổ bắc cầu mạch vành; suy gan nặng, suy thận nặng không lọc máu; mang thai, cho con bú; trẻ dưới 16 tuổi.",
+"lieuNguoiLon": "Viêm khớp dạng thấp, viêm cột sống dính khớp: khởi đầu 7,5 mg/ngày, tối đa 15 mg/1 lần/ngày. Điều trị lâu dài, người cao tuổi, nguy cơ ADR cao: 7,5 mg/lần/ngày. Đợt đau cấp thoái hóa khớp: 7,5 mg/lần/ngày, khi cần tăng tới 15 mg/lần/ngày. Tối đa 15 mg/ngày. Chạy thận nhân tạo: không quá 7,5 mg/ngày.",
+"lieuTreEm": "Dược thư không nêu liều cho trẻ em; chống chỉ định cho trẻ dưới 16 tuổi và không dùng cho trẻ nặng < 60 kg.",
+"cachDung": "Uống ngày 1 lần, lúc no hoặc bất cứ lúc nào, có dùng cùng thuốc kháng acid hoặc không.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Meloxicam",
+"ghiChu": "Chuyên luận có chỉ định viêm khớp thanh thiếu niên cân nặng > 60 kg nhưng không nêu liều riêng cho nhóm này."
+},
+"Salbutamol": {
+"congDung": "Thuốc kích thích chọn lọc thụ thể beta2 adrenergic; điều trị và dự phòng cơn hen, co thắt phế quản.",
+"chiDinh": "Điều trị cơn hen (cấp tính, nặng); điều trị hoặc dự phòng cơn co thắt phế quản ở bệnh nhân phế quản tắc nghẽn mạn tính còn phục hồi được; dự phòng co thắt phế quản do gắng sức.",
+"chongChiDinh": "Mẫn cảm với thuốc. Dạng uống, hít: không dùng với mục đích cắt cơn co tử cung trong sản khoa.",
+"lieuNguoiLon": "Bình xịt 100 microgam/nhát: cơn cấp 1 - 2 nhát xịt, có thể dùng thêm nếu cần; duy trì 1 - 2 nhát/lần, 3 - 4 lần/ngày (tối đa 8 nhát/ngày); dự phòng do gắng sức 2 nhát, 30 phút trước khi tập luyện. Bình 90 microgam/nhát: 2 nhát/lần cách nhau mỗi 4 - 6 giờ khi cần.",
+"lieuTreEm": "Bình 100 microgam/nhát, trẻ 6 - 11 tuổi: cơn cấp 1 nhát xịt, có thể dùng thêm nếu cần; duy trì 1 nhát/lần, tối đa 4 lần/ngày; dự phòng do gắng sức 1 nhát, 30 phút trước khi tập luyện. Trẻ trên 12 tuổi: như người lớn. Bình 90 microgam/nhát: 2 nhát/lần mỗi 4 - 6 giờ khi cần.",
+"cachDung": "Lắc kỹ bình; xịt thử 3 - 4 lần vào không khí khi dùng lần đầu hoặc sau khi không dùng quá 2 tuần; thở ra hết, ngậm kín đầu ngậm, hít sâu, nhịn thở vài giây; lau sạch đầu ngậm sau khi dùng.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Salbutamol (Albuterol) - phần dùng trong hô hấp",
+"ghiChu": "Thẻ không đưa phác đồ cơn hen cấp nặng của bình 90 microgam/nhát (người lớn và trẻ ≥ 12 tuổi: 4 - 8 nhát/lần mỗi 20 phút cho tới 4 giờ đầu, sau đó mỗi 1 - 4 giờ nếu cần; trẻ < 12 tuổi: 4 - 8 nhát/lần mỗi 20 phút trong 3 liều đầu). Trang còn có chuyên luận riêng salbutamol dùng trong sản khoa, không dùng cho thẻ này."
+},
+"Budesonid": {
+"congDung": "Corticosteroid tác dụng tại chỗ; dự phòng hen phế quản, điều trị viêm mũi dị ứng.",
+"chiDinh": "Dự phòng hen phế quản (dạng hít, khí dung); phòng và điều trị viêm mũi dị ứng, viêm mũi vận mạch, điều trị polyp mũi (dạng xịt mũi); bệnh Crohn hoạt động nhẹ tới vừa ở hồi tràng và/hoặc đại tràng lên (dạng uống).",
+"chongChiDinh": "Quá mẫn với budesonid; điều trị ban đầu cơn hen cấp, trạng thái hen cấp, cơn co thắt phế quản cấp; dùng vắc xin virus sống ở người đang dùng thuốc liều ức chế miễn dịch; nhiễm trùng toàn thân (trừ khi đang điều trị đặc hiệu).",
+"lieuNguoiLon": "Dược thư không nêu liều hỗn dịch khí dung riêng cho người lớn. Dự phòng hen ở người lớn và trẻ ≥ 12 tuổi (bình hít bột khô hoặc bình hít định liều), dùng 1 - 2 lần/ngày: liều thấp 200 - 400 microgam/ngày; trung bình 400 - 800 microgam/ngày; cao 800 - 1 600 microgam/ngày.",
+"lieuTreEm": "Hỗn dịch khí dung qua máy phun khí dung, dự phòng hen: trẻ 1 - 5 tuổi 500 microgam/ngày; trẻ 6 - 11 tuổi liều thấp 250 - 500 microgam/ngày, nếu không đáp ứng dùng liều trung bình 500 - 1 000 microgam/ngày hoặc liều cao 1 000 - 2 000 microgam/ngày; dùng 1 - 2 lần/ngày.",
+"cachDung": "Hít qua miệng bằng máy phun khí dung, 1 - 2 lần/ngày; súc miệng sau khi dùng để giảm tác dụng không mong muốn; không dùng để cắt cơn hen cấp. Hạn chế dùng liều cao kéo dài.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Budesonid",
+"ghiChu": "Chuyên luận không có liều khí dung cho người lớn (chỉ có liều bình hít) và mục Cách dùng không hướng dẫn riêng cho ống khí dung; khuyến cáo súc miệng lấy từ phần bình hít định liều của chuyên luận."
+},
+"Montelukast": {
+"congDung": "Thuốc kháng leukotrien; dự phòng, điều trị hen phế quản và triệu chứng viêm mũi dị ứng.",
+"chiDinh": "Dự phòng và điều trị hen phế quản; dự phòng hen do gắng sức; điều trị triệu chứng viêm mũi dị ứng theo mùa ở bệnh nhân hen phế quản.",
+"chongChiDinh": "Quá mẫn với thuốc.",
+"lieuNguoiLon": "Người lớn và trẻ trên 15 tuổi (viên nén 10 mg): hen phế quản, viêm mũi dị ứng theo mùa ở người hen: 10 mg, ngày 1 lần vào buổi tối. Dự phòng hen do gắng sức: 10 mg, ít nhất 2 giờ trước khi tập luyện. Người cao tuổi, suy thận, suy gan nhẹ và trung bình: không cần chỉnh liều.",
+"lieuTreEm": "Hen phế quản: trẻ 6 tháng - 5 tuổi 4 mg (viên nhai 4 mg cho trẻ 2 - 5 tuổi, cốm cho trẻ 6 tháng - 5 tuổi); trẻ 6 - 14 tuổi 5 mg (viên nhai 5 mg); ngày 1 lần vào buổi tối. Dự phòng hen do gắng sức, trẻ 6 - 14 tuổi: 5 mg, ít nhất 2 giờ trước khi tập luyện.",
+"cachDung": "Uống ngày 1 lần vào buổi tối, vào bữa ăn hoặc không. Chọn dạng theo tuổi: viên nhai 4 mg (2 - 5 tuổi), viên nhai 5 mg (6 - 14 tuổi), viên nén 10 mg (người lớn và trẻ trên 15 tuổi).",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Montelukast"
+},
+"Fluticason": {
+"congDung": "Corticosteroid dùng tại chỗ (hít, xịt mũi, bôi da); kiểm soát hen phế quản, viêm mũi dị ứng.",
+"chiDinh": "Dự phòng và kiểm soát hen phế quản; COPD (kết hợp thuốc chủ vận beta 2 tác dụng kéo dài); viêm mũi dị ứng quanh năm và theo mùa, viêm mũi không dị ứng, polyp mũi; các bệnh da như eczema, viêm da, vảy nến (dạng bôi).",
+"chongChiDinh": "Tiền sử quá mẫn với fluticason propionat; không dùng để làm giãn phế quản trong cơn hen cấp. Dạng bôi da: nhiễm nấm hoặc loét ở vùng bôi thuốc, herpes, thủy đậu, trứng cá đỏ.",
+"lieuNguoiLon": "Hen (bột hít hoặc phun sương hít định liều): 100 đến tối đa 500 microgam/lần, 2 lần/ngày, tùy đáp ứng. COPD: 500 microgam/lần, 2 lần/ngày (phối hợp chủ vận beta 2 kéo dài). Viêm mũi dị ứng: 100 microgam mỗi bên mũi, 1 lần/ngày; duy trì 50 microgam mỗi bên, 1 lần/ngày; tối đa 200 microgam/ngày.",
+"lieuTreEm": "Hen, trẻ 4 - 16 tuổi: ban đầu 50 - 100 microgam, 2 lần/ngày, có thể tăng đến 200 microgam/lần, 2 lần/ngày; dưới 4 tuổi không nên dùng. Viêm mũi dị ứng, trẻ 4 - 12 tuổi: 50 microgam mỗi bên mũi/ngày (100 microgam/ngày); nặng có thể 200 microgam/ngày chia 2 lần; tối đa 200 microgam/ngày.",
+"cachDung": "Hít qua miệng (hen, COPD) hoặc xịt vào mỗi bên mũi (viêm mũi dị ứng); đọc kỹ và làm đúng hướng dẫn sử dụng kèm theo từng sản phẩm; không dùng để cắt cơn hen cấp.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Fluticason propionat",
+"ghiChu": "'Bình xịt' không rõ là bình hít hen hay bình xịt mũi nên thẻ nêu cả hai. Chuyên luận là fluticason propionat và không mô tả chi tiết thao tác dùng bình. Với viêm mũi dị ứng người lớn, chuyên luận vừa cho phép dùng 2 lần/ngày vừa ghi tối đa 200 microgam/ngày; thẻ chỉ giữ mức tối đa."
+},
+"Omeprazol": {
+"congDung": "Thuốc ức chế bơm proton; ức chế tiết acid dạ dày.",
+"chiDinh": "Loét dạ dày - tá tràng; phối hợp kháng sinh tiệt trừ Helicobacter pylori; điều trị và dự phòng loét do NSAID; trào ngược dạ dày - thực quản; hội chứng Zollinger - Ellison; khó tiêu do tăng tiết acid; dự phòng hít phải acid khi gây mê toàn thân.",
+"chongChiDinh": "Quá mẫn với thuốc.",
+"lieuNguoiLon": "Loét tá tràng: 20 - 40 mg/ngày trong 4 tuần; loét dạ dày: 20 - 40 mg/ngày trong 8 tuần. Tiệt trừ H. pylori: 20 mg x 2 lần/ngày hoặc 40 mg x 1 lần/ngày, phối hợp thuốc kháng khuẩn 10 - 14 ngày. Trào ngược: 20 mg, ngày 1 lần trong 4 tuần, thêm 4 - 8 tuần nếu chưa lành. Loét do NSAID: 20 mg/ngày.",
+"lieuTreEm": "Trẻ 1 tháng - 1 năm: 700 microgam/kg/ngày, có thể tăng tới 3 mg/kg, ngày 1 lần (tối đa 20 mg/liều). Trẻ 2 - 17 tuổi nặng 10 - 20 kg: 10 mg, ngày 1 lần, có thể tăng tới 20 mg/ngày; nặng > 20 kg: 20 mg, ngày 1 lần, có thể tăng tới 40 mg/ngày.",
+"cachDung": "Uống lúc đói (trước khi ăn 1 giờ), nuốt nguyên viên, không nhai hoặc nghiền. Người khó nuốt, trẻ dưới 6 tuổi: mở nang, trộn hạt với thực phẩm hơi acid (sữa chua, nước cam) rồi nuốt ngay, không nhai.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Omeprazol",
+"ghiChu": "Thẻ không đưa liều trẻ sơ sinh, liều tiệt trừ H. pylori ở trẻ em, liều Zollinger - Ellison và liều tiêm; xem chuyên luận khi cần."
+},
+"Esomeprazol": {
+"congDung": "Thuốc ức chế bơm proton, ức chế tiết acid dạ dày.",
+"chiDinh": "Loét dạ dày - tá tràng; phòng và điều trị loét do thuốc chống viêm không steroid; trào ngược dạ dày - thực quản; hội chứng Zollinger-Ellison; phòng xuất huyết tái phát sau điều trị nội soi loét dạ dày - tá tràng nặng.",
+"chongChiDinh": "Quá mẫn với esomeprazol hoặc các thuốc ức chế bơm proton khác.",
+"lieuNguoiLon": "Loét do H. pylori (phối hợp kháng sinh): 20 mg x 2 lần/ngày trong 14 ngày hoặc 40 mg x 2 lần/ngày trong 10 ngày. Loét do NSAID: 20 mg/ngày trong 4 - 8 tuần. Trào ngược có viêm trợt thực quản: 20 hoặc 40 mg/ngày trong 4 - 8 tuần; duy trì 20 mg, 1 lần/ngày. Suy gan nặng: cân nhắc 20 mg/ngày.",
+"lieuTreEm": "Trẻ 1 - 11 tuổi, trào ngược không viêm thực quản: 10 mg, 1 lần/ngày, tới 8 tuần. Viêm trợt thực quản do trào ngược: dưới 20 kg 10 mg, trên 20 kg 10 - 20 mg, 1 lần/ngày trong 8 tuần. Từ 12 tuổi: có thể dùng như người lớn. Dưới 1 tuổi: đường uống chưa xác lập an toàn, hiệu quả.",
+"cachDung": "Uống ít nhất 1 giờ trước bữa ăn. Nuốt cả viên bao tan trong ruột, không nghiền nhỏ, không nhai.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Esomeprazol",
+"ghiChu": "Bỏ qua các mức liều theo cân nặng 3 - 12 kg ở trẻ vì trang nguồn ghi lẫn đơn vị (\"5 - 7,5mg\", \"7,5 - 12 mg\" thay cho kg). Không tóm tắt liều tiêm và liều Zollinger-Ellison (khởi đầu 40 mg x 2 lần/ngày)."
+},
+"Pantoprazol": {
+"congDung": "Thuốc ức chế bơm proton, ức chế tiết acid dạ dày.",
+"chiDinh": "Loét dạ dày - tá tràng; phối hợp kháng sinh tiệt trừ Helicobacter pylori; dự phòng loét dạ dày, tá tràng do thuốc chống viêm không steroid; trào ngược dạ dày - thực quản; tăng tiết dạ dày bệnh lý (hội chứng Zollinger - Ellison).",
+"chongChiDinh": "Quá mẫn với thuốc.",
+"lieuNguoiLon": "Loét: 40 mg, 1 lần/ngày, 2 - 4 tuần (tá tràng) hoặc 4 - 8 tuần (dạ dày lành tính). Tiệt trừ H. pylori: 40 mg x 2 lần/ngày, 10 - 14 ngày, phối hợp kháng sinh. Dự phòng loét do NSAID: 20 mg, 1 lần/ngày. Trào ngược: 20 - 40 mg, 1 lần/ngày buổi sáng trong 4 tuần, có thể tới 8 tuần.",
+"lieuTreEm": "Trào ngược dạ dày - thực quản: trẻ từ 15 - 40 kg: 20 mg/ngày; trẻ trên 40 kg: 40 mg/ngày.",
+"cachDung": "Uống trước bữa ăn khoảng 1 giờ. Nuốt cả viên bao tan trong ruột, không bẻ, không nhai. Phải tuân thủ cả đợt điều trị.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Pantoprazol",
+"ghiChu": "Không tóm tắt liều tiêm, liều Zollinger - Ellison (khởi đầu 80 mg/ngày) và liều khi suy gan nặng (tối đa 20 mg/ngày hoặc 40 mg cách ngày)."
+},
+"Domperidon": {
+"congDung": "Thuốc chống nôn, đối kháng dopamin.",
+"chiDinh": "Điều trị ngắn hạn buồn nôn và nôn do nhiều nguyên nhân, kể cả do thuốc đồng vận dopamin trị Parkinson (levodopa, bromocriptin). Giảm đau dạ dày ruột trong chăm sóc giảm nhẹ. Không dùng chống nôn kéo dài hay phòng nôn sau phẫu thuật.",
+"chongChiDinh": "Quá mẫn; rối loạn dẫn truyền tim hoặc bệnh tim; suy gan vừa và nặng; phối hợp thuốc kéo dài QT hoặc ức chế mạnh CYP3A4 (cimetidin, ketoconazol, erythromycin); chảy máu, thủng đường tiêu hóa; tắc ruột cơ học; u tuyến yên tiết prolactin; phụ nữ mang thai.",
+"lieuNguoiLon": "Nôn và buồn nôn, người lớn (cân nặng ≥ 35 kg): 10 mg/lần, nhiều nhất 3 lần/ngày, tối đa 30 mg/ngày. Giảm đau dạ dày ruột trong chăm sóc giảm nhẹ: 10 mg/lần, 3 lần mỗi ngày.",
+"lieuTreEm": "Trẻ cân nặng < 35 kg: 250 microgam/kg/lần, nhiều nhất 3 lần/ngày, tối đa 750 microgam/kg/ngày. Trẻ 12 - 17 tuổi (cân nặng ≥ 35 kg): 10 mg/lần, nhiều nhất 3 lần/ngày, tối đa 30 mg/ngày.",
+"cachDung": "Uống 15 - 30 phút trước bữa ăn. Dùng liều thấp nhất có hiệu quả trong thời gian ngắn nhất; đợt điều trị thông thường không nên quá 1 tuần.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Domperidon"
+},
+"Amlodipin": {
+"congDung": "Thuốc chẹn kênh calci; chống tăng huyết áp, chống đau thắt ngực.",
+"chiDinh": "Điều trị tăng huyết áp. Điều trị đau thắt ngực.",
+"chongChiDinh": "Quá mẫn với dihydropyridin.",
+"lieuNguoiLon": "Khởi đầu 2,5 - 5 mg/lần/ngày; có thể tăng dần, cách nhau 7 - 14 ngày, đến 10 mg/lần/ngày. Người cao tuổi, người suy giảm chức năng gan: khởi đầu thấp hơn (2,5 mg/lần/ngày).",
+"lieuTreEm": "Trẻ em ≥ 6 tuổi: liều thông thường có hiệu quả 2,5 - 5 mg/lần/ngày. Chưa xác định an toàn và hiệu quả với liều vượt quá 5 mg/ngày.",
+"cachDung": "Dùng 1 lần mỗi ngày, liều điều chỉnh phù hợp cho từng người bệnh.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Amlodipin",
+"ghiChu": "Mục Liều lượng và cách dùng của chuyên luận không có đoạn riêng về cách uống (thời điểm, liên quan bữa ăn); ô cachDung chỉ suy ra từ cách ghi liều \"lần/ngày\"."
+},
+"Losartan": {
+"congDung": "Thuốc đối kháng thụ thể angiotensin II, điều trị tăng huyết áp.",
+"chiDinh": "Tăng huyết áp (người lớn, trẻ trên 6 tuổi); bệnh thận ở người lớn tăng huyết áp kèm đái tháo đường typ 2 có protein niệu > 0,5 g/ngày; suy tim khi thất bại hoặc chống chỉ định thuốc ức chế enzym chuyển; giảm nguy cơ đột quỵ khi tăng huyết áp có suy thất trái.",
+"chongChiDinh": "Quá mẫn với losartan; mang thai 3 tháng giữa và 3 tháng cuối; suy gan nặng; phối hợp với sản phẩm chứa aliskiren ở bệnh nhân đái tháo đường hoặc suy thận (mức lọc cầu thận < 60 ml/phút/1,73 m2).",
+"lieuNguoiLon": "Tăng huyết áp: khởi đầu 50 mg mỗi ngày, có thể tăng đến 100 mg; khởi đầu 25 mg mỗi ngày nếu có nguy cơ mất dịch (dùng lợi tiểu), suy gan, trên 75 tuổi. Suy tim: khởi đầu 12,5 mg mỗi ngày, chỉnh mỗi tuần, tối đa 150 mg mỗi ngày. Bệnh thận đái tháo đường: 50 mg mỗi ngày, có thể tăng đến 100 mg.",
+"lieuTreEm": "Tăng huyết áp: khởi đầu 0,7 mg/kg/lần/ngày, tối đa 50 mg/ngày. Không nên dùng cho trẻ dưới 6 tuổi hoặc trẻ có mức lọc cầu thận dưới 30 ml/phút/1,73 m2.",
+"cachDung": "Uống nguyên viên với nước, trong hoặc ngoài bữa ăn. Liều tính theo dạng losartan kali.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Losartan"
+},
+"Enalapril": {
+"congDung": "Thuốc ức chế enzym chuyển angiotensin, điều trị tăng huyết áp và suy tim.",
+"chiDinh": "Tăng huyết áp. Suy tim sung huyết. Rối loạn chức năng thất trái (có hoặc không triệu chứng) để giảm biến cố thiếu máu cơ tim và làm chậm tiến triển thành suy tim. Trẻ em: dùng được dưới sự giám sát đặc biệt của nhân viên y tế.",
+"chongChiDinh": "Mẫn cảm với thuốc ức chế enzym chuyển; tiền sử phù mạch; sau nhồi máu cơ tim huyết động không ổn định; hẹp động mạch thận 2 bên hoặc ở thận đơn độc; hẹp động mạch chủ, hẹp van 2 lá; bệnh cơ tim tắc nghẽn nặng; phối hợp với thuốc ức chế neprilysin.",
+"lieuNguoiLon": "Tăng huyết áp: khởi đầu 5 mg/ngày (2,5 mg/ngày nếu suy thận hoặc đã dùng lợi tiểu); duy trì 10 - 20 mg, 1 lần/ngày; có thể tới 40 mg/ngày chia 2 lần nếu tăng huyết áp nặng. Suy tim, rối loạn chức năng thất trái: khởi đầu 2,5 mg/ngày, tăng dần mỗi 2 - 4 tuần tới 20 - 40 mg/ngày.",
+"lieuTreEm": "Sơ sinh: khởi đầu 10 microgam/kg, 1 lần/ngày, tối đa 500 microgam/kg/ngày chia 1 - 3 lần. 1 tháng - 12 tuổi: khởi đầu 100 microgam/kg, 1 lần/ngày, tối đa 1 mg/kg/ngày chia 1 - 2 lần. 12 - 18 tuổi: khởi đầu 2,5 mg, 1 lần/ngày; duy trì 10 - 20 mg/ngày; tối đa 40 mg/ngày (trên 50 kg).",
+"cachDung": "Uống viên nén enalapril maleat; chỉnh liều theo dung nạp và đáp ứng. Nếu có thể, ngừng thuốc lợi tiểu 2 - 3 ngày trước khi bắt đầu. Trẻ em: theo dõi chặt huyết áp 1 - 2 giờ sau liều đầu.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Enalapril",
+"ghiChu": "Chống chỉ định còn gồm: không dùng cùng thuốc ức chế thụ thể angiotensin II trong tăng huyết áp, không kết hợp aliskiren ở bệnh nhân đái tháo đường (rút gọn vì giới hạn ký tự). Không nên dùng khi mức lọc cầu thận < 30 ml/phút/1,73m²."
+},
+"Bisoprolol": {
+"congDung": "Thuốc chẹn chọn lọc thụ thể beta1 adrenergic, điều trị tăng huyết áp, đau thắt ngực, suy tim mạn.",
+"chiDinh": "Tăng huyết áp. Đau thắt ngực. Suy tim mạn ổn định kèm giảm chức năng tâm thu thất trái, phối hợp với thuốc ức chế enzym chuyển, lợi tiểu và glycosid trợ tim khi cần.",
+"chongChiDinh": "Sốc tim, suy tim cấp hoặc chưa kiểm soát; blốc nhĩ - thất độ 2, 3; nhịp chậm xoang (dưới 60 nhịp/phút); bệnh nút xoang; hen nặng, COPD nặng; hội chứng Raynaud; u tủy thượng thận chưa điều trị; hạ huyết áp có triệu chứng; toan chuyển hóa; mẫn cảm.",
+"lieuNguoiLon": "Tăng huyết áp, đau thắt ngực: khởi đầu 2,5 - 5 mg, 1 lần/ngày; có thể tăng lên 10 mg, trường hợp rất nặng tối đa 20 mg, 1 lần/ngày. Suy thận nặng: không quá 10 mg/ngày. Suy tim mạn ổn định: bắt đầu 1,25 mg/lần/ngày, tăng dần từng bước (2,5; 5; 7,5 mg) tới duy trì 10 mg/lần/ngày.",
+"lieuTreEm": "Chưa có số liệu. Không khuyến cáo dùng cho trẻ em.",
+"cachDung": "Uống, không phụ thuộc bữa ăn, nên dùng vào buổi sáng. Nuốt nguyên viên, không nhai. Không ngừng thuốc đột ngột khi điều trị suy tim; nếu cần ngừng phải giảm liều dần.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Bisoprolol",
+"ghiChu": "Chống chỉ định đã rút gọn (còn: suy tim độ III - IV với EF < 30%, giai đoạn cuối bệnh tắc động mạch ngoại vi). Các bước tăng liều suy tim: 1 tuần cho mỗi bước 1,25 và 2,5 mg; 4 tuần cho mỗi bước 5 và 7,5 mg."
+},
+"Atorvastatin": {
+"congDung": "Thuốc ức chế HMG-CoA reductase (statin), điều chỉnh rối loạn lipid huyết.",
+"chiDinh": "Hỗ trợ chế độ ăn trong điều trị tăng cholesterol huyết nguyên phát, tăng lipid huyết hỗn hợp, tăng triglycerid huyết ở người lớn; tăng cholesterol huyết gia đình đồng hợp tử. Dự phòng tim mạch: giảm nguy cơ nhồi máu cơ tim và đột quỵ ở người có nhiều nguy cơ.",
+"chongChiDinh": "Quá mẫn với thuốc. Bệnh gan tiến triển hoặc transaminase huyết thanh tăng dai dẳng không rõ nguyên nhân vượt quá 3 lần giới hạn trên bình thường. Phụ nữ mang thai, đang cho con bú, hoặc có khả năng có thai mà không dùng biện pháp tránh thai thích hợp.",
+"lieuNguoiLon": "Khởi đầu 10 mg/lần/ngày; chỉnh liều sau 4 tuần hoặc hơn; tối đa 80 mg/lần/ngày. Phần lớn bệnh nhân rối loạn lipid huyết kiểm soát được với 10 mg, 1 lần/ngày. Tăng cholesterol gia đình đồng hợp tử: 10 - 80 mg mỗi ngày. Phòng bệnh tim mạch: 10 mg/ngày, có thể tăng theo mục tiêu LDL-C.",
+"lieuTreEm": "Tăng cholesterol huyết gia đình dị hợp tử, từ 10 tuổi trở lên: khởi đầu 10 mg mỗi ngày, có thể tăng đến 80 mg mỗi ngày theo đáp ứng và dung nạp; chỉnh liều cách nhau từ 4 tuần trở lên. Chỉ dùng bởi bác sĩ có kinh nghiệm. Trẻ 6 - 10 tuổi: có ít dữ liệu.",
+"cachDung": "Uống 1 lần trong ngày, vào bất kỳ thời điểm nào, cùng hoặc không cùng thức ăn. Duy trì chế độ ăn giảm cholesterol trước và trong suốt quá trình điều trị.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Atorvastatin",
+"ghiChu": "Giới hạn liều khi phối hợp: tối đa 20 mg với clarithromycin, itraconazol và một số thuốc ức chế protease HIV; tối đa 40 mg với nelfinavir, boceprevir (không đưa vào ô liều vì giới hạn ký tự)."
+},
+"Metformin": {
+"congDung": "Thuốc chống đái tháo đường nhóm biguanid.",
+"chiDinh": "Đái tháo đường typ 2: đơn trị hoặc phối hợp thuốc chống đái tháo đường khác, cùng chế độ ăn và luyện tập, khi chế độ ăn và luyện tập đơn thuần không kiểm soát được đường huyết; là thuốc đầu tay nếu không có chống chỉ định. Tiền đái tháo đường.",
+"chongChiDinh": "Mẫn cảm; suy thận (eGFR < 30 ml/phút/1,73 m2); nhiễm toan chuyển hóa cấp hoặc mạn, nhiễm toan ceton; đái tháo đường typ 1; tiền sử nhiễm toan lactic, uống quá nhiều rượu; rối loạn chức năng gan nặng; trụy tim mạch, giảm oxy huyết; mất nước nặng; cho con bú.",
+"lieuNguoiLon": "Viên nén thông thường: khởi đầu 500 mg, 1 - 2 lần/ngày hoặc 850 mg, 1 lần/ngày trong bữa ăn; tăng thêm 500 mg (hoặc 850 mg) cách tuần đến khi đạt mục tiêu; tối đa 2 g/ngày, trường hợp cần tăng tiếp tối đa 2,55 g/ngày. Tiền đái tháo đường: khởi đầu 500 mg/24 giờ, tối đa 2 000 mg/24 giờ.",
+"lieuTreEm": "Trẻ 10 - 16 tuổi (viên nén thông thường hoặc dung dịch uống): liều khởi đầu 500 mg, 2 lần/ngày. Viên giải phóng kéo dài: hiệu quả và an toàn chưa xác lập ở trẻ dưới 17 tuổi.",
+"cachDung": "Uống cùng bữa ăn để giảm kích ứng tiêu hóa. Liều ≤ 2 g/ngày chia 2 lần; trên 2 g/ngày chia 3 lần. Viên giải phóng kéo dài: 1 lần/ngày cùng bữa tối, nuốt nguyên viên.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Metformin",
+"ghiChu": "Chống chỉ định đã rút gọn: chuyên luận còn nêu ngưỡng creatinin huyết thanh ≥ 1,5 mg/dl (nam), ≥ 1,4 mg/dl (nữ), nhiễm khuẩn nặng, chấn thương, phẫu thuật. Chuyên luận không nêu liều tối đa cho trẻ em."
+},
+"Gliclazid": {
+"congDung": "Thuốc chống đái tháo đường nhóm sulfonylurê.",
+"chiDinh": "Đái tháo đường không phụ thuộc insulin (typ 2) ở người lớn khi không còn kiểm soát được glucose huyết bằng chế độ ăn, luyện tập thể lực và giảm cân.",
+"chongChiDinh": "Mẫn cảm với thuốc; đái tháo đường typ 1; hôn mê hoặc tiền hôn mê do đái tháo đường, nhiễm toan ceton; nhiễm khuẩn nặng, chấn thương nặng, phẫu thuật lớn; suy gan nặng hoặc suy thận nặng; điều trị phối hợp miconazol.",
+"lieuNguoiLon": "Viên nén thông thường: khởi đầu 40 - 80 mg, uống 1 lần vào lúc ăn sáng, tăng dần nếu cần, tối đa 320 mg/ngày; liều vượt quá 160 mg/ngày phải chia 2 lần. Viên giải phóng kéo dài 30 mg (tương đương viên thường 80 mg): khởi đầu 30 mg mỗi ngày, tăng từng nấc 60, 90, 120 mg/ngày.",
+"lieuTreEm": "Dược thư không nêu liều cho trẻ em",
+"cachDung": "Uống vào lúc ăn sáng. Quên liều hôm trước không được uống tăng liều để bù. Viên giải phóng kéo dài phải nuốt cả viên, không nhai.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Gliclazid",
+"ghiChu": "Chuyên luận chỉ định cho người lớn, không có liều trẻ em. Viên giải phóng kéo dài: các nấc tăng liều cách nhau tối thiểu 1 tháng."
+},
+"Sitagliptin": {
+"congDung": "Thuốc chống đái tháo đường, nhóm ức chế dipeptidyl peptidase-4 (DPP-4).",
+"chiDinh": "Kiểm soát đái tháo đường typ 2 cùng chế độ ăn và luyện tập: đơn trị khi không dùng được metformin (không dung nạp/chống chỉ định); phối hợp với metformin, thuốc uống hạ đường huyết khác hoặc insulin khi chưa kiểm soát được glucose huyết.",
+"chongChiDinh": "Mẫn cảm với sitagliptin. Nhiễm toan ceton.",
+"lieuNguoiLon": "Uống 100 mg, ngày 1 lần (đơn trị hoặc phối hợp); tối đa 100 mg/ngày. Suy thận: Clcr từ 30 đến dưới 50 ml/phút: 50 mg, ngày 1 lần; Clcr dưới 30 ml/phút hoặc giai đoạn cuối phải thẩm tách: 25 mg, ngày 1 lần. Phối hợp sulfonylurê/insulin có thể cần giảm liều các thuốc này.",
+"lieuTreEm": "Không khuyến cáo cho trẻ em dưới 18 tuổi do chưa đủ bằng chứng về hiệu quả và an toàn.",
+"cachDung": "Uống ngày 1 lần, cùng hoặc không cùng bữa ăn. Quên liều: uống ngay khi nhớ ra; nếu đã đến giờ liều kế tiếp thì bỏ qua, không uống gấp đôi.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Sitagliptin"
+},
+"Acarbose": {
+"congDung": "Thuốc điều trị đái tháo đường, ức chế alpha-glucosidase; làm chậm tiêu hóa tinh bột, giảm đường huyết sau ăn.",
+"chiDinh": "Đái tháo đường không phụ thuộc insulin không kiểm soát được bằng thay đổi chế độ ăn, hoặc bằng chế độ ăn kết hợp thuốc uống điều trị đái tháo đường khác.",
+"chongChiDinh": "Mẫn cảm. Viêm ruột, loét đại tràng, tắc ruột một phần hoặc nguy cơ tắc ruột. Bệnh tiêu hóa mạn có rối loạn tiêu hóa, hấp thu; bệnh nặng lên khi tăng sinh hơi (thoát vị). Suy gan nặng, xơ gan. Nhiễm toan ceton. Suy thận Clcr < 25 ml/phút.",
+"lieuNguoiLon": "Khởi đầu 25 mg/lần x 3 lần/ngày cùng bữa ăn chính (có thể bắt đầu 25 mg x 1 lần/ngày rồi tăng dần). Chỉnh liều sau mỗi 4 - 8 tuần; thường dùng 50 - 100 mg/lần, 3 lần/ngày; chỉ tăng trên 50 mg/lần x 3 ở người trên 60 kg. Một vài trường hợp có thể tới tối đa 200 mg/lần x 3 lần/ngày.",
+"lieuTreEm": "Không dùng cho bệnh nhân dưới 18 tuổi (chưa xác định tính an toàn và hiệu quả ở trẻ em).",
+"cachDung": "Uống vào đầu bữa ăn: nhai viên cùng miếng ăn đầu tiên hoặc uống với một ít chất lỏng ngay trước bữa ăn.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Acarbose"
+},
+"Levothyroxin": {
+"congDung": "Hormon tuyến giáp; dùng thay thế hoặc bổ sung hormon giáp, ức chế tiết TSH.",
+"chiDinh": "Suy giáp do mọi nguyên nhân ở mọi lứa tuổi, kể cả phụ nữ mang thai (trừ suy giáp nhất thời khi hồi phục viêm giáp bán cấp). Giảm tiết TSH: bướu giáp đơn thuần, hỗ trợ điều trị ung thư giáp thể biệt hóa. Phối hợp carbimazol trong cường giáp.",
+"chongChiDinh": "Giảm TSH nhưng T3, T4 bình thường không được điều trị. Nhiễm độc giáp do bất cứ nguyên nhân gì. Nhồi máu cơ tim cấp. Suy thượng thận chưa điều trị. Phối hợp với thuốc kháng giáp trị cường giáp ở phụ nữ mang thai. Mẫn cảm với levothyroxin.",
+"lieuNguoiLon": "Suy giáp 18 - 49 tuổi: khởi đầu 50 - 100 microgam/lần/ngày, tăng 25 - 50 microgam mỗi 3 - 4 tuần, duy trì 100 - 200 microgam/lần/ngày. Từ 50 tuổi trở lên hoặc có bệnh tim: khởi đầu 25 microgam/ngày, tăng 25 microgam mỗi 4 tuần, duy trì 50 - 200 microgam/lần/ngày.",
+"lieuTreEm": "Sơ sinh: khởi đầu 10 - 15 microgam/kg, 1 lần/ngày, tối đa 50 microgam/ngày. 1 tháng - 1 tuổi: khởi đầu 5 microgam/kg, tối đa 50 microgam/ngày. 2 - 11 tuổi: khởi đầu 50 microgam, duy trì 75 - 100 microgam/ngày. 12 - 17 tuổi: khởi đầu 50 microgam, duy trì 100 - 200 microgam/ngày.",
+"cachDung": "Uống 1 lần/ngày lúc đói, trước ăn sáng 30 phút - 1 giờ, với 1 cốc nước đầy; cách ít nhất 4 giờ với thuốc ảnh hưởng hấp thu. Trẻ nhỏ: nghiền viên với 5 - 10 ml nước, uống ngay.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Levothyroxine"
+},
+"Thiamazol": {
+"congDung": "Thuốc kháng giáp tổng hợp, dẫn chất thioimidazol; ức chế tổng hợp hormon tuyến giáp.",
+"chiDinh": "Cường giáp, nhiễm độc giáp ở bệnh Graves khi phẫu thuật hoặc iod phóng xạ không phù hợp; giảm triệu chứng cường giáp trước phẫu thuật tuyến giáp hoặc trước điều trị iod phóng xạ.",
+"chongChiDinh": "Mẫn cảm với thuốc. Đang có bệnh nặng về máu (suy tủy, mất bạch cầu hạt). Phụ nữ đang cho con bú. Phụ nữ mang thai trong 3 tháng đầu thai kỳ.",
+"lieuNguoiLon": "Người lớn và thiếu niên, liều ban đầu chia đều 3 lần, cách nhau 8 giờ: cường giáp nhẹ 15 mg/ngày; vừa 30 - 40 mg/ngày; nặng 60 mg/ngày. Khi đạt bình giáp giảm dần tới liều duy trì 5 - 15 mg/ngày. Nên dùng liều thấp hơn 30 mg/ngày khi có thể vì nguy cơ mất bạch cầu hạt.",
+"lieuTreEm": "Liều ban đầu: 0,4 mg/kg/ngày (400 microgam/kg), chia đều 3 lần, cách nhau 8 giờ. Liều duy trì: 0,2 mg/kg/ngày (200 microgam/kg), chia đều 3 lần, cách nhau 8 giờ.",
+"cachDung": "Uống, chia đều 3 lần cách nhau 8 giờ (có thể uống 1 lần hoặc chia 2 lần nhưng hiệu quả có thể kém hơn). Điều trị lâu dài, thường 6 tháng đến 1 - 2 năm.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Thiamazole (methimazole)"
+},
+"Hydrocortison": {
+"congDung": "Glucocorticosteroid (corticosteroid): chống viêm, chống dị ứng, ức chế miễn dịch; thay thế hormon vỏ thượng thận.",
+"chiDinh": "Đường uống: liệu pháp thay thế trong suy vỏ thượng thận nguyên phát và thứ phát, tăng sản thượng thận bẩm sinh; các bệnh đáp ứng corticoid về cơ xương khớp, collagen, da, dị ứng nặng, mắt, hô hấp, máu, ung thư, hội chứng thận hư, viêm loét đại tràng.",
+"chongChiDinh": "Mẫn cảm với hydrocortison. Nhiễm nấm toàn thân (khi dùng đường toàn thân). Nhiễm trùng nặng toàn thân (trừ sốc nhiễm khuẩn, lao màng não). Đang dùng vắc xin sống (khi dùng liều ức chế miễn dịch).",
+"lieuNguoiLon": "Uống: khởi đầu 20 - 240 mg/ngày, điều chỉnh theo bệnh và đáp ứng; khi đạt đáp ứng giảm dần đến liều thấp nhất có hiệu quả. Duy trì trong bệnh nội tiết có thể dùng viên giải phóng kéo dài 20 - 30 mg (tối đa 40 mg), ngày 1 lần buổi sáng.",
+"lieuTreEm": "Uống, bệnh nội tiết: khởi đầu 8 - 10 mg/m2/ngày, chia 2 - 3 lần; tăng sản thượng thận bẩm sinh 9 - 15 mg/m2/ngày. Hội chứng thận hư: khởi đầu 240 mg/m2/ngày (tối đa 320 mg/ngày) chia 3 lần, sau đó 160 mg/m2 cách ngày trong 4 tuần.",
+"cachDung": "Viên nén: khi dùng liều lớn, uống cùng bữa ăn. Dùng dài ngày nên cân nhắc chế độ liều cách nhật; khi ngừng thuốc phải giảm liều từ từ.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Hydrocortisone",
+"ghiChu": "Thẻ chỉ tóm tắt đường uống (chuyên luận còn có dạng dùng tại chỗ và tiêm). Đơn vị diện tích da ở liều trẻ em bị lỗi hiển thị trên trang nguồn (\"mg/m’\"), được hiểu là mg/m2; nên đối chiếu bản in Dược thư (trang 869-874)."
+},
+"Desmopressin": {
+"congDung": "Hormon chống bài niệu (chất tương tự vasopressin); giảm lượng nước tiểu.",
+"chiDinh": "Đái dầm ban đêm; tiểu đêm do đa niệu đêm vô căn ở người lớn; đái tháo nhạt nhạy cảm vasopressin, khát nhiều/đa niệu sau cắt bỏ u tuyến yên. (Dạng tiêm, xịt mũi còn dùng trong bệnh máu khó đông nhẹ - trung bình, von Willebrand và các test chẩn đoán.)",
+"chongChiDinh": "Viêm thận kẽ mạn tính với nitơ huyết cao. Quá mẫn với thuốc. Tăng huyết áp, bệnh tim mạch, suy tim hoặc tình trạng khác cần dùng thuốc lợi tiểu. Riêng viên nén: rối loạn tâm thần và lạm dụng rượu.",
+"lieuNguoiLon": "Viên nén 0,1 và 0,2 mg, đái dầm ban đêm ở người lớn đến 65 tuổi có khả năng cô đặc nước tiểu bình thường: uống 0,2 mg trước khi đi ngủ, chỉ tăng lên 0,4 mg khi cần. Đánh giá lại nhu cầu điều trị sau 3 tháng bằng cách ngừng thuốc 1 tuần. Thận trọng ở người từ 65 tuổi (nguy cơ hạ natri huyết).",
+"lieuTreEm": "Viên nén, trẻ từ 5 tuổi bị đái dầm ban đêm (khả năng cô đặc nước tiểu bình thường): uống 0,2 mg trước khi đi ngủ, chỉ tăng lên 0,4 mg khi cần; đánh giá lại sau 3 tháng bằng cách ngừng thuốc 1 tuần.",
+"cachDung": "Viên nén: uống trước khi đi ngủ (theo mục liều lượng). Chuyên luận không mô tả thêm cách dùng riêng cho viên nén.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Các Vasopressin (phần Desmopressin)",
+"ghiChu": "Dược thư không có chuyên luận riêng cho desmopressin; dùng phần Desmopressin trong chuyên luận \"Vasopressin\" (trang /hoat-chat/desmopressin là bài tự tổng hợp của website nên không dùng). Chuyên luận chỉ nêu liều viên nén cho đái dầm ban đêm, không nêu liều viên nén cho đái tháo nhạt."
+},
+"Acid valproic": {
+"congDung": "Thuốc chống động kinh; chống hưng cảm; dự phòng đau nửa đầu.",
+"chiDinh": "Đơn trị hoặc phối hợp trong động kinh cơn vắng đơn giản hoặc phức tạp, động kinh cục bộ phức tạp, toàn thể co cứng - co giật, thể giật cơ. Giai đoạn hưng cảm của rối loạn lưỡng cực. Dự phòng đau nửa đầu.",
+"chongChiDinh": "Quá mẫn với valproat. Bệnh gan hoạt động; tiền sử bản thân/gia đình suy gan nặng. Porphyrin cấp. Rối loạn chu trình urê. Rối loạn ty thể do đột biến POLG. Dự phòng đau nửa đầu ở phụ nữ mang thai hoặc tuổi sinh sản không tránh thai hiệu quả.",
+"lieuNguoiLon": "Động kinh (người lớn và trẻ từ 12 tuổi): khởi đầu 15 mg/kg/ngày (cơn vắng) hoặc 10 - 15 mg/kg/ngày (cục bộ phức tạp), tăng 5 - 10 mg/kg mỗi tuần; tối đa 60 mg/kg/ngày. Hưng cảm: khởi đầu 750 mg/ngày chia 2 - 3 lần. Dự phòng đau nửa đầu: 500 mg/ngày chia 2 lần, có thể tăng tới 1 g/ngày.",
+"lieuTreEm": "Trẻ 1 tháng - 11 tuổi: khởi đầu 10 - 15 mg/kg/ngày, chia 2 - 4 lần (tối đa 600 mg/ngày); duy trì thường 25 - 30 mg/kg/ngày, tối đa 60 mg/kg/ngày; nếu vượt quá 40 mg/kg/ngày cần giám sát sinh hóa và huyết học. Trẻ từ 12 tuổi: liều như người lớn.",
+"cachDung": "Dung dịch uống natri valproat: không uống cùng nước soda, không dùng cùng đồ ăn hoặc đồ uống nóng. Nếu kích ứng tiêu hóa có thể uống cùng thức ăn hoặc khởi đầu liều thấp rồi tăng từ từ.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Valproic acid (Acid valproic)",
+"ghiChu": "Chuyên luận nêu dạng \"dung dịch uống\" natri valproat (liều tính theo acid valproic), không tách liều riêng cho siro. Câu về ngưỡng tổng liều hàng ngày phải chia 2 - 4 lần trên trang nguồn ghi \"250 mg/kg\" (có vẻ lỗi in) nên không đưa vào thẻ."
+},
+"Levetiracetam": {
+"congDung": "Thuốc điều trị động kinh, dẫn xuất pyrolidon.",
+"chiDinh": "Đơn trị cơn động kinh khởi phát cục bộ (có/không toàn thể thứ phát) từ 16 tuổi. Phối hợp trị động kinh cục bộ từ 1 tháng tuổi; cơn rung giật cơ và cơn toàn thể co cứng - co giật tiên phát ở người lớn và trẻ từ 12 tuổi.",
+"chongChiDinh": "Quá mẫn với levetiracetam hoặc các dẫn chất của pyrolidon.",
+"lieuNguoiLon": "Phối hợp: khởi đầu 1 g/ngày, cứ 2 - 4 tuần có thể tăng thêm 1 g/ngày, tối đa 3 g/ngày. Đơn trị: khởi đầu 0,5 g/ngày, sau 2 tuần tăng thành 1 g/ngày, sau đó cứ 2 tuần tăng 0,5 g/ngày, tối đa 3 g/ngày. Suy thận: giảm liều theo Clcr.",
+"lieuTreEm": "Phối hợp: 1 tháng - dưới 6 tháng: khởi đầu 14 mg/kg/ngày, cứ 2 tuần có thể tăng, tối đa 42 mg/kg/ngày. Từ 6 tháng và dưới 50 kg: khởi đầu 20 mg/kg/ngày, cứ 2 tuần có thể tăng, tối đa 60 mg/kg/ngày. Trẻ từ 50 kg: liều như người lớn.",
+"cachDung": "Viên nén uống cùng hoặc không cùng bữa ăn; liều hàng ngày chia 2 lần. Viên giải phóng kéo dài (chỉ cho người từ 16 tuổi): ngày 1 lần, nuốt nguyên viên, không bẻ, không nhai.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Levetiracetam"
+},
+"Carbamazepin": {
+"congDung": "Thuốc chống động kinh; còn dùng giảm đau dây thần kinh tam thoa và dự phòng rối loạn lưỡng cực.",
+"chiDinh": "Động kinh cục bộ có triệu chứng phức hợp, động kinh cơn lớn (co cứng - co giật toàn bộ), các kiểu động kinh phức hợp. Đau dây thần kinh tam thoa. Dự phòng bệnh hưng - trầm cảm ở người không đáp ứng với lithi.",
+"chongChiDinh": "Loạn chuyển hóa porphyrin cấp; quá mẫn với carbamazepin hoặc thuốc chống trầm cảm ba vòng; blốc nhĩ - thất; tiền sử loạn tạo máu, suy tủy. Dùng đồng thời hoặc trong vòng 14 ngày với IMAO; dùng cùng nefazodon, voriconazol.",
+"lieuNguoiLon": "Động kinh: bắt đầu 100 - 200 mg, 1 hoặc 2 lần/ngày, mỗi tuần tăng thêm 200 mg; duy trì thường 800 - 1 200 mg/ngày, không quá 1 200 mg/ngày (trên 15 tuổi). Đau dây tam thoa: 100 mg/lần, 2 lần/ngày, tăng từ từ; đa số giảm đau ở 200 mg/lần, 3 hoặc 4 lần/ngày.",
+"lieuTreEm": "Động kinh. Dưới 6 tuổi: bắt đầu 10 - 20 mg/kg/ngày chia 2 - 3 lần, duy trì thường 15 - 35 mg/kg/ngày. 6 - 12 tuổi: bắt đầu 100 mg, 2 lần/ngày, mỗi tuần tăng thêm 100 mg, không quá 1 000 mg/ngày, duy trì 400 - 800 mg/ngày. 12 - 15 tuổi: liều như người lớn, không quá 1 000 mg/ngày.",
+"cachDung": "Viên nén uống cùng bữa ăn. Bắt đầu liều thấp, tăng hoặc giảm liều từ từ; không ngừng thuốc đột ngột (tránh tăng cơn động kinh).",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Carbamazepine",
+"ghiChu": "Dược thư không khuyến cáo dùng cho trẻ em trong chỉ định đau dây thần kinh tam thoa và dự phòng rối loạn lưỡng cực."
+},
+"Gabapentin": {
+"congDung": "Thuốc chống động kinh, điều trị đau thần kinh.",
+"chiDinh": "Hỗ trợ hoặc đơn trị trong động kinh cục bộ, có hoặc không có cơn co giật toàn thể. Đau thần kinh (sau zona, do đái tháo đường...). Hội chứng chân không yên (RLS).",
+"chongChiDinh": "Mẫn cảm với gabapentin.",
+"lieuNguoiLon": "Ngày 1: 300 mg x 1 lần; ngày 2: 300 mg x 2 lần; ngày 3: 300 mg x 3 lần (hoặc 300 mg x 3 lần ngay ngày đầu); sau đó tăng thêm 300 mg/ngày mỗi 2 - 3 ngày. Động kinh: thường 900 - 3 600 mg/ngày chia 3 lần, tối đa 4 800 mg/ngày. Đau thần kinh: tối đa 3,6 g/ngày. Suy thận: giảm liều theo Clcr.",
+"lieuTreEm": "Động kinh. 6 - 11 tuổi (điều trị hỗ trợ): 10 mg/kg (tối đa 300 mg) x 1 lần ngày đầu, x 2 lần ngày hai, x 3 lần ngày ba; thường dùng 25 - 35 mg/kg/ngày chia 3 lần. 12 - 17 tuổi: tăng liều như người lớn, thường 0,9 - 3,6 g/ngày chia 3 lần. Không khuyến cáo cho trẻ dưới 6 tuổi.",
+"cachDung": "Uống, không phụ thuộc bữa ăn; chia đều 3 lần/ngày, khoảng cách giữa các liều không quá 12 giờ. Uống sau thuốc kháng acid chứa nhôm, magnesi ít nhất 2 giờ.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Gabapentin",
+"ghiChu": "Liều trẻ 6 - 11 tuổi: chuyên luận ghi tối đa 70 mg/kg/ngày nhưng phần ghi chú lại không khuyến cáo liều > 50 mg/kg/ngày cho trẻ < 12 tuổi (hai câu không thống nhất trong nguồn) nên thẻ chỉ nêu liều thông thường."
+},
+"Diclofenac": {
+"congDung": "Thuốc chống viêm không steroid, dẫn xuất acid phenylacetic; chống viêm, giảm đau và hạ sốt nhanh.",
+"chiDinh": "Điều trị triệu chứng dài ngày viêm khớp mạn (viêm đa khớp dạng thấp, viêm cột sống dính khớp, thoái hóa khớp); ngắn ngày đợt cấp viêm cạnh khớp, viêm khớp do gút, đau lưng, đau rễ thần kinh; đau sau phẫu thuật; thống kinh vô căn; viêm khớp thiếu niên tự phát.",
+"chongChiDinh": "Quá mẫn diclofenac, aspirin, NSAID khác; loét dạ dày tiến triển, chảy máu dạ dày; hen, co thắt phế quản; bệnh tim mạch, suy tim độ II - IV; suy thận nặng (lọc cầu thận < 30 ml/phút), suy gan nặng; đang dùng thuốc chống đông; mang thai hoặc dự định mang thai.",
+"lieuNguoiLon": "Dùng liều thấp nhất có hiệu quả trong thời gian ngắn nhất; tối đa 150 mg/ngày. Thoái hóa khớp: 100 - 150 mg/ngày (50 mg/lần, 2 - 3 lần/ngày). Viêm khớp dạng thấp: 75 - 150 mg/ngày, chia 2 - 3 lần. Viêm cột sống dính khớp: 100 - 125 mg/ngày. Đau cấp, thống kinh: diclofenac kali 50 mg, 3 lần/ngày.",
+"lieuTreEm": "Viêm khớp thiếu niên tự phát, trẻ 1 - 12 tuổi: 1 - 3 mg/kg/ngày, chia 2 - 3 lần. Liều dùng cho trẻ em nói chung: 2 - 3 mg/kg/ngày, chia 2 - 4 lần/ngày.",
+"cachDung": "Đường uống, chia nhiều lần trong ngày. Điều trị dài ngày nếu đau nhiều về đêm thì chuyển uống vào buổi tối trước khi đi ngủ.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Diclofenac",
+"ghiChu": "Liều tính theo diclofenac natri. Đã bỏ qua liều tiêm, đặt trực tràng, miếng dán, nhỏ mắt, gel bôi. Chuyên luận không có mục cách dùng riêng cho viên uống."
+},
+"Colchicin": {
+"congDung": "Thuốc điều trị bệnh gút; giảm sưng đau khớp trong cơn gút cấp.",
+"chiDinh": "Điều trị cơn gút cấp. Dự phòng cơn gút cấp.",
+"chongChiDinh": "Mẫn cảm với thuốc; phụ nữ mang thai, cho con bú; rối loạn chức năng tạo máu; suy gan nặng, suy thận nặng, suy gan kèm suy thận; người suy gan hoặc suy thận đang dùng thuốc ức chế P-glycoprotein hoặc ức chế mạnh CYP3A4.",
+"lieuNguoiLon": "Cơn gút cấp: 1 mg/ngày trước khi đi ngủ, dùng càng sớm càng tốt (trong 12 giờ đầu), có thể phối hợp NSAID. Nếu chống chỉ định NSAID: ngày đầu 1 mg x 3 lần (tối đa không quá 4 mg), ngày thứ 2 uống 1 mg x 2 lần, từ ngày thứ 3 uống 1 mg. Dự phòng: 0,5 - 1,2 mg, 1 - 2 lần/ngày, ít nhất 6 tháng.",
+"lieuTreEm": "Không khuyến cáo sử dụng trên bệnh nhân nhi.",
+"cachDung": "Dùng đường uống. Trong cơn gút cấp nên uống càng sớm càng tốt, trong vòng 12 giờ đầu khởi phát cơn.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Colchicin (Colchicine)",
+"ghiChu": "Trang có chèn đoạn không thuộc Dược thư (FDA 2023 phê duyệt colchicin giảm biến cố tim mạch) trong mục Chỉ định; đã loại bỏ. Dược thư còn nêu phác đồ của Hoa Kỳ và EULAR, không đưa vào thẻ."
+},
+"Alopurinol": {
+"congDung": "Thuốc điều trị bệnh gút, chất ức chế xanthin oxidase; làm giảm acid uric huyết.",
+"chiDinh": "Điều trị lâu dài tăng acid uric huyết trong viêm khớp gút mạn tính; sỏi thận do acid uric; sỏi calci oxalat tái phát có bài tiết urat niệu cao; tăng acid uric huyết khi hóa trị liệu ung thư (bệnh bạch cầu, lympho, u ác tính đặc).",
+"chongChiDinh": "Gút cấp (nếu đợt cấp xảy ra khi đang dùng thì vẫn tiếp tục alopurinol và điều trị đợt cấp riêng); tăng acid uric huyết đơn thuần không có triệu chứng; mẫn cảm với alopurinol.",
+"lieuNguoiLon": "Bệnh gút: khởi đầu 100 mg/ngày, mỗi tuần tăng thêm 100 mg đến khi urat huyết thanh giảm xuống 0,36 mmol/lít hoặc thấp hơn, tối đa 800 mg. Bệnh nhẹ thường 200 - 300 mg/ngày; gút có tophi 400 - 600 mg/ngày. Duy trì trung bình 300 mg/ngày. Suy thận: phải giảm liều theo độ thanh thải creatinin.",
+"lieuTreEm": "Tăng acid uric huyết do hóa trị liệu ung thư, uống: trẻ < 6 tuổi 150 mg/ngày; 6 - 10 tuổi 300 mg/ngày. Hội chứng Lesch - Nyhan, trẻ 6 - 10 tuổi: uống 10 mg/kg/ngày, chia 1 - 3 lần. Sau 48 giờ điều chỉnh liều theo đáp ứng.",
+"cachDung": "Uống ngay sau khi ăn. Liều đến 300 mg uống 1 lần trong ngày; liều trên 300 mg phải chia nhiều lần để giảm kích ứng dạ dày. Uống đủ nước, dùng liên tục.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Alopurinol (Allopurinol)",
+"ghiChu": "Liều Lesch - Nyhan trên trang ghi \"10 mg kg/ngày\" (thiếu dấu gạch chéo), hiểu là 10 mg/kg/ngày. Đã bỏ qua đường truyền tĩnh mạch và bảng liều chi tiết cho người suy thận."
+},
+"Eperison": {
+"congDung": "Thuốc giãn cơ vân; làm giãn cơ vân và giãn mạch.",
+"chiDinh": "Cải thiện triệu chứng tăng trương lực cơ trong hội chứng đốt sống cổ, viêm quanh khớp vai, đau cột sống thắt lưng. Liệt cứng do bệnh mạch máu não, bệnh tủy, thoái hóa đốt sống cổ, di chứng sau phẫu thuật hoặc chấn thương, bại não và các bệnh lý não tủy khác.",
+"chongChiDinh": "Mẫn cảm với thuốc. Phụ nữ cho con bú.",
+"lieuNguoiLon": "Thông thường uống mỗi ngày 3 viên 50 mg, chia làm 3 lần. Liều được điều chỉnh theo tuổi của bệnh nhân và mức độ nặng của triệu chứng.",
+"lieuTreEm": "Dược thư không nêu liều cho trẻ em",
+"cachDung": "Uống sau mỗi bữa ăn, ngày 3 lần.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Eperison hydroclorid (Eperisone hydrochloride)",
+"ghiChu": "Chuyên luận chỉ có liều người lớn, không có liều nhi khoa."
+},
 "Paracetamol": {
- "congDung": "Hạ sốt, giảm đau.",
- "chiDinh": "Sốt; đau nhẹ đến vừa (đau đầu, đau răng, đau cơ, đau sau tiêm chủng).",
- "chongChiDinh": "Quá mẫn với paracetamol. Suy gan nặng.",
- "lieuNguoiLon": "500 đến 1000 mg mỗi lần, cách nhau 4 đến 6 giờ, tối đa 4 g mỗi ngày.",
- "lieuTreEm": "10 đến 15 mg/kg mỗi lần, cách nhau 4 đến 6 giờ, tối đa 60 mg/kg mỗi ngày.",
- "cachDung": "Uống hoặc đặt hậu môn tùy dạng thuốc. Không dùng cùng lúc nhiều chế phẩm có paracetamol.",
- "nguon": "Dược thư Quốc gia Việt Nam; Bộ Y tế, Hướng dẫn chẩn đoán, điều trị sốt xuất huyết Dengue (liều trẻ em).",
- "trangThai": "ĐỀ XUẤT, CHỜ DUYỆT"
+"congDung": "Thuốc giảm đau, hạ sốt.",
+"chiDinh": "Điều trị các chứng đau và sốt từ nhẹ đến vừa: giảm đau tạm thời đau nhẹ và vừa (hiệu quả nhất với đau cường độ thấp không có nguồn gốc nội tạng); hạ thân nhiệt ở người bệnh sốt. Không có tác dụng trị thấp khớp.",
+"chongChiDinh": "Người bệnh quá mẫn với paracetamol. Suy gan nặng.",
+"lieuNguoiLon": "Uống: 0,5 - 1 g/lần, 4 - 6 giờ một lần; tối đa 4 g/ngày. Đặt trực tràng: 0,5 - 1 g/lần, 4 - 6 giờ một lần, tối đa 4 lần/ngày. Suy thận (uống): Clcr 10 - 50 ml/phút cách 6 giờ/lần; Clcr < 10 ml/phút cách 8 giờ/lần. Suy gan: thận trọng, dùng liều thấp hoặc giãn khoảng cách liều.",
+"lieuTreEm": "Uống: 3 - 6 tháng 60 mg; 6 tháng - 2 tuổi 120 mg; 2 - 4 tuổi 180 mg; 4 - 6 tuổi 240 mg; 6 - 8 tuổi 240 - 250 mg; 8 - 10 tuổi 360 - 375 mg; 10 - 12 tuổi 480 - 500 mg; 12 - 16 tuổi 480 - 750 mg. Nhắc lại sau 4 - 6 giờ nếu cần, tối đa 4 liều/24 giờ.",
+"cachDung": "Thường dùng đường uống; người không uống được có thể dùng thuốc đạn đặt trực tràng. Lắc kỹ dạng dung dịch treo trước khi dùng. Viên giải phóng kéo dài không nghiền, nhai hay hòa tan.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Paracetamol (Acetaminophen)",
+"ghiChu": "Do giới hạn độ dài, thẻ không ghi: liều trẻ sơ sinh và trẻ 1 - 3 tháng (30 - 60 mg, nhắc lại sau 8 giờ nếu cần); liều đặt trực tràng trẻ em (3 tháng - 1 tuổi 60 - 125 mg/lần; 1 - 5 tuổi 125 - 250 mg/lần; 5 - 12 tuổi 250 - 500 mg/lần, tối đa 4 lần/24 giờ); trẻ 16 - 18 tuổi uống 500 mg - 1 g; liều đau sau phẫu thuật; đường truyền tĩnh mạch."
 },
 "Ibuprofen": {
- "congDung": "Hạ sốt, giảm đau, kháng viêm (thuốc kháng viêm không steroid).",
- "chiDinh": "Sốt; đau nhẹ đến vừa; viêm khớp.",
- "chongChiDinh": "Quá mẫn với ibuprofen, aspirin hoặc thuốc kháng viêm không steroid khác. Loét dạ dày tá tràng tiến triển hoặc đang chảy máu. Suy gan, suy thận, suy tim nặng. Ba tháng cuối thai kỳ. Không dùng khi sốt nghi sốt xuất huyết Dengue.",
- "lieuNguoiLon": "200 đến 400 mg mỗi lần, cách nhau 4 đến 6 giờ, tối đa 1200 mg mỗi ngày khi tự dùng.",
- "lieuTreEm": "5 đến 10 mg/kg mỗi lần, cách nhau 6 đến 8 giờ, tối đa 40 mg/kg mỗi ngày. Không dùng cho trẻ dưới 3 tháng tuổi.",
- "cachDung": "Uống sau ăn hoặc cùng thức ăn, uống đủ nước.",
- "nguon": "Dược thư Quốc gia Việt Nam; Bộ Y tế, Hướng dẫn chẩn đoán, điều trị sốt xuất huyết Dengue.",
- "trangThai": "ĐỀ XUẤT, CHỜ DUYỆT"
+"congDung": "Thuốc chống viêm không steroid; giảm đau, hạ sốt, chống viêm.",
+"chiDinh": "Giảm đau và chống viêm từ nhẹ đến vừa (đau đầu, đau răng); hạ sốt ở trẻ em; viêm khớp dạng thấp, viêm khớp tự phát ở trẻ em; đau bụng kinh; còn ống động mạch ở trẻ sơ sinh thiếu tháng (dạng truyền).",
+"chongChiDinh": "Mẫn cảm ibuprofen, aspirin, NSAID khác; loét dạ dày tá tràng tiến triển hoặc tiền sử loét; hen, co thắt phế quản; rối loạn chảy máu; bệnh tim mạch; suy gan, suy thận (lọc cầu thận dưới 30 ml/phút); đang dùng thuốc chống đông coumarin; ba tháng cuối thai kỳ.",
+"lieuNguoiLon": "Giảm đau: 1,2 - 1,8 g/ngày, chia nhiều liều nhỏ (duy trì 0,6 - 1,2 g/ngày đã có hiệu quả); tối đa khuyến cáo 2,4 g/ngày hoặc 3,2 g/ngày. Hạ sốt: 200 - 400 mg, cách 4 - 6 giờ/lần, tối đa 1,2 g/ngày. Đau bụng kinh: 200 mg mỗi 4 - 6 giờ, có thể tăng lên 400 mg, không quá 1,2 g/ngày.",
+"lieuTreEm": "Giảm đau, hạ sốt: 1 - 3 tháng 5 mg/kg x 3 - 4 lần/ngày; 3 - 12 tháng 50 mg x 3 lần/ngày (3 - 6 tháng: cân nặng trên 5 kg); 1 - 4 tuổi 100 mg x 3 lần; 4 - 7 tuổi 150 mg x 3 lần; 7 - 10 tuổi 200 mg x 3 lần; 10 - 12 tuổi 300 mg x 3 lần/ngày. Tối đa 30 mg/kg/ngày, chia 3 - 4 lần.",
+"cachDung": "Đường uống, chia nhiều liều nhỏ trong ngày; ở trẻ em các liều có thể cho cách nhau 6 - 8 giờ/lần.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Ibuprofen",
+"ghiChu": "Chuyên luận không có mục cách dùng riêng (không nêu uống trước/sau ăn hay lắc hỗn dịch). Dược thư còn ghi: liều chung cho trẻ 20 - 30 mg/kg/ngày; thường không khuyến cáo cho trẻ dưới 7 kg; trẻ 12 - 18 tuổi khởi đầu 300 - 400 mg x 3 - 4 lần/ngày. Bỏ qua liều viêm khớp thiếu niên và ống động mạch."
+},
+"Acetylcystein": {
+"congDung": "Thuốc tiêu chất nhày (làm loãng đờm); còn là thuốc giải độc quá liều paracetamol và nước mắt nhân tạo.",
+"chiDinh": "Làm loãng đờm, hỗ trợ điều trị tăng tiết đờm nhày quánh ở đường hô hấp: bệnh phế quản phổi mạn tính (COPD, viêm phế quản mạn, giãn phế quản...), cấp tính (viêm phổi, viêm phế quản). Giải độc quá liều paracetamol. Tại chỗ: hội chứng khô mắt.",
+"chongChiDinh": "Quá mẫn với acetylcystein.",
+"lieuNguoiLon": "Làm loãng đờm, người lớn và trẻ từ 12 tuổi trở lên: thuốc bột pha dung dịch uống 200 mg/lần x 3 lần/ngày (viên nén, viên sủi: liều đơn 600 mg/ngày). Thời gian điều trị tùy khởi phát và mức độ nặng của bệnh.",
+"lieuTreEm": "Trẻ từ 12 tuổi trở lên: như người lớn (thuốc bột 200 mg/lần x 3 lần/ngày). Dược thư không nêu liều uống làm loãng đờm cho trẻ dưới 12 tuổi.",
+"cachDung": "Hòa lượng bột trong 1 gói vào cốc có sẵn một ít nước, khuấy đều cho tan hết, uống ngay sau khi pha. Uống nhiều nước để hỗ trợ tác dụng tiêu chất nhày.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Acetylcystein (Acetylcysteine)",
+"ghiChu": "Slug đúng là acetylcystein. Chỉ tóm tắt liều uống làm loãng đờm; bỏ qua phác đồ giải độc paracetamol (uống, truyền tĩnh mạch), phun mù, nhỏ khí quản, nhỏ mắt."
+},
+"Bromhexin": {
+"congDung": "Thuốc long đờm; làm đờm lỏng hơn và ít quánh hơn, giúp đờm thoát ra khỏi phế quản.",
+"chiDinh": "Rối loạn tiết dịch phế quản, nhất là trong viêm phế quản cấp tính, đợt cấp tính của viêm phế quản mạn tính.",
+"chongChiDinh": "Mẫn cảm với bromhexin.",
+"lieuNguoiLon": "Dạng sirô (và viên nén), người lớn và trẻ em trên 12 tuổi: 8 - 16 mg/lần, 3 lần/ngày. Thời gian điều trị không được quá 5 ngày trừ khi có chỉ định của thầy thuốc.",
+"lieuTreEm": "Dạng sirô: trẻ 6 - 12 tuổi 4 mg/lần, 3 lần/ngày; trẻ 2 - 6 tuổi 2 mg/lần, 3 lần/ngày. Trẻ trên 12 tuổi dùng như người lớn. Không dùng quá 5 ngày trừ khi có chỉ định của thầy thuốc.",
+"cachDung": "Dùng đường uống, ngày 3 lần.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Bromhexin hydroclorid (Bromhexine hydrochloride)",
+"ghiChu": "Slug đúng là bromhexin. Dược thư không nêu liều cho trẻ dưới 2 tuổi."
+},
+"Ambroxol": {
+"congDung": "Thuốc long đờm; là chất chuyển hóa của bromhexin, tác dụng và công dụng tương tự bromhexin.",
+"chiDinh": "Điều trị các rối loạn tiết dịch phế quản, đặc biệt trong các giai đoạn của viêm phế quản cấp tính, giai đoạn cấp tính của các bệnh phế quản - phổi mạn tính.",
+"chongChiDinh": "Quá mẫn với ambroxol. Loét dạ dày - tá tràng tiến triển.",
+"lieuNguoiLon": "Uống, người lớn và trẻ em > 10 tuổi: 30 - 60 mg/lần, 2 lần/ngày.",
+"lieuTreEm": "Uống, trẻ 6 - 10 tuổi: 15 - 30 mg/lần, ngày 2 lần. Trẻ > 10 tuổi dùng như người lớn. Dược thư không nêu liều uống cho trẻ dưới 6 tuổi.",
+"cachDung": "Uống sau khi ăn.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Ambroxol",
+"ghiChu": "Chuyên luận không nêu liều cho trẻ dưới 6 tuổi. Bỏ qua nang giải phóng kéo dài và đường khí dung."
+},
+"Dextromethorphan": {
+"congDung": "Thuốc giảm ho; tác dụng lên trung tâm ho ở hành não, không có tác dụng giảm đau.",
+"chiDinh": "Điều trị ho khan và ho do kích ứng.",
+"chongChiDinh": "Mẫn cảm với dextromethorphan; ho do hen; suy hô hấp; đang dùng hoặc vừa dùng thuốc IMAO, thuốc SSRI trong vòng 2 tuần; phụ nữ cho con bú; trẻ em dưới 6 tuổi.",
+"lieuNguoiLon": "Người lớn và trẻ em ≥ 12 tuổi: 10 - 20 mg/lần, 4 giờ 1 lần hoặc 30 mg/lần, 6 - 8 giờ 1 lần; không quá 120 mg/24 giờ. Người già hoặc suy gan: liều khởi đầu nên giảm một nửa, có thể tăng theo đáp ứng và dung nạp.",
+"lieuTreEm": "Trẻ 6 tuổi - dưới 12 tuổi: 5 - 10 mg/lần, 4 giờ 1 lần hoặc 15 mg/lần, 6 - 8 giờ/lần; không quá 60 mg/24 giờ. Chống chỉ định cho trẻ em dưới 6 tuổi.",
+"cachDung": "Đường uống, nên dùng trong thời gian ngắn. Sirô 5 mg/5 ml; 7,5 mg/5 ml cho trẻ 6 - 15 tuổi và cân nặng trên 20 kg; sirô 10 mg/5 ml; 15 mg/5 ml cho người lớn và trẻ em trên 15 tuổi.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Dextromethorphan",
+"ghiChu": "Bỏ qua liều hỗn dịch giải phóng kéo dài (dextromethorphan polistirex)."
+},
+"Natri clorid": {
+"congDung": "Chất điện giải; dùng tại chỗ để làm ẩm, giảm sung huyết mũi, giảm phù giác mạc, rửa mắt và rửa vết thương.",
+"chiDinh": "Nhỏ mũi: phục hồi độ ẩm, giảm sung huyết mũi. Nhỏ mắt: giảm phù giác mạc (dung dịch ưu trương); dung dịch 0,9% để rửa mắt. Dung dịch rửa: rửa vết thương, rửa bàng quang, súc miệng.",
+"chongChiDinh": "Mẫn cảm với natri clorid. Tăng natri huyết, ứ dịch (liên quan chủ yếu đến dùng toàn thân). Không dùng dung dịch natri clorid để gây nôn vì rất nguy hiểm, có thể tử vong.",
+"lieuNguoiLon": "Nhỏ mũi: 2 - 4 giọt vào mỗi bên mũi mỗi 2 giờ hoặc theo chỉ dẫn của bác sĩ. Phù giác mạc: dung dịch 2% nhỏ 1 - 2 giọt vào mắt bị bệnh, 3 - 4 giờ/lần; mỡ 5% tra vào phía trong mi mắt dưới mỗi 3 - 4 giờ/lần. Rửa mắt: dùng thuốc nhỏ mắt 0,9%. Rửa vết thương: Dược thư không nêu liều cụ thể.",
+"lieuTreEm": "Dược thư không nêu liều riêng cho trẻ em với các dạng dùng tại chỗ.",
+"cachDung": "Dùng tại chỗ. Dung dịch rửa vết thương: bỏ một ít dung dịch trước khi dùng để vệ sinh vòi phun. Dung dịch dùng ngoài không làm nóng quá 66 °C, không dùng để tiêm truyền.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Natri clorid",
+"ghiChu": "Chuyên luận chủ yếu viết về bù nước, điện giải đường tiêm/uống; chỉ lấy phần dùng tại chỗ. Không có liều cho rửa vết thương, rửa mắt 0,9% và không có liều riêng cho trẻ em."
 },
 "Oresol": {
- "congDung": "Bù nước và điện giải đường uống.",
- "chiDinh": "Phòng và điều trị mất nước do tiêu chảy, sốt, nôn.",
- "chongChiDinh": "Mất nước nặng hoặc sốc (cần truyền tĩnh mạch). Nôn nhiều kéo dài, tắc ruột, liệt ruột. Vô niệu.",
- "lieuNguoiLon": "Uống theo nhu cầu sau mỗi lần tiêu lỏng.",
- "lieuTreEm": "Sau mỗi lần tiêu lỏng: dưới 2 tuổi 50 đến 100 mL; 2 đến dưới 10 tuổi 100 đến 200 mL; từ 10 tuổi uống theo nhu cầu.",
- "cachDung": "Pha cả gói với đúng thể tích nước ghi trên gói, không chia nhỏ gói, không pha với sữa hay nước ngọt. Cho uống từng ngụm nhỏ. Dung dịch đã pha dùng trong 24 giờ.",
- "nguon": "WHO, The treatment of diarrhoea (2005), phác đồ A; Dược thư Quốc gia Việt Nam.",
- "trangThai": "ĐỀ XUẤT, CHỜ DUYỆT"
+"congDung": "Thuốc bù nước và điện giải đường uống (glucose và các chất điện giải) dùng khi mất nước do tiêu chảy cấp.",
+"chiDinh": "Phòng và điều trị mất nước, mất điện giải trong tiêu chảy cấp từ nhẹ đến vừa.",
+"chongChiDinh": "Vô niệu hoặc giảm niệu kéo dài. Mất nước nặng kèm sốc. Tiêu chảy nặng (vượt quá 30 ml/kg thể trọng mỗi giờ). Nôn nhiều và kéo dài. Tắc ruột, liệt ruột, thủng ruột.",
+"lieuNguoiLon": "Thông thường 200 - 400 ml dung dịch sau mỗi lần mất nước (nôn hoặc tiêu chảy).",
+"lieuTreEm": "1 tháng - 1 tuổi: 1 - 1,5 thể tích của 1 lần bú bình thường. 1 - 12 tuổi: 200 ml sau mỗi lần mất nước (nôn hoặc tiêu chảy). 12 - 18 tuổi: 200 - 400 ml sau mỗi lần mất nước.",
+"cachDung": "Hòa tan gói bột trong nước theo đúng hướng dẫn trên nhãn rồi uống. Bù nước nhanh trong 3 - 4 giờ (mất nước tăng natri huyết: bù chậm hơn, trong 12 giờ). Trẻ bú mẹ vẫn cho bú xen giữa các lần uống.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Oral rehydration salts (Thuốc uống bù nước và điện giải - ORS, Oresol)",
+"ghiChu": "Phần liều của chuyên luận không nêu loại nước dùng để pha hay thời gian bảo quản dung dịch đã pha; pha theo nhãn từng chế phẩm."
+},
+"Kẽm gluconat": {
+"congDung": "Nguyên tố vi lượng, chất điện giải; bổ sung kẽm khi thiếu (theo chuyên luận Kẽm sulfat).",
+"chiDinh": "Theo chuyên luận Kẽm sulfat: thiếu kẽm ở người lớn và trẻ em.",
+"chongChiDinh": "Theo chuyên luận Kẽm sulfat: mẫn cảm với kẽm; thiếu đồng.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Kẽm sulfat (không có chuyên luận Kẽm gluconat)",
+"ghiChu": "Trang nguồn không có chuyên luận Dược thư cho kẽm gluconat (trang /hoat-chat/zinc-gluconat không phải Dược thư). Dược thư chỉ có Kẽm sulfat (đọc từ file PDF của trang), liều uống tính theo viên sủi kẽm sulfat 45 mg (người lớn và trẻ > 30 kg: 1 viên/lần, 1 - 3 lần/ngày; 10 - 30 kg: 1/2 viên/lần, 1 - 3 lần/ngày; < 10 kg: 1/2 viên/lần, 1 lần/ngày, sau bữa ăn), không quy đổi được sang siro kẽm gluconat nên để trống liều và cách dùng."
+},
+"Bacillus clausii": {
+"ghiChu": "Không tìm thấy chuyên luận Dược thư Quốc gia 2022 cho Bacillus clausii trên trang nguồn. Trang /hoat-chat/bacillus-clausii là bài tổng hợp từ các bài báo quốc tế, không phải Dược thư, nên không sử dụng."
+},
+"Diosmectit": {
+"congDung": "Thuốc hấp phụ, bao phủ và bảo vệ niêm mạc đường tiêu hóa (silicat nhôm - magnesi tự nhiên), hấp phụ độc tố vi khuẩn.",
+"chiDinh": "Điều trị triệu chứng đau do viêm thực quản, viêm dạ dày - tá tràng, viêm đại tràng. Điều trị triệu chứng tiêu chảy cấp và mạn tính sau khi đã bồi phụ đủ nước và điện giải mà vẫn còn tiêu chảy kéo dài.",
+"chongChiDinh": "Mẫn cảm với diosmectit. Người không dung nạp fructose. Trẻ em tiêu chảy cấp mất nước và điện giải nặng khi chưa được bồi phụ đủ nước và điện giải.",
+"lieuNguoiLon": "Gói 3 g: mỗi lần 1 gói, 3 gói/ngày. Tiêu chảy cấp: liều khởi đầu có thể tới 6 gói/ngày.",
+"lieuTreEm": "Dưới 1 tuổi: 1 gói/ngày; tiêu chảy cấp 2 gói/ngày trong 3 ngày, sau đó 1 gói/ngày. 1 - 2 tuổi: 2 gói/ngày; tiêu chảy cấp 4 gói/ngày trong 3 ngày, sau đó 2 gói/ngày. Trên 2 tuổi: 2 - 3 gói/ngày; tiêu chảy cấp 4 gói/ngày trong 3 ngày, sau đó 2 gói/ngày.",
+"cachDung": "Pha thành dịch treo rồi uống. Người lớn: 1 gói với 1/4 cốc nước ấm; uống sau ăn nếu viêm thực quản, xa bữa ăn với chỉ định khác. Trẻ em: 1 gói với khoảng 50 ml nước hoặc trộn thức ăn lỏng.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Diosmectit",
+"ghiChu": "Câu về liều tiêu chảy cấp ở người lớn trên trang viết không rõ (\"liều khởi đầu có thể tới ngày 6 gói\"); đã hiểu là tới 6 gói/ngày, nên đối chiếu bản in."
+},
+"Simethicon": {
+"congDung": "Thuốc chống đầy hơi (chống tạo bọt): giảm sức căng bề mặt bọt khí trong đường tiêu hóa để khí dễ thoát ra.",
+"chiDinh": "Giảm triệu chứng đầy hơi, trướng bụng và các triệu chứng khác do có quá nhiều khí trong đường tiêu hóa.",
+"chongChiDinh": "Quá mẫn với simeticon. Thủng ruột hoặc tắc ruột (đã biết hoặc nghi ngờ).",
+"lieuNguoiLon": "Người lớn và trẻ trên 12 tuổi: 40 - 125 mg/lần, 4 lần/ngày. Liều tối đa khi tự điều trị là 500 mg/ngày.",
+"lieuTreEm": "Dưới 2 tuổi: 20 mg/lần, 4 lần/ngày, tối đa khi tự điều trị 120 mg/ngày. 2 - 12 tuổi: 40 mg/lần, 4 lần/ngày, tối đa khi tự điều trị 240 mg/ngày.",
+"cachDung": "Uống sau bữa ăn và trước khi đi ngủ. Dạng dung dịch/nhỏ giọt: lắc kỹ trước khi dùng.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Simeticon",
+"ghiChu": "Chuyên luận cho liều theo mg, không nêu số giọt hay thể tích của dạng nhỏ giọt; cần tính theo nồng độ ghi trên nhãn chế phẩm."
+},
+"Loratadin": {
+"congDung": "Kháng histamin H1 thế hệ 2, tác dụng kéo dài, chọn lọc thụ thể H1 ngoại vi, không gây an thần.",
+"chiDinh": "Giảm triệu chứng dị ứng trong viêm mũi dị ứng theo mùa và mày đay mạn tính vô căn.",
+"chongChiDinh": "Quá mẫn với loratadin hoặc desloratadin.",
+"lieuNguoiLon": "Người lớn và trẻ ≥ 12 tuổi: 10 mg/lần, 1 lần/ngày hoặc 5 mg/lần, 2 lần/ngày. Suy gan nặng: giảm liều, dùng 2 ngày một lần. Suy thận Clcr < 30 ml/phút: có khuyến cáo 10 mg/lần, 2 ngày một lần. Người cao tuổi: không cần chỉnh liều.",
+"lieuTreEm": "Trẻ 2 - dưới 12 tuổi: cân nặng ≥ 30 kg uống 10 mg/lần, 1 lần/ngày; cân nặng < 30 kg uống 5 mg/lần, 1 lần/ngày. Trẻ 2 - 5 tuổi có suy thận: 5 mg/lần, 2 ngày một lần. Trẻ dưới 2 tuổi: chưa xác định độ an toàn và hiệu quả.",
+"cachDung": "Uống; thức ăn không ảnh hưởng đến hấp thu thuốc.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Loratadin"
+},
+"Cetirizin": {
+"congDung": "Kháng histamin H1 thế hệ 2 (dẫn chất piperazin), chọn lọc thụ thể H1 ngoại vi, ít gây buồn ngủ hơn thế hệ 1.",
+"chiDinh": "Điều trị triệu chứng viêm mũi dị ứng quanh năm và theo mùa; mày đay, mày đay mạn tính vô căn; viêm da dị ứng.",
+"chongChiDinh": "Tiền sử dị ứng với cetirizin hoặc hydroxyzin. Suy thận giai đoạn cuối (Clcr < 10 ml/phút).",
+"lieuNguoiLon": "Người lớn và trẻ ≥ 12 tuổi: 10 mg/lần, 1 lần/ngày. Suy thận: Clcr 30 - 49 ml/phút 5 mg x 1 lần/ngày; Clcr 10 - 30 ml/phút 5 mg, 2 ngày 1 lần; Clcr < 10 ml/phút chống chỉ định. Người già: 5 mg/lần/ngày.",
+"lieuTreEm": "6 - dưới 12 tuổi: 5 mg/lần, 2 lần/ngày. 2 - dưới 6 tuổi: 2,5 mg/lần, 2 lần/ngày. 12 tháng - dưới 2 tuổi: 2,5 mg/lần/ngày, có thể tăng tối đa 2,5 mg mỗi 12 giờ. 6 - dưới 12 tháng: 2,5 mg/lần/ngày. Dưới 6 tháng: không dùng.",
+"cachDung": "Uống, có thể uống cùng hoặc không cùng bữa ăn.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Cetirizin hydroclorid",
+"ghiChu": "Câu tăng liều ở trẻ 12 tháng - dưới 2 tuổi trên trang viết không rõ (\"tối đa uống 2,5 mg cử trong 12 giờ\"), đã hiểu là 2,5 mg mỗi 12 giờ. Phần suy gan/người già trên trang có chỗ chưa nhất quán nên chỉ ghi liều người già 5 mg/lần/ngày; viên nén không chia được liều 2,5 mg cho trẻ nhỏ."
+},
+"Clorpheniramin": {
+"congDung": "Kháng histamin H1 thế hệ 1, có tác dụng an thần mức trung bình và kháng cholinergic.",
+"chiDinh": "Điều trị triệu chứng dị ứng: viêm mũi dị ứng theo mùa hoặc quanh năm, mày đay, dị ứng thuốc, dị ứng thức ăn. Giảm ngứa do thủy đậu. Điều trị bổ trợ phản vệ (dạng tiêm).",
+"chongChiDinh": "Quá mẫn với clorpheniramin hoặc dexclorpheniramin. Đã dùng thuốc ức chế MAO trong vòng 14 ngày trước đó. Trẻ sinh non và trẻ sơ sinh.",
+"lieuNguoiLon": "Uống 4 mg mỗi 4 - 6 giờ, tối đa 24 mg/ngày (người cao tuổi tối đa 12 mg/ngày).",
+"lieuTreEm": "Viên nén không dùng cho trẻ dưới 6 tuổi. 6 - dưới 12 tuổi: 2 mg mỗi 4 - 6 giờ, tối đa 12 mg/ngày. 12 - dưới 18 tuổi: 4 mg mỗi 4 - 6 giờ, tối đa 24 mg/ngày. (Liều uống cho trẻ nhỏ hơn: 1 - dưới 2 tuổi 1 mg x 2 lần/ngày; 2 - dưới 6 tuổi 1 mg mỗi 4 - 6 giờ, tối đa 6 mg/ngày.)",
+"cachDung": "Uống lúc no hoặc trước khi đi ngủ.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Clorpheniramin maleat",
+"ghiChu": "Chuyên luận ghi viên nén không dùng cho trẻ dưới 6 tuổi, siro không dùng cho trẻ dưới 1 tuổi; liều uống cho trẻ 1 - dưới 6 tuổi vì vậy áp dụng cho dạng siro."
+},
+"Fexofenadin": {
+"congDung": "Kháng histamin H1 thế hệ 2, chọn lọc thụ thể H1 ngoại vi, không gây buồn ngủ ở liều điều trị.",
+"chiDinh": "Điều trị triệu chứng viêm mũi dị ứng theo mùa và mày đay mạn tính vô căn.",
+"chongChiDinh": "Quá mẫn với fexofenadin.",
+"lieuNguoiLon": "Người lớn và trẻ ≥ 12 tuổi: viêm mũi dị ứng theo mùa 60 mg x 2 lần/ngày, hoặc 120 mg x 1 lần/ngày, hoặc 180 mg x 1 lần/ngày; mày đay mạn tính vô căn 60 mg x 2 lần/ngày hoặc 180 mg x 1 lần/ngày. Suy thận, người già: bắt đầu 60 mg x 1 lần/ngày, chỉnh theo chức năng thận.",
+"lieuTreEm": "Trẻ 6 - dưới 12 tuổi: 30 mg x 2 lần/ngày (cả hai chỉ định); nếu suy thận: 30 mg x 1 lần/ngày. Chuyên luận trên trang không nêu liều cho trẻ dưới 6 tuổi.",
+"cachDung": "Uống, không phụ thuộc bữa ăn. Không uống trong vòng 15 phút với thuốc kháng acid chứa nhôm, magnesi. Không uống cùng nước hoa quả (giảm sinh khả dụng).",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Fexofenadin"
+},
+"Albendazol": {
+"congDung": "Thuốc trị giun sán (dẫn chất benzimidazol carbamat), phổ rộng trên giun đường ruột và ấu trùng sán.",
+"chiDinh": "Nhiễm một hoặc nhiều loại giun đường ruột: giun đũa, giun móc, giun tóc, giun lươn, giun kim. Ấu trùng sán lợn ở hệ thần kinh; nang sán chó ở gan, phổi, màng bụng. Bệnh ấu trùng di chuyển ở da.",
+"chongChiDinh": "Tiền sử mẫn cảm với các thuốc nhóm benzimidazol. (Dược thư không khuyến cáo dùng cho phụ nữ mang thai.)",
+"lieuNguoiLon": "Giun đũa, giun móc, giun tóc, giun kim: 400 mg uống 1 liều duy nhất. Giun lươn: 400 mg/lần, 2 lần/ngày, trong 3 ngày; có thể nhắc lại sau 3 tuần. Ấu trùng di chuyển ở da: 400 mg/lần/ngày trong 3 ngày (có thể kéo dài đến 7 ngày nếu tổn thương nhiều hoặc nặng).",
+"lieuTreEm": "Giun đũa, giun móc, giun tóc, giun kim: trẻ trên 2 tuổi 400 mg liều duy nhất; trẻ 1 - 2 tuổi 200 mg liều duy nhất. Giun lươn (trẻ trên 2 tuổi): 400 mg/lần, 2 lần/ngày, trong 3 ngày. Ấu trùng di chuyển ở da (trẻ trên 2 tuổi): 400 mg/lần/ngày trong 3 ngày.",
+"cachDung": "Uống, nên uống cùng với thức ăn. Viên thuốc có thể nhai, nuốt hoặc nghiền và trộn với thức ăn.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Albendazol",
+"ghiChu": "Liều điều trị ấu trùng sán lợn hệ thần kinh và nang sán chó (dài ngày, theo cân nặng) không đưa vào thẻ; xem chuyên luận."
+},
+"Mebendazol": {
+"congDung": "Thuốc trị giun sán, tác dụng tại chỗ trong đường tiêu hóa.",
+"chiDinh": "Điều trị nhiễm giun đường ruột cho người lớn và trẻ em từ 2 tuổi trở lên, bao gồm giun đũa, giun tóc, giun móc, giun kim.",
+"chongChiDinh": "Mẫn cảm với mebendazol.",
+"lieuNguoiLon": "Giun kim: liều duy nhất 100 mg, lặp lại sau 2 - 3 tuần nếu nghi ngờ tái nhiễm. Giun móc, giun đũa, giun tóc, nhiễm nhiều giun: 100 mg/lần, 2 lần/ngày (sáng và tối), trong 3 ngày liền; lặp lại sau 3 tuần nếu nghi tái nhiễm. Giun đũa, giun tóc: có thể uống 500 mg liều duy nhất.",
+"lieuTreEm": "Trẻ em > 2 tuổi dùng liều như người lớn: giun kim 100 mg liều duy nhất; giun móc, giun đũa, giun tóc, nhiễm nhiều giun 100 mg/lần, 2 lần/ngày, trong 3 ngày liền; giun đũa, giun tóc có thể uống 500 mg liều duy nhất. Chỉ định từ 2 tuổi trở lên.",
+"cachDung": "Uống, không phụ thuộc bữa ăn. Viên nén có thể nhai và nuốt hoặc nghiền và trộn với thức ăn. Cân nhắc dạng hỗn dịch cho người không nuốt được viên.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Mebendazol"
+},
+"Vitamin C": {
+"congDung": "Vitamin tan trong nước; phòng và điều trị thiếu vitamin C.",
+"chiDinh": "Chỉ định chính: phòng và điều trị bệnh scorbut; bổ sung vào khẩu phần ăn cho người ăn kiêng. Chỉ định phụ: phối hợp với desferrioxamin trong điều trị thalassemia, methemoglobin huyết vô căn, acid hóa nước tiểu.",
+"chongChiDinh": "Dùng vitamin C liều cao cho người thiếu hụt glucose-6-phosphat dehydrogenase (G6PD) (nguy cơ thiếu máu huyết tán).",
+"lieuNguoiLon": "Bệnh thiếu vitamin C (scorbut): 100 - 250 mg/lần, 1 - 2 lần/ngày. Bổ sung vào chế độ ăn: 50 - 200 mg/ngày. Methemoglobin huyết vô căn: 300 - 600 mg/ngày, chia nhiều liều nhỏ. Toan hóa nước tiểu: 4 - 12 g/ngày, chia 3 - 4 lần.",
+"lieuTreEm": "Bệnh thiếu vitamin C (scorbut): 100 - 300 mg/ngày, chia làm nhiều lần. Bổ sung vào chế độ ăn: 35 - 100 mg/ngày. Toan hóa nước tiểu: 500 mg, cách 6 - 8 giờ/lần.",
+"cachDung": "Thường dùng đường uống. Chỉ dùng đường tiêm khi không uống được hoặc nghi kém hấp thu, trong trường hợp rất đặc biệt.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Acid ascorbic (Vitamin C)",
+"ghiChu": "Chuyên luận có nêu dạng viên sủi bọt 1 g nhưng không có hướng dẫn cách dùng riêng cho viên sủi."
+},
+"Vitamin D3": {
+"congDung": "Vitamin D (colecalciferol - vitamin D3); phòng và điều trị thiếu vitamin D.",
+"chiDinh": "Thiếu vitamin D (chỉ định Dược thư nêu cho colecalciferol, cùng với ergocalciferol và calcifediol).",
+"chongChiDinh": "Mẫn cảm với thuốc. Tăng calci huyết. Ngộ độc vitamin D. Calci hóa lạc chỗ.",
+"lieuNguoiLon": "Phòng thiếu vitamin D: uống 400 IU/ngày. Điều trị thiếu vitamin D: uống 800 IU/ngày. Liều dùng có thể cao hơn tùy từng bệnh nhân.",
+"lieuTreEm": "Uống 400 IU/ngày. Liều dùng có thể cao hơn tùy từng bệnh nhân.",
+"cachDung": "Dùng đường uống. Mục colecalciferol của chuyên luận không nêu chi tiết cách dùng dạng nhỏ giọt.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Vitamin D và các thuốc tương tự (mục Colecalciferol)",
+"ghiChu": "Chuyên luận gộp nhiều chất nhóm vitamin D; thẻ chỉ lấy mục Colecalciferol. Số giọt phụ thuộc nồng độ chế phẩm (Dược thư liệt kê nhiều nồng độ), không quy đổi ở đây."
+},
+"Vitamin A": {
+"congDung": "Vitamin A (đơn chất); điều trị và dự phòng thiếu vitamin A.",
+"chiDinh": "Dạng uống: điều trị thiếu vitamin A; dự phòng thiếu vitamin A.",
+"chongChiDinh": "Mẫn cảm với thuốc. Người bệnh dùng quá liều vitamin A. Dùng chế phẩm uống liều cao cho người bị hội chứng kém hấp thu. Dùng liều cao hơn nhu cầu hàng ngày cho người mang thai hoặc có thể mang thai.",
+"lieuNguoiLon": "Điều trị thiếu vitamin A (người lớn và trẻ > 8 tuổi), uống: 100 000 IU/ngày trong 3 ngày, tiếp theo 50 000 IU/ngày trong 2 tuần, sau đó 10 000 - 20 000 IU/ngày trong 2 tháng. Người lớn mắc sởi: 200 000 IU, ngày 1 lần, trong 2 ngày.",
+"lieuTreEm": "Dự phòng (chương trình tại Việt Nam, 6 tháng uống 1 lần): trẻ 6 - 12 tháng 100 000 IU; trẻ 12 - 59 tháng 200 000 IU. Trẻ mắc sởi, ngày 1 lần trong 2 ngày: < 6 tháng 50 000 IU; 6 - 12 tháng 100 000 IU; ≥ 12 tháng 200 000 IU. Trẻ > 8 tuổi điều trị thiếu vitamin A: như người lớn.",
+"cachDung": "Viên nang dùng theo đường uống. Dạng tiêm (tiêm bắp) chỉ dùng khi không uống được hoặc có hội chứng kém hấp thu.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Retinol (Vitamin A)",
+"ghiChu": "Liều uống điều trị thiếu vitamin A cho trẻ ≤ 8 tuổi: chuyên luận chỉ nêu phác đồ tiêm bắp rồi uống tiếp 5 000 - 10 000 IU/ngày trong 2 tháng (trẻ 1 - 8 tuổi); không đưa đầy đủ vào thẻ."
+},
+"Sắt + acid folic": {
+"congDung": "Muối sắt vô cơ và vitamin nhóm B (acid folic); phòng, trị thiếu máu do thiếu sắt và thiếu folat.",
+"chiDinh": "Sắt (II) sulfat: phòng và điều trị thiếu máu do thiếu sắt. Acid folic: thiếu máu nguyên hồng cầu khổng lồ do thiếu folat; dự phòng dị dạng ống thần kinh thai nhi; trạng thái thiếu acid folic (dinh dưỡng, kém hấp thu, mang thai...).",
+"chongChiDinh": "Sắt: mẫn cảm; đang truyền máu liên tục nhiều lần; dùng cùng sắt đường tiêm; thừa hoặc quá tải sắt. Acid folic: mẫn cảm; không dùng riêng hay với vitamin B12 liều không đủ khi thiếu máu nguyên hồng cầu khổng lồ chưa chẩn đoán chắc chắn.",
+"lieuNguoiLon": "Sắt (tính theo sắt nguyên tố): điều trị thiếu sắt 50 - 100 mg/lần, 3 lần/ngày (khó dung nạp: 60 - 120 mg/ngày); dự phòng ở phụ nữ mang thai 30 mg/ngày. Acid folic: thiếu máu do thiếu folat 5 mg/ngày trong 4 tháng; dự phòng dị dạng ống thần kinh (nguy cơ thấp) 400 microgam/ngày.",
+"lieuTreEm": "Sắt (tính theo sắt nguyên tố): điều trị thiếu sắt 3 - 6 mg/kg/ngày, chia làm 3 lần. Acid folic, thiếu máu do thiếu folat: trẻ trên 1 tuổi 5 mg/ngày trong 4 tháng; trẻ 1 - 11 tháng 500 microgam/kg/ngày trong 4 tháng.",
+"cachDung": "Uống. Sắt hấp thu tốt hơn khi uống giữa các bữa ăn (trước ăn 1 giờ hoặc sau ăn 2 giờ); có thể uống trong hoặc sau khi ăn để giảm tác dụng phụ tiêu hóa.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Sắt (II) sulfat và Acid folic (hai chuyên luận riêng; không có chuyên luận cho dạng phối hợp trên trang)",
+"ghiChu": "Ghép từ 2 chuyên luận đơn chất: https://trungtamthuoc.com/hoat-chat/sat-ii-sulfat và https://trungtamthuoc.com/hoat-chat/acid-folic. Liều là liều từng hoạt chất riêng, không phải liều của một viên phối hợp cụ thể (không tìm thấy chuyên luận sắt fumarat hay dạng phối hợp trên trang)."
+},
+"Calci": {
+"congDung": "Thuốc bổ sung calci.",
+"chiDinh": "Đường uống: bổ sung calci khi giảm calci huyết nhẹ, không triệu chứng, như chế độ ăn thiếu calci, đặc biệt khi nhu cầu calci tăng (thời kỳ tăng trưởng, mang thai, cho con bú).",
+"chongChiDinh": "Tăng calci huyết và tăng calci niệu (một số bệnh ác tính, tình trạng tăng cao vitamin D), sỏi thận hoặc tiền sử sỏi thận liên quan tới calci. Nguy cơ nhiễm độc digitalis. Quá mẫn. (Các chống chỉ định khác thuộc đường tiêm.)",
+"lieuNguoiLon": "Hạ calci huyết nhẹ, không triệu chứng: uống 45 - 720 mg calci nguyên tố (tương đương 1 - 16 viên nén 500 mg calci gluconat) hàng ngày, chia làm nhiều lần. Bổ trợ nhuyễn xương: uống 45 - 720 mg calci hàng ngày, chia nhiều lần. Clcr < 25 ml/phút: bắt đầu liều thấp, chỉnh theo calci huyết.",
+"lieuTreEm": "Hạ calci huyết nhẹ, không triệu chứng, đường uống: trẻ sơ sinh và trẻ 1 tháng - 4 tuổi 0,25 mmol/kg × 4 lần/ngày; trẻ 5 - 11 tuổi 0,2 mmol/kg × 4 lần/ngày; trẻ 12 - 17 tuổi 10 mmol × 4 lần/ngày; điều chỉnh liều theo đáp ứng.",
+"cachDung": "Uống với nhiều nước trong bữa ăn hoặc sau bữa ăn.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Calci gluconat (phần dùng đường uống)",
+"ghiChu": "Chọn chuyên luận Calci gluconat (có cả đường uống và tiêm); thẻ chỉ lấy phần đường uống. Chuyên luận không nêu dạng ống uống nên không có liều theo ống; ống uống trên thị trường có thể là muối calci khác. Có chuyên luận Calci lactat riêng (https://trungtamthuoc.com/hoat-chat/calci-lactat)."
+},
+"Vitamin B1 B6 B12": {
+"ghiChu": "Trang trungtamthuoc.com không có chuyên luận Dược thư cho dạng phối hợp vitamin B1 + B6 + B12 (slug vitamin-b1-b6-b12 trả 404; tìm kiếm chỉ ra trang sản phẩm). Chỉ có chuyên luận đơn chất Vitamin B1 (/hoat-chat/vitamin-b1) và Vitamin B12 (/hoat-chat/cyanocobalamin); không điền theo yêu cầu."
+},
+"Povidon iod": {
+"congDung": "Thuốc sát trùng, khử khuẩn phổ rộng, chủ yếu dùng ngoài.",
+"chiDinh": "Khử khuẩn và sát khuẩn da, niêm mạc trước khi phẫu thuật. Sát khuẩn để phòng và điều trị nhiễm khuẩn các vết loét, bỏng, vết rách và các vết thương nhẹ khác. Khử trùng dụng cụ y tế.",
+"chongChiDinh": "Tiền sử quá mẫn với iod. Dùng thường xuyên khi rối loạn tuyến giáp. Dùng kéo dài ở 3 tháng giữa và cuối thai kỳ; thường xuyên, lượng lớn khi cho con bú. Trẻ sinh non < 32 tuần, cân nặng < 1,5 kg, dùng thường xuyên cho sơ sinh. Dùng cùng lithi. Thủng màng nhĩ.",
+"lieuNguoiLon": "Dung dịch dùng ngoài 10% không pha loãng: bôi lên vùng da tổn thương, ngày 1 - 3 lần, phủ gạc nếu cần. Pha loãng thành dung dịch 1% (nước hoặc natri clorid 0,9%) để rửa vết thương, hoặc 2% trong natri clorid 0,9% để tưới vết thương. Dung dịch 7,5%: rửa tay sát trùng ít nhất 15 giây.",
+"lieuTreEm": "Dung dịch dùng ngoài 10%: liều trẻ em dùng như liều người lớn. Dung dịch 7,5% rửa tay sát trùng: như người lớn. Dung dịch súc miệng 1%: chỉ dùng cho trẻ trên 6 tuổi. Chống chỉ định ở trẻ sinh non dưới 32 tuần, trẻ dưới 1,5 kg và dùng thường xuyên cho trẻ sơ sinh.",
+"cachDung": "Dùng ngoài: bôi, rửa hoặc tưới vết thương. Liều tùy vị trí, tình trạng nhiễm khuẩn, dạng thuốc và nồng độ; xem thêm hướng dẫn của nhà sản xuất.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Povidon iod",
+"ghiChu": "Chống chỉ định đã rút gọn; chuyên luận còn nêu: bôi trực tiếp lên màng não, khoang bị tổn thương nặng, bột phun cho trẻ dưới 2 tuổi và các chống chỉ định riêng của dung dịch nhỏ mắt."
+},
+"Cồn sát khuẩn": {
+"ghiChu": "Không tìm thấy chuyên luận Dược thư Quốc gia 2022 về ethanol/cồn sát khuẩn trên trungtamthuoc.com. Trang /hoat-chat/ethanol và /hoat-chat/alcohol có tồn tại nhưng không phải chuyên luận Dược thư (tiêu đề không ghi Dược thư, nguồn dẫn là PubMed/PubChem...), nên không sử dụng."
+},
+"Oxy già": {
+"congDung": "Thuốc sát khuẩn, tẩy uế dùng tại chỗ (chất oxy hóa); làm sạch vết thương, miệng, ráy tai.",
+"chiDinh": "Làm sạch các vết thương và vết loét nhỏ. Súc miệng, bôi miệng để điều trị viêm miệng, viêm lợi cấp và khử mùi hôi của miệng. Làm sạch và hỗ trợ lấy ráy tai.",
+"chongChiDinh": "Không đưa vào khoang kín của cơ thể, vết thương sâu hay rộng; không dùng để thụt, trong phẫu thuật, khử trùng dụng cụ phẫu thuật; không dùng chế phẩm đậm đặc (từ 35% trở lên) để điều trị; không nhỏ tai khi nghi ngờ tổn thương màng nhĩ.",
+"lieuNguoiLon": "Vết thương: thường dùng dung dịch 3%, có thể đến 6%. Súc miệng: dung dịch 1,5% khoảng 10 ml, ngậm ít nhất 1 phút rồi nhổ ra, tới 4 lần/ngày; hoặc pha 15 ml dung dịch 6% với nửa cốc nước ấm, súc 2 - 3 lần/ngày trong khoảng 2 - 3 phút. Lấy ráy tai: pha 1 phần dung dịch 6% với 3 phần nước.",
+"lieuTreEm": "Dược thư không nêu liều riêng cho trẻ em. Trẻ dưới 12 tuổi dùng phải có người lớn giám sát; trẻ dưới 2 tuổi (súc/bôi miệng) phải có chỉ định của bác sĩ.",
+"cachDung": "Chỉ dùng ngoài, không tiêm, không nuốt. Bôi một lượng nhỏ lên vùng tổn thương, để khô rồi mới băng. Không dùng quá 7 ngày nếu không có chỉ định của thầy thuốc.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Hydrogen peroxid (Hydrogen peroxide)",
+"ghiChu": "Nội dung đọc qua công cụ tóm tắt, các con số đã được đối chiếu bằng trích dẫn ngắn nguyên văn. Mốc 'không quá 7 ngày' nằm trong mục Cách dùng, chưa xác định rõ áp dụng cho đường dùng nào (có thể chỉ cho dùng ở miệng)."
+},
+"Nước mắt nhân tạo": {
+"ghiChu": "Không tìm thấy chuyên luận Dược thư Quốc gia 2022 trên trungtamthuoc.com. Trang hypromellose và natri-hyaluronate có tồn tại nhưng là bài tá dược/bài tổng hợp (nguồn PubChem, Healthline...), không phải Dược thư; carmellose, polyvidon, polyvinyl alcohol không có trang."
+},
+"Nước biển sâu": {
+"ghiChu": "Không có chuyên luận trong Dược thư Quốc gia 2022 (mục lục chữ N của trang không có 'Nước biển'; có chuyên luận Natri clorid nhưng không dùng thay vì không phải cùng sản phẩm)."
+},
+"Siro ho thảo dược": {
+"ghiChu": "Không có chuyên luận trong Dược thư Quốc gia 2022"
+},
+"Cao ích mẫu": {
+"ghiChu": "Không có chuyên luận trong Dược thư Quốc gia 2022"
+},
+"Hoạt huyết dưỡng não": {
+"ghiChu": "Không có chuyên luận trong Dược thư Quốc gia 2022"
+},
+"Dầu gió": {
+"ghiChu": "Không có chuyên luận trong Dược thư Quốc gia 2022"
+},
+"Kẽm oxyd": {
+"congDung": "Thuốc bảo vệ da dùng ngoài; làm dịu da, sát khuẩn nhẹ.",
+"chiDinh": "Da bị kích ứng do lỗ dò tiêu hóa, hậu môn nhân tạo, mở thông bàng quang; hỗ trợ điều trị chàm; vết bỏng nông, không rộng; cháy nắng, bảo vệ da do nắng; trứng cá, côn trùng đốt, ban do tã lót, nấm da, vảy nến, loét giãn tĩnh mạch, ngứa.",
+"chongChiDinh": "Quá mẫn với thuốc. Tổn thương da bị nhiễm khuẩn.",
+"lieuNguoiLon": "Tổn thương trên da: bôi một lớp thuốc mỏng lên vùng da tổn thương, 1 - 2 lần một ngày. Chàm (nhất là chàm lichen hóa): bôi lớp dày chế phẩm hồ nước có ichthammol, kẽm oxyd, glycerol, 2 - 3 lần một ngày. Tổn thương do suy tĩnh mạch mạn: bôi phủ chế phẩm có 20% kẽm oxyd trong vaselin.",
+"lieuTreEm": "Dược thư không nêu liều cho trẻ em",
+"cachDung": "Dùng ngoài da. Khử khuẩn vùng da tổn thương trước, bôi đều thuốc, có thể che bằng một miếng gạc vô khuẩn.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Kẽm oxyd (Zinc oxide)",
+"ghiChu": "Mục liều không tách người lớn/trẻ em và không có hướng dẫn riêng cho ban do tã lót (chỉ nêu trong Chỉ định). Nội dung đọc qua công cụ tóm tắt, số liệu đã đối chiếu bằng trích dẫn ngắn nguyên văn."
+},
+"Clotrimazol": {
+"congDung": "Thuốc chống nấm tại chỗ, dẫn chất imidazol.",
+"chiDinh": "Điều trị tại chỗ: nấm da, nấm Candida ngoài da, nấm kẽ ngón tay, kẽ chân, lang ben do Malassezia furfur, viêm móng và quanh móng; nấm Candida miệng, họng; nấm Candida âm hộ, âm đạo. Dự phòng nhiễm nấm Candida miệng, họng.",
+"chongChiDinh": "Mẫn cảm với clotrimazol.",
+"lieuNguoiLon": "Nấm ngoài da, Candida ngoài da (kem bôi): bôi một lớp mỏng lên vùng da bị nấm 2 lần/ngày. Bệnh thường đỡ trong vòng 1 tuần, có khi phải điều trị đến 8 tuần; nếu không đỡ sau 4 tuần cần xem lại chẩn đoán. Kem âm đạo: khoảng 5 g/lần/ngày, trong 7 - 14 ngày.",
+"lieuTreEm": "Dược thư không nêu liều cho trẻ em (chỉ lưu ý không dùng clotrimazol đường miệng cho trẻ dưới 3 tuổi).",
+"cachDung": "Bôi ngoài da một lớp mỏng lên vùng da bị nấm, ngày 2 lần.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Clotrimazol",
+"ghiChu": "Mục liều không tách người lớn/trẻ em. Nội dung đọc qua công cụ tóm tắt, số liệu đã đối chiếu bằng trích dẫn ngắn nguyên văn."
+},
+"Calamin": {
+"ghiChu": "Không có chuyên luận Dược thư Quốc gia 2022 trên trungtamthuoc.com: trang /hoat-chat/calamine là bài tổng hợp từ Drugs.com, MIMS, DailyMed, không phải Dược thư nên không sử dụng."
+},
+"Morphin": {
+"congDung": "Thuốc giảm đau gây nghiện nhóm opioid, giảm đau mạnh tác dụng trung ương.",
+"chiDinh": "Đau nặng; giảm khó thở do suy thất trái và phù phổi cấp; tiền mê trước phẫu thuật.",
+"chongChiDinh": "Dị ứng morphin; suy hô hấp cấp; phù phổi cấp do hóa chất; đau bụng cấp chưa rõ nguyên nhân; suy gan nặng; chấn thương não, tăng áp lực nội sọ; co giật; ngộ độc rượu cấp; trẻ sơ sinh đẻ non; đang dùng IMAO; hen, COPD; tâm phế; liệt ruột; u tủy thượng thận.",
+"lieuNguoiLon": "Đau cấp: tiêm dưới da/tiêm bắp khởi đầu 10 mg mỗi 4 giờ, hoặc tiêm tĩnh mạch chậm 5 mg mỗi 4 giờ, chỉnh theo đáp ứng. Phù phổi cấp: tĩnh mạch chậm 5-10 mg (2 mg/phút). Tiền mê: dưới da/tiêm bắp tối đa 10 mg, 60-90 phút trước mổ. Người già, người yếu: giảm liều.",
+"lieuTreEm": "Tiêm dưới da, khởi đầu: sơ sinh 100 microgam/kg mỗi 6 giờ; 1-5 tháng 100-200 microgam/kg mỗi 6 giờ; 6 tháng-1 tuổi 100-200 microgam/kg mỗi 4 giờ; 2-11 tuổi 200 microgam/kg mỗi 4 giờ; 12-17 tuổi 2,5-10 mg mỗi 4 giờ; chỉnh theo đáp ứng.",
+"cachDung": "Tiêm dưới da, tiêm bắp hoặc tiêm tĩnh mạch thật chậm, người bệnh nằm ngửa; phải có sẵn thuốc kháng opiat, oxy và phương tiện hỗ trợ hô hấp. Không tiêm dưới da cho người bệnh bị phù.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Morphin",
+"ghiChu": "Thẻ chỉ tóm tắt đường tiêm. Chuyên khảo còn có liều tiêm tĩnh mạch cho trẻ em (thấp hơn, ví dụ sơ sinh 50 microgam/kg mỗi 6 giờ, tiêm ít nhất 5 phút), liều nhồi máu cơ tim và liều đường uống. Nhóm tuổi trẻ em ghi đúng như nguồn (6 tháng-1 tuổi, rồi 2-11 tuổi)."
+},
+"Fentanyl": {
+"congDung": "Thuốc giảm đau nhóm opioid.",
+"chiDinh": "Miếng dán: đau mạn tính vừa đến nặng cần opioid lâu dài (ví dụ đau do ung thư) khi thuốc giảm đau khác không hiệu quả; chỉ dùng cho người đã dung nạp opioid.",
+"chongChiDinh": "Mẫn cảm; suy hô hấp cấp, hôn mê, tổn thương đầu, tăng áp lực nội sọ, nguy cơ liệt ruột. Riêng miếng dán: hen cấp hoặc nặng khi không được theo dõi; tắc nghẽn tiêu hóa; đau cấp, đau từng cơn, đau sau mổ, đau nhẹ; không dung nạp opioid.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Fentanyl",
+"ghiChu": "Trang chuyên khảo Fentanyl trên trungtamthuoc.com KHÔNG có mục Liều lượng và cách dùng (đã kiểm tra cả bản PDF cùng trang), nên để trống liều người lớn, trẻ em và cách dùng. Chuyên khảo chỉ nêu hàm lượng miếng dán 12, 25, 37,5, 50, 75 và 100 microgam/giờ, dùng trong 72 giờ; miếng dán không phù hợp cho đau cấp."
+},
+"Diazepam": {
+"congDung": "Dẫn chất benzodiazepin; an thần, giải lo âu, gây ngủ.",
+"chiDinh": "Điều trị ngắn hạn lo âu, mất ngủ; hỗ trợ trầm cảm có lo âu/mất ngủ (phối hợp thuốc chống trầm cảm); co cứng cơ; sốt cao co giật, trạng thái động kinh, co giật do ngộ độc; hỗ trợ cai rượu cấp, sảng rượu; tiền mê.",
+"chongChiDinh": "Quá mẫn benzodiazepin; loạn thần mạn; suy hô hấp, suy phổi cấp; suy gan nặng; ngừng thở khi ngủ; ám ảnh, sợ hãi; nhược cơ không ổn định; tăng vận động; glôcôm góc đóng cấp; trẻ dưới 6 tháng (đường uống); không dùng đơn độc trị trầm cảm.",
+"lieuNguoiLon": "Uống. Lo âu nặng: 2 mg/lần, 3 lần/ngày, tối đa 30 mg/ngày. Mất ngủ kèm lo âu: 5-15 mg trước khi ngủ. Tiền mê: 5-10 mg, 1-2 giờ trước thủ thuật. Co thắt cơ: 2-15 mg chia nhiều lần. Cai rượu: 5-20 mg, nhắc lại sau 2-4 giờ nếu cần. Người già, suy nhược: không quá nửa liều người lớn.",
+"lieuTreEm": "Uống. Tiền mê: 2-10 mg. Co thắt cơ (co thắt mạch não, sau phẫu thuật xương khớp), ngày 2 lần: 1-dưới 12 tháng 250 microgam/kg/lần; 1-dưới 5 tuổi 2,5 mg/lần; 5-dưới 12 tuổi 5 mg/lần; 12-18 tuổi 10 mg/lần, tối đa 40 mg/ngày.",
+"cachDung": "Uống liều nhỏ nhất kiểm soát được triệu chứng; thường không quá 4 tuần; dùng kéo dài phải giảm liều dần, không ngừng đột ngột. Phối hợp opioid mạnh: giảm liều diazepam ít nhất một phần ba.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Diazepam",
+"ghiChu": "Nguồn có 2 điểm chưa thống nhất: (1) chống chỉ định uống cho trẻ dưới 6 tháng nhưng phần liều có nhóm 1-dưới 12 tháng; (2) phần liều ghi thường không quá 4 tuần, phần ADR ghi không nên dùng quá 15-20 ngày. Thẻ chỉ tóm tắt đường uống; chống chỉ định còn có glôcôm góc mở chưa điều trị."
+},
+"Phenobarbital": {
+"congDung": "Dẫn chất barbiturat; chống co giật, an thần, gây ngủ.",
+"chiDinh": "Tất cả các loại động kinh (trừ động kinh cơn vắng); trạng thái động kinh.",
+"chongChiDinh": "Quá mẫn với phenobarbital; suy hô hấp nặng; rối loạn chuyển hóa porphyrin; suy gan nặng hoặc suy thận nặng.",
+"lieuNguoiLon": "Động kinh (uống): 60-180 mg/lần, uống 1 lần vào buổi tối. An thần: 30-120 mg, chia 2-3 lần, tối đa 400 mg/ngày. Gây ngủ (viên): 100-320 mg/ngày, uống 1 lần. Tổng liều hằng ngày không quá 600 mg; người cao tuổi giảm liều.",
+"lieuTreEm": "Động kinh (uống): 1 tháng-11 tuổi khởi đầu 1-1,5 mg/kg, ngày 2 lần, khi cần tăng 2 mg/kg/ngày, duy trì 2,5-4 mg/kg, ngày 2 lần; 12-17 tuổi 60-180 mg/lần, ngày 1 lần. An thần: 6 mg/kg/ngày, chia 3 lần.",
+"cachDung": "Uống; liều phải cá thể hóa. Khi ngừng sau dùng dài ngày phải giảm liều dần để tránh hội chứng cai; khi chuyển sang thuốc chống co giật khác, giảm dần trong khoảng 1 tuần.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Phenobarbital",
+"ghiChu": "Mục Chỉ định của chuyên khảo chỉ nêu động kinh; liều an thần, gây ngủ chỉ có ở phần liều lượng. Liều an thần 30-120 mg: nguồn không ghi rõ là mỗi lần hay cả ngày (ghi 'chia 2-3 lần'). Chuyên khảo còn có liều tiêm, không đưa vào thẻ viên nén."
+},
+"Ephedrin": {
+"congDung": "Thuốc tác dụng trên hệ giao cảm; dạng tiêm dùng trị hạ huyết áp khi gây tê tủy sống, ngoài màng cứng.",
+"chiDinh": "Dạng tiêm: điều trị hạ huyết áp trong gây tê tủy sống và gây tê ngoài màng cứng. (Dạng uống: co thắt phế quản trong hen, COPD, không phải lựa chọn đầu tay; dạng nhỏ mũi: giảm sung huyết mũi.)",
+"chongChiDinh": "Dị ứng ephedrin; đang dùng IMAO hoặc ngừng chưa đủ 14 ngày; phối hợp thuốc cường giao cảm gián tiếp (phenylpropanolamin, phenylephrin, pseudoephedrin, methylphenidat) hoặc cường alpha giao cảm; đang dùng thuốc mê dẫn xuất halogen.",
+"lieuNguoiLon": "Tiêm tĩnh mạch chậm 5-25 mg; nếu cần, nhắc lại sau 5-10 phút.",
+"lieuTreEm": "Trên 15 tuổi: như người lớn. Dưới 15 tuổi: tiêm tĩnh mạch chậm 0,1-0,2 mg/kg/liều, tối đa 25 mg.",
+"cachDung": "Tiêm tĩnh mạch chậm.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Ephedrin",
+"ghiChu": "Chuyên khảo không nêu cách pha loãng và tổng liều tối đa cho dạng tiêm. Mục chống chỉ định còn liệt kê bệnh tim mạch, tăng huyết áp, cường giáp, u tủy thượng thận, glôcôm góc đóng, bí tiểu, trẻ dưới 12 tuổi... nhưng không ghi rõ áp dụng cho dạng thuốc nào (chưa nhất quán với liều tiêm cho trẻ dưới 15 tuổi)."
+},
+"Pseudoephedrin": {
+"congDung": "Thuốc giống thần kinh giao cảm, chống sung huyết mũi dùng đường toàn thân.",
+"chiDinh": "Giảm tình trạng sung huyết niêm mạc đường hô hấp trên.",
+"chongChiDinh": "Tăng huyết áp nặng; bệnh mạch vành nặng; glôcôm góc đóng; dùng IMAO trong vòng 2 tuần; quá mẫn; dùng cùng thuốc chống sung huyết giống giao cảm khác hoặc chẹn beta; tiền sử/nguy cơ đột quỵ; nguy cơ bí tiểu; tiền sử co giật; trẻ dưới 6 tuổi; suy thận nặng.",
+"lieuNguoiLon": "Viên thông thường: 60 mg/lần, 3-4 lần/ngày, tối đa 240 mg/ngày. Viên giải phóng kéo dài: viên 120 mg mỗi lần 1 viên, cách nhau 12 giờ; viên 240 mg ngày 1 viên.",
+"lieuTreEm": "Từ 12 tuổi trở lên: như người lớn. Trẻ 6-12 tuổi: 30 mg/lần, 3-4 lần/ngày, tối đa 120 mg/ngày, chỉ dùng dạng bào chế thông thường. Không dùng cho trẻ em dưới 6 tuổi (chống chỉ định).",
+"cachDung": "Uống. Viên giải phóng kéo dài phải nuốt nguyên viên, không nhai. Không dùng quá liều chỉ định; nếu triệu chứng kéo dài quá 5 ngày hoặc kèm sốt thì ngừng thuốc và hỏi ý kiến bác sĩ.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Pseudoephedrin"
+},
+"Natri clorid 0,9%": {
+"congDung": "Cung cấp chất điện giải; dung dịch 0,9% đẳng trương dùng bù nước và điện giải, thay thế dịch ngoại bào.",
+"chiDinh": "Bù natri clorid và nước khi mất nước do tiêu chảy, sốt cao, sau phẫu thuật, mất máu; phòng và điều trị thiếu natri, clorid; dung dịch 0,9% thay thế dịch ngoại bào, dùng trong thẩm tách máu, khi bắt đầu và kết thúc truyền máu; dung môi pha thuốc tương hợp.",
+"chongChiDinh": "Mẫn cảm với natri clorid; tăng natri huyết; ứ dịch. Không dùng dung dịch natri clorid để gây nôn vì rất nguy hiểm.",
+"lieuNguoiLon": "Liều tùy tuổi, cân nặng, mức độ mất nước, cân bằng acid-base và điện giải. Thường dùng 1 lít dung dịch 0,9% mỗi ngày. Nhiễm toan ceton đái tháo đường khi huyết áp tâm thu dưới 90 mmHg: truyền 500 ml trong 10-15 phút, có thể lặp lại.",
+"lieuTreEm": "Dược thư không nêu liều truyền dung dịch 0,9% cho trẻ em; liều tùy tuổi, cân nặng, tình trạng mất nước, cân bằng acid-base và điện giải.",
+"cachDung": "Truyền tĩnh mạch; liều và tốc độ điều chỉnh theo tình trạng mất nước và điện giải của người bệnh.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Natri clorid",
+"ghiChu": "Dùng chuyên khảo chung Natri clorid, chỉ lấy phần truyền tĩnh mạch dung dịch 0,9%. Chuyên khảo không nêu tốc độ truyền (ml/giờ) cho dung dịch 0,9% ngoài trường hợp nhiễm toan ceton."
+},
+"Glucose 5%": {
+"congDung": "Chất dinh dưỡng, cung cấp năng lượng; dung dịch 5% đẳng trương, thường dùng để bồi phụ nước đường tĩnh mạch.",
+"chiDinh": "Thiếu hụt carbohydrat và dịch; phòng và điều trị mất nước do tiêu chảy cấp; hạ đường huyết (suy dinh dưỡng, ngộ độc rượu, stress, chấn thương); cấp cứu tăng kali huyết (cùng calci và insulin); nhiễm toan ceton đái tháo đường khi đã kiểm soát đường huyết.",
+"chongChiDinh": "Không dung nạp glucose; mất nước nhược trương chưa bù đủ điện giải; ứ nước; hạ kali huyết; hôn mê tăng thẩm thấu; nhiễm toan; vô niệu; sau tai biến mạch não. Dung dịch ưu trương: chảy máu trong sọ/tủy sống, mê sảng rượu kèm mất nước.",
+"lieuNguoiLon": "Dược thư không nêu thể tích cố định cho dung dịch 5%: liều tùy nhu cầu của từng người bệnh, phải theo dõi chặt glucose huyết. Liều glucose tối đa khuyên dùng 500-800 mg/kg/giờ.",
+"lieuTreEm": "Dược thư không nêu liều riêng của dung dịch 5% cho trẻ em; liều tùy nhu cầu từng người bệnh.",
+"cachDung": "Truyền tĩnh mạch với tốc độ đều, tránh thay đổi đột ngột. Dung dịch 5% truyền được qua tĩnh mạch ngoại vi; không truyền dung dịch trên 10% vào tĩnh mạch ngoại vi.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Glucose",
+"ghiChu": "Dùng chuyên khảo chung Glucose. Các liều bằng số trong chuyên khảo thuộc dung dịch ưu trương, không phải 5% (ví dụ hạ đường huyết: 20-50 ml glucose 50% tiêm tĩnh mạch chậm; trẻ sơ sinh và trẻ nhỏ 2 ml/kg glucose 10-25%). Thông tin 5% đẳng trương lấy từ mục Dược lực học."
+},
+"Ringer lactat": {
+"congDung": "Dịch truyền tĩnh mạch bù nước, điện giải; bù nhanh thể tích tuần hoàn.",
+"chiDinh": "Chỉ dùng trong bệnh viện, có thầy thuốc giám sát: mất nước nặng (chủ yếu ngoài tế bào) không bù được bằng đường uống; giảm thể tích tuần hoàn nặng cần bù nhanh (sốc phản vệ, sốc sốt xuất huyết); nhiễm toan chuyển hóa (loại có glucose).",
+"chongChiDinh": "Suy tim sung huyết, tăng kali huyết, suy thận nặng, phù do ứ natri, kali; đang dùng digitalis; mẫn cảm natri lactat; nhiễm kiềm chuyển hóa, nhiễm toan lactic, bệnh gan nặng; không dùng cùng ceftriaxon; không truyền cùng bộ dây với máu.",
+"lieuNguoiLon": "Dược thư không nêu liều cố định: số lượng và tốc độ truyền do bác sĩ quyết định theo tuổi, cân nặng, triệu chứng, điện giải đồ, hematocrit, lượng nước tiểu. Sốc sốt xuất huyết độ III, IV: 20 ml/kg trong 1 giờ rồi đánh giá lại.",
+"lieuTreEm": "Tiêu chảy mất nước nặng (khuyến cáo WHO): dưới 12 tháng 30 ml/kg trong 1 giờ, sau đó 70 ml/kg trong 5 giờ; trên 12 tháng-5 tuổi 30 ml/kg trong 30 phút, sau đó 70 ml/kg trong 2 giờ 30 phút; đánh giá lại sau 1-2 giờ, chưa đỡ thì truyền nhanh hơn.",
+"cachDung": "Chỉ tiêm truyền tĩnh mạch, không tiêm bắp. Kiểm tra tiểu phân lạ, biến màu trước khi truyền. Theo dõi lâm sàng, điện giải đồ, hematocrit.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Ringer lactat",
+"ghiChu": "Liều sốc sốt xuất huyết 20 ml/kg trong 1 giờ: chuyên khảo không ghi rõ cho trẻ em hay người lớn. Trẻ sơ sinh dưới 28 ngày tuổi: tuyệt đối không dùng đồng thời với ceftriaxon kể cả khác đường truyền."
+},
+"Nước cất pha tiêm": {
+"ghiChu": "Không tìm thấy chuyên khảo Dược thư Quốc gia 2022 cho Nước cất pha tiêm trên trungtamthuoc.com (các slug thử đều 404; trang /hoat-chat/nuoc-cat là bài viết 'Nước' dẫn Dược điển Việt Nam 5 và Drugs.com, không phải Dược thư). Để trống toàn bộ, không điền từ nguồn khác."
+},
+"Insulin tác dụng nhanh": {
+"congDung": "Hormon hạ glucose huyết. Loại nhanh (aspart, glulisin, lispro) và ngắn (regular) tiêm trước bữa ăn, bổ sung insulin nền.",
+"chiDinh": "Đái tháo đường typ 1; typ 2 khi chế độ ăn và/hoặc thuốc uống không kiểm soát được glucose huyết, hoặc khi đại phẫu, mắc bệnh cấp tính nặng; đái tháo đường ở phụ nữ mang thai; khởi trị khi HbA1c > 9,0% và glucose huyết lúc đói > 15,0 mmol/lít.",
+"chongChiDinh": "Mẫn cảm với thuốc. Hạ glucose huyết.",
+"lieuNguoiLon": "Liều cá thể hóa theo glucose huyết. Typ 1: tổng liều insulin ban đầu 0,2 - 1 đv/kg/ngày (thận trọng 0,2 - 0,4 đv/kg/ngày); 50 - 75% (hoặc 40 - 60%) là insulin nền, phần còn lại là insulin nhanh/ngắn tiêm trước bữa ăn. Typ 2: mũi insulin nhanh thêm vào khoảng 4 đv, tăng 2 đv cách nhau 3 ngày.",
+"lieuTreEm": "Cá thể hóa như người lớn (tổng liều ban đầu 0,2 - 1 đv/kg/ngày). Trẻ mới chẩn đoán typ 1 thường cần tổng liều ban đầu khoảng 0,5 - 1 đv/kg/ngày; thiếu niên đang tuổi lớn hoặc có ceton huyết tăng cần 1 - 1,5 đv/kg/ngày.",
+"cachDung": "Tiêm dưới da (đùi, cánh tay trên, mông hoặc bụng) trước bữa ăn, quay vòng vị trí trong cùng một vùng, tiêm kéo dài ít nhất 6 giây. Insulin thường (regular) có thể tiêm tĩnh mạch hoặc tiêm bắp.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Insulin (chuyên luận chung; nhóm tác dụng nhanh: insulin aspart, glulisin, lispro; tác dụng ngắn: insulin người thường/regular)",
+"ghiChu": "Dược thư chỉ có một chuyên luận Insulin chung, không có liều riêng cho từng biệt dược/bút tiêm; liều là tổng liều insulin cá thể hóa. Bản chuyên luận trên trang không có mục 'Độ ổn định và bảo quản' nên baoQuan để trống. Bắt đầu tác dụng theo chuyên luận: aspart 0,17 - 0,33 giờ, lispro 0,25 - 0,5 giờ, regular 0,5 - 1 giờ."
+},
+"Insulin nền": {
+"congDung": "Hormon hạ glucose huyết. Insulin trung gian (NPH) và kéo dài (glargin, detemir, degludec) tạo nồng độ insulin cơ bản.",
+"chiDinh": "Đái tháo đường typ 1; typ 2 khi chế độ ăn và/hoặc thuốc uống không kiểm soát được glucose huyết (thêm insulin nền vào phác đồ uống), hoặc khi đại phẫu, bệnh cấp tính; đái tháo đường ở phụ nữ mang thai; khởi trị khi HbA1c > 9,0% và glucose đói > 15,0 mmol/l.",
+"chongChiDinh": "Mẫn cảm với thuốc. Hạ glucose huyết.",
+"lieuNguoiLon": "Typ 1: 50 - 75% (hoặc 40 - 60%) tổng liều ngày (ban đầu 0,2 - 1 đv/kg/ngày) là insulin trung gian/kéo dài, 1 hoặc 2 mũi/ngày; người lớn có thể bắt đầu 15 - 20 đv/ngày. Typ 2 thất bại thuốc uống: 0,1 - 0,2 đv/kg/ngày hoặc 10 đv/ngày, tăng 2 đv cách 3 ngày tới khi glucose đói 70 - 130 mg/dl.",
+"lieuTreEm": "Cá thể hóa như người lớn theo tổng liều insulin (ban đầu 0,2 - 1 đv/kg/ngày; trẻ mới chẩn đoán typ 1 khoảng 0,5 - 1 đv/kg/ngày), trong đó 50 - 75% (hoặc 40 - 60%) dưới dạng insulin trung gian hoặc kéo dài. Dược thư không nêu liều riêng cho từng loại insulin nền ở trẻ em.",
+"cachDung": "Tiêm dưới da trước bữa ăn sáng, bữa chiều hoặc lúc đi ngủ; quay vòng vị trí tiêm trong cùng một vùng (đùi, cánh tay trên, mông hoặc bụng). Insulin glargin là dung dịch chỉ để tiêm dưới da.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Insulin (chuyên luận chung; nhóm tác dụng trung gian: insulin người isophan NPH; tác dụng chậm, kéo dài: insulin glargin, detemir, degludec)",
+"ghiChu": "Dược thư chỉ có một chuyên luận Insulin chung, không có chuyên luận riêng cho glargin/detemir/degludec. Người béo có thể bắt đầu 25 - 30 đv/ngày; nếu glucose đói > 180 mg/dl có thể tăng mỗi lần 4 đv cách nhau 3 ngày. Bản trên trang không có mục 'Độ ổn định và bảo quản' nên baoQuan để trống."
+},
+"Insulin trộn sẵn": {
+"congDung": "Hormon hạ glucose huyết. Phối hợp sẵn insulin nhanh/ngắn với insulin trung gian tỷ lệ cố định (30/70, 25/75, 50/50).",
+"chiDinh": "Đái tháo đường typ 1; typ 2 khi chế độ ăn và/hoặc thuốc uống không kiểm soát được glucose huyết; đái tháo đường ở phụ nữ mang thai. Dạng phối hợp sẵn đặc biệt hữu ích cho người typ 2 ăn trưa ít, người cao tuổi không dùng được phác đồ phức tạp hoặc mắt kém.",
+"chongChiDinh": "Mẫn cảm với thuốc. Hạ glucose huyết.",
+"lieuNguoiLon": "Liều theo từng người, chỉnh theo glucose huyết; tổng liều insulin ban đầu ở typ 1 là 0,2 - 1 đv/kg/ngày, thường tiêm 2 mũi/ngày hoặc hơn. Chỉ dùng dạng phối hợp sẵn khi tỷ lệ insulin phù hợp nhu cầu người bệnh. Typ 2 thất bại thuốc uống: phối hợp sẵn chứa NPH có thể cho ngày 1 lần vào bữa chiều.",
+"lieuTreEm": "Dược thư không nêu liều riêng của insulin trộn sẵn cho trẻ em. Nguyên tắc chung: tổng liều insulin ban đầu 0,2 - 1 đv/kg/ngày; trẻ mới chẩn đoán typ 1 khoảng 0,5 - 1 đv/kg/ngày, chỉnh theo glucose huyết.",
+"cachDung": "Tiêm dưới da (đùi, cánh tay trên, mông hoặc bụng), quay vòng vị trí trong cùng một vùng; bắt buộc dùng bơm tiêm định cỡ phù hợp với nồng độ insulin; tiêm thuốc ở nhiệt độ phòng.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Insulin (chuyên luận chung; phần các phối hợp insulin pha sẵn, ví dụ insulin người/NPH 30/70, aspart/aspart protamin 30/70, lispro/lispro protamin 25/75 và 50/50)",
+"ghiChu": "Không có chuyên luận riêng cho insulin trộn sẵn; lấy từ chuyên luận Insulin chung. Dược thư lưu ý insulin phối hợp sẵn kém linh hoạt với bữa ăn, nhất là ở người thiếu insulin nặng (đa số typ 1). Bản trên trang không có mục 'Độ ổn định và bảo quản' (baoQuan để trống); mục Tương kỵ chỉ nêu hỗn hợp insulin người + NPH tự pha ổn định ít nhất 1 tháng ở nhiệt độ phòng hoặc 3 tháng ở 2 - 8 °C."
+},
+"Liraglutid": {
+"congDung": "Thuốc điều trị đái tháo đường, chất tương tự GLP-1: tăng tiết insulin phụ thuộc glucose; dùng 1 lần/ngày.",
+"chiDinh": "Kiểm soát đường huyết ở người lớn và trẻ trên 10 tuổi đái tháo đường typ 2 (đơn trị khi không dùng được metformin hoặc phối hợp, kể cả insulin); giảm nguy cơ biến cố tim mạch chính ở người lớn typ 2 có bệnh tim mạch; hỗ trợ kiểm soát cân nặng.",
+"chongChiDinh": "Quá mẫn với liraglutid. Tiền sử bản thân hoặc gia đình bị ung thư biểu mô tuyến giáp thể tủy hoặc hội chứng đa u tuyến nội tiết typ 2 (MEN 2). Kiểm soát cân nặng ở phụ nữ mang thai.",
+"lieuNguoiLon": "Đái tháo đường typ 2/dự phòng tim mạch: khởi đầu 0,6 mg/ngày; sau ít nhất 1 tuần tăng lên 1,2 mg; có thể tăng lên 1,8 mg sau ít nhất 1 tuần dùng 1,2 mg; không khuyến cáo quá 1,8 mg/ngày. Kiểm soát cân nặng: khởi đầu 0,6 mg x 1 lần/ngày, tăng 0,6 mg sau ít nhất mỗi tuần tới duy trì 3,0 mg/ngày.",
+"lieuTreEm": "Đái tháo đường typ 2 (trẻ trên 10 tuổi): Dược thư không tách liều riêng, dùng lịch 0,6 mg/ngày rồi 1,2 mg, tối đa 1,8 mg/ngày. Kiểm soát cân nặng (≥ 12 tuổi, > 60 kg): duy trì 3 mg/ngày, không dung nạp có thể giảm còn 2,4 mg/ngày; thời gian tăng liều có thể kéo dài đến 8 tuần.",
+"cachDung": "Bút tiêm chỉ tiêm dưới da (bụng, đùi hoặc phần trên cánh tay), không tiêm tĩnh mạch hay tiêm bắp; 1 lần/ngày, không phụ thuộc bữa ăn, nên cùng một thời điểm mỗi ngày.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Liraglutide",
+"ghiChu": "Bản chuyên luận trên trang không có mục 'Độ ổn định và bảo quản' nên baoQuan để trống. Khi phối hợp sulfonylurê hoặc insulin nên giảm liều các thuốc này để tránh hạ đường huyết. Không khuyến cáo dùng khi suy thận nặng (Clcr < 30 ml/phút) hoặc suy gan nặng. Ngừng thuốc giảm cân nếu sau 12 tuần ở liều 3,0 mg/ngày chưa giảm ít nhất 5% cân nặng (trẻ em: 4% BMI)."
+},
+"Huyết thanh kháng độc tố uốn ván": {
+"congDung": "Huyết thanh chống uốn ván (HTCUV): huyết thanh ngựa tinh chế, cô đặc; dự phòng và điều trị uốn ván.",
+"chiDinh": "Dự phòng ngay sau khi bị thương có nguy cơ cao uốn ván (vết thương bẩn, dập nát, bỏng...) ở người chưa tiêm đủ 3 liều giải độc tố hoặc tiền sử tiêm không rõ, phối hợp với giải độc tố uốn ván. Điều trị bệnh uốn ván, phối hợp kháng sinh, an thần, giãn cơ.",
+"chongChiDinh": "HTCUV (ngựa): không dùng cho người mẫn cảm với huyết thanh ngựa hoặc người mang thai. Globulin miễn dịch chống uốn ván (người): nhà sản xuất thông báo không có chống chỉ định.",
+"lieuNguoiLon": "HTCUV dự phòng sau bị thương: 1 500 đvqt, tiêm càng sớm càng tốt; gấp đôi liều nếu vết thương dễ gây uốn ván, tiêm chậm trễ hoặc thể trọng quá cao. Điều trị uốn ván: 50 000 - 100 000 đvqt, tiêm dưới da 1/2 liều, nửa còn lại tiêm bắp. (Globulin người: dự phòng 250 đơn vị, điều trị 3000-6000 đơn vị.)",
+"lieuTreEm": "HTCUV dự phòng: như người lớn, 1 500 đvqt. Điều trị uốn ván: trẻ em 50 000 - 100 000 đvqt (1/2 liều tiêm dưới da, 1/2 tiêm bắp); uốn ván sơ sinh 5 000 - 10 000 đvqt. (Globulin người dự phòng: 250 đơn vị hoặc 4 đơn vị/kg.)",
+"cachDung": "HTCUV tiêm dưới da hoặc tiêm bắp; nhất thiết dùng phương pháp Besredka: tiêm 0,1 ml, chờ nửa giờ, tiêm 0,25 ml, chờ nửa giờ nữa, nếu không phản ứng thì tiêm hết liều còn lại.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Globulin miễn dịch chống uốn ván và huyết thanh chống uốn ván (ngựa)",
+"ghiChu": "Chuyên luận gộp globulin miễn dịch chống uốn ván (người, GMDCUV) và huyết thanh chống uốn ván ngựa (HTCUV); Dược thư nêu HTCUV dùng khi không có GMDCUV. Dạng trong chuyên luận là bơm tiêm có sẵn thuốc 1 500 đvqt/ml (không ghi dạng ống). Bản trên trang không có mục 'Độ ổn định và bảo quản' nên baoQuan để trống."
+},
+"Erythropoietin": {
+"congDung": "Thuốc kích thích tạo hồng cầu: protein tái tổ hợp tác dụng như erythropoietin nội sinh lên tủy xương.",
+"chiDinh": "Thiếu máu do suy thận mạn (đang hoặc chưa lọc máu); thiếu máu do hóa trị ung thư; tăng tạo hồng cầu trước phẫu thuật (trừ tim mạch) khi hemoglobin 10 - 13 g/100 ml; phòng thiếu máu ở trẻ sinh non 750 g - 1.500 g, thai dưới 34 tuần; chuẩn bị cho máu tự thân.",
+"chongChiDinh": "Bệnh nhân không thể dùng điều trị dự phòng huyết khối. Bất sản hồng cầu đơn thuần sau liệu pháp erythropoietin. Tăng huyết áp không kiểm soát được. Mẫn cảm với thuốc.",
+"lieuNguoiLon": "Suy thận mạn: epoetin alpha/zeta tiêm tĩnh mạch khởi đầu 50 đv/kg/lần, 3 lần/tuần; epoetin beta tiêm dưới da 20 đv/kg/lần, 3 lần/tuần trong 4 tuần. Hóa trị ung thư: alpha/zeta tiêm dưới da 150 đv/kg/lần, 3 lần/tuần. Giảm 25% liều nếu sau 4 tuần hemoglobin tăng quá 2 g/100 ml hoặc vượt 12 g/100 ml.",
+"lieuTreEm": "Suy thận mạn đang lọc máu, epoetin alpha/zeta tiêm tĩnh mạch: trẻ > 10 kg khởi đầu 50 đv/kg/lần, 3 lần/tuần; trẻ ≤ 10 kg khởi đầu 25 đv/kg/lần, 3 lần/tuần. Phòng thiếu máu trẻ sinh non (750 g - 1 500 g, dưới 34 tuần): epoetin beta tiêm dưới da 250 đv/kg/lần, 3 lần/tuần, trong 6 tuần.",
+"cachDung": "Thuốc đóng sẵn trong bơm tiêm, tiêm tĩnh mạch hoặc tiêm dưới da. Tiêm tĩnh mạch trong vòng 1 - 5 phút. Tiêm dưới da tối đa 1 ml tại mỗi vị trí. Không cho thêm epoetin vào dung dịch truyền tĩnh mạch.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Epoetin (epoetin alfa, epoetin beta, epoetin zeta)",
+"ghiChu": "Dùng chuyên luận 'Epoetin' của Dược thư 2022 (trang /hoat-chat/erythropoietin của site không phải chuyên luận Dược thư 2022 nên không dùng). Liều khác nhau theo loại epoetin và chỉ định, cần xem chuyên luận đầy đủ; liều trước phẫu thuật không tóm tắt vì bản trên trang ghi đơn vị chưa rõ (300 đv/ngày, 450 đv/lần). Bản trên trang không có mục 'Độ ổn định và bảo quản' nên baoQuan để trống."
+},
+"Oxytocin": {
+"congDung": "Thuốc thúc đẻ, hormon thùy sau tuyến yên: gây co bóp cơ trơn tử cung, giảm chảy máu nơi nhau bám.",
+"chiDinh": "Gây chuyển dạ đẻ khi thai đến hoặc sắp đến hạn mà tiếp tục mang thai có nguy cơ cho mẹ hoặc thai; thúc đẻ khi chuyển dạ kéo dài; phòng và điều trị chảy máu sau đẻ do đờ tử cung; gây sảy thai (sảy thai không hoàn toàn, thai chết lưu).",
+"chongChiDinh": "Cơn co tử cung cường tính, tắc cơ học đường sổ thai, suy thai khi chưa đẻ; không thể đẻ đường tự nhiên (bất tương xứng đầu - khung chậu, ngôi bất thường, nhau tiền đạo, nhau bong non, sẹo tử cung...); tiền sản giật nặng, sản giật; quá mẫn với thuốc.",
+"lieuNguoiLon": "Gây chuyển dạ: truyền tĩnh mạch dung dịch 5 đơn vị/500 ml (10 mili đơn vị/ml), bắt đầu 0,5 - 1 mili đơn vị/phút, tăng dần cách nhau ít nhất 30 phút theo cơn co. Mổ lấy thai, phòng và điều trị chảy máu sau đẻ: tiêm tĩnh mạch chậm 5 đơn vị. Sảy thai: tổng liều 12 giờ không quá 30 đơn vị.",
+"lieuTreEm": "Dược thư không nêu liều cho trẻ em",
+"cachDung": "Truyền tĩnh mạch bằng dụng cụ kiểm soát tốc độ, pha loãng với natri clorid 0,9%, Ringer lactat hoặc dextrose 5%; theo dõi liên tục tim thai và cơn co tử cung. Tiêm tĩnh mạch phải tiêm chậm.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Oxytocin",
+"ghiChu": "Slug đúng là 'oxytocine'. Tốc độ truyền tối đa không đưa vào thẻ vì bản trên trang ghi đơn vị không nhất quán ('0,01 mili đơn vị/phút', 'tối đa 0,02 mili đơn vị phút', có lẽ là 0,01 và 0,02 đơn vị/phút) - cần đối chiếu bản in. Ngừng nếu không đạt cơn co sau khi dùng 5 đơn vị. Chảy máu sau đẻ nặng: sau 5 đơn vị tiêm tĩnh mạch chậm có thể truyền 40 đơn vị/500 ml; tiêm tĩnh mạch nhanh có thể gây tụt huyết áp nhất thời. Bản trên trang không có mục 'Độ ổn định và bảo quản' nên baoQuan để trống."
+},
+"Latanoprost": {
+"congDung": "Thuốc tương tự prostaglandin F2α điều trị glôcôm: giảm nhãn áp do tăng thoát thủy dịch.",
+"chiDinh": "Giảm nhãn áp trong glôcôm góc mở hoặc ở bệnh nhân tăng nhãn áp không dung nạp hoặc đáp ứng kém với các thuốc hạ nhãn áp khác. Dùng đơn độc hoặc phối hợp với thuốc hạ nhãn áp khác.",
+"chongChiDinh": "Mẫn cảm với latanoprost. Đang mắc viêm giác mạc do Herpes simplex. Tiền sử viêm giác mạc tái phát do herpes liên quan đến sử dụng các thuốc tương tự prostaglandin.",
+"lieuNguoiLon": "Nhỏ 1 giọt vào mắt cần điều trị, 1 lần/ngày vào buổi tối (dung dịch nhỏ mắt 50 microgam/ml). Người suy thận, suy gan: không cần hiệu chỉnh liều.",
+"lieuTreEm": "Trẻ em ≥ 1 tuổi: như người lớn, nhỏ 1 giọt vào mắt cần điều trị, 1 lần/ngày vào buổi tối. Trẻ em < 1 tuổi: dữ liệu còn hạn chế, không khuyến cáo dùng thuốc.",
+"cachDung": "Lắc đều lọ trước khi dùng, nhỏ vào túi kết mạc; rồi nhắm mắt 1 phút hoặc ấn túi lệ 1 - 2 phút. Tháo kính áp tròng trước khi nhỏ, đeo lại sau ít nhất 15 phút. Thuốc nhỏ mắt khác cách ít nhất 5 phút.",
+"nguon": "Dược thư Quốc gia Việt Nam 2022, chuyên luận Latanoprost",
+"ghiChu": "Bản chuyên luận trên trang không có mục 'Độ ổn định và bảo quản' nên baoQuan để trống. Nếu quên 1 liều, tiếp tục liều kế tiếp như bình thường."
 }
 }

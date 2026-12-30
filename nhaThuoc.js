@@ -202,15 +202,17 @@ function moThe(ten, phu, muc, diem, chan) {
   while (px > 19 && cao(px) > TH_ - 150 - 70) px--;
   g.fillStyle = '#fbfcfb'; g.fillRect(0, 0, TW, TH_); g.fillStyle = '#0b4a4f'; g.fillRect(0, 0, TW, 132); g.textAlign = 'left'; g.textBaseline = 'middle'; let pt = 54; chu(g, pt, true); while (g.measureText(ten).width > TW - 80) chu(g, --pt, true); g.fillStyle = '#fff'; g.fillText(ten, 40, 50); chu(g, 26); g.fillStyle = '#ffd45e'; g.fillText(phu, 40, 104);
   let y = 150; for (const [n, t] of muc) { if (n) y = vietGoi(g, n, 40, y, TW - 80, px, { dam: true, mau: '#0b6b62', gian: 1.3 }); y = vietGoi(g, t, 40, y, TW - 80, px, { gian: 1.25 }) + px * .5; }
-  g.fillStyle = '#e6eeec'; g.fillRect(0, TH_ - 62, TW, 62); g.textBaseline = 'middle'; g.textAlign = 'left'; chu(g, 24, true); g.fillStyle = '#a5301f'; g.fillText(chan || '', 40, TH_ - 31); g.textAlign = 'right'; g.fillStyle = '#3d5a57'; chu(g, 24); g.fillText('Bấm vào thẻ để đóng', TW - 40, TH_ - 31);
+  g.fillStyle = '#e6eeec'; g.fillRect(0, TH_ - 62, TW, 62); g.textBaseline = 'middle'; g.textAlign = 'left'; chu(g, 24, true); g.fillStyle = '#0b6b62'; g.fillText(chan || '', 40, TH_ - 31); g.textAlign = 'right'; g.fillStyle = '#3d5a57'; chu(g, 24); g.fillText('Bấm vào thẻ để đóng', TW - 40, TH_ - 31);
   g.strokeStyle = '#0b4a4f'; g.lineWidth = 8; g.strokeRect(4, 4, TW - 8, TH_ - 8); the.m.material.map.needsUpdate = true;
   camera.getWorldPosition(_c); camera.getWorldDirection(_d); _d.y = Math.max(-.35, Math.min(.2, _d.y)); the.m.position.copy(_c).addScaledVector(_d.normalize(), .8); the.m.lookAt(_c); the.m.visible = true; // thẻ hiện giữa tầm nhìn, cách mắt 0,8 m
 }
 const MUC_TT = [['congDung', 'Công dụng'], ['chiDinh', 'Chỉ định'], ['chongChiDinh', 'Chống chỉ định'], ['lieuNguoiLon', 'Liều người lớn'], ['lieuTreEm', 'Liều trẻ em'], ['cachDung', 'Cách dùng']];
 function theThuoc(i, diem) {
-  const t = TH.ds[i], tt = TT[t.ten], muc = [['Vị trí', `${t.khu} · ${t.nhom}${t.lanh ? ' · Bảo quản trong tủ lạnh' : ''}`]];
-  if (tt) { for (const [k, n] of MUC_TT) if (tt[k]) muc.push([n, tt[k]]); if (tt.nguon) muc.push(['Nguồn', tt.nguon]); } else muc.push(['Công dụng, chỉ định, chống chỉ định, liều dùng, cách dùng', 'Chưa có nội dung. Phần này chờ giảng viên soạn và duyệt.']);
-  moThe(t.ten, `${t.dang} · Hãng giả định: ${t.hang}`, muc, diem, tt ? tt.trangThai || '' : 'CHỜ DUYỆT NỘI DUNG');
+  const t = TH.ds[i], tt = TT[t.ten], khongThuoc = t.khu.startsWith('SẢN PHẨM') || (t.khu.startsWith('VẬT TƯ') && t.nhom !== 'Dịch truyền'), muc = [['Vị trí', `${t.khu} · ${t.nhom}${t.lanh ? ' · Bảo quản trong tủ lạnh' : ''}`]];
+  const co = tt && MUC_TT.some(([k]) => tt[k]);
+  if (co) { for (const [k, n] of MUC_TT) if (tt[k]) muc.push([n, tt[k]]); if (tt.baoQuan) muc.push(['Bảo quản', tt.baoQuan]); if (!tt.lieuNguoiLon && !tt.lieuTreEm) muc.push(['Liều dùng', 'Bản Dược thư tra cứu được không có mục liều dùng cho thuốc này.']); muc.push(['Nguồn', tt.nguon || 'Dược thư Quốc gia Việt Nam 2022']); }
+  else muc.push(['Thông tin thuốc', khongThuoc ? 'Sản phẩm này không phải là thuốc nên không có chuyên luận trong Dược thư Quốc gia Việt Nam.' : 'Dược thư Quốc gia Việt Nam 2022 không có chuyên luận riêng cho mục này.']);
+  moThe(t.ten, `${t.dang} · Hãng giả định: ${t.hang}`, muc, diem, co ? 'Tóm tắt theo Dược thư Quốc gia Việt Nam 2022' : '');
 }
 const baoTin = (ten, loi, diem) => moThe(ten, '', [['', loi]], diem);
 
