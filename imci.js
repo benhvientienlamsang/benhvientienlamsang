@@ -24,7 +24,7 @@ function tachDong(g, s, w) { const ra = []; let d = ''; for (const tu of String(
 function vietGoi(g, s, x, y, w, px, { dam = false, mau = '#10302f', gian = 1.28, giua = false } = {}) { chu(g, px, dam); g.fillStyle = mau; g.textAlign = giua ? 'center' : 'left'; g.textBaseline = 'top'; for (const d of tachDong(g, s, w)) { g.fillText(d, giua ? x + w / 2 : x, y); y += px * gian; } return y; }
 const caoGoi = (g, s, w, px, dam = false, gian = 1.28) => { chu(g, px, dam); return tachDong(g, s, w).length * px * gian; };
 
-gan(phong, bienTen(.8), [-1.0, 2.43, -3.485]); // biển logo DNC và tên bệnh viện trên tường sau, bên trái cửa sổ, thấy ngay khi vào phòng
+gan(phong, bienTen(.8), [-1.0, 2.43, -3.485]); gan(phong, bienTen(1.7), [-2.585, 2.05, -1.25], [0, Math.PI / 2, 0]); // biển lớn trên tường trái, thấy rõ từ chỗ đứng khám // biển logo DNC và tên bệnh viện trên tường sau, bên trái cửa sổ, thấy ngay khi vào phòng
 
 /* ---------- phòng dựng bằng Blender, trẻ và mẹ ---------- */
 const DUNG_CU = { dcDongHo: ['ho2', 'Đồng hồ đếm nhịp thở'], dcNhietKe: ['s0', 'Nhiệt kế'], dcMuac: ['dd2', 'Thước đo vòng cánh tay MUAC'], dcCoc: ['tc5', 'Cốc nước và thìa'], dcOngNghe: ['ho4', 'Ống nghe'], dcSo: ['k1', 'Sổ tiêm chủng'], dcCan: ['dd3', 'Cân trẻ nhỏ'] };
@@ -91,7 +91,7 @@ function veChon(g) {
     hop(g, x, 180, 740, 700, k ? '#fff6e0' : '#e6f3f0', k ? '#d9a521' : '#6f9b97'); vietGoi(g, ten, x + 30, 200, 680, 46, { dam: true, mau: k ? '#8a5a00' : '#0b4a4f' }); vietGoi(g, mo, x + 30, 266, 680, 30, { mau: '#3d5a57' });
     DL.ca.filter(c => c.che === che).forEach((c, i) => nut(g, x + 30, 372 + i * 98, 680, 86, `Bài ${i + 1} · ${c.tre}`, () => moCa(c.id), { px: 36, trai: true }));
   }
-  vietGoi(g, 'Chĩa tay cầm vào ô, bóp cò để chọn. Trong lúc khám có thể chĩa vào dụng cụ trên xe đẩy và cân để dùng.', 40, 912, W - 80, 30, { mau: '#3d5a57' });
+  vietGoi(g, 'Chĩa tay cầm vào ô, bóp cò để chọn. Chĩa vào bảng rồi giữ nút nắm ở cạnh tay cầm để kéo bảng tới chỗ khác.', 40, 912, W - 80, 30, { mau: '#3d5a57' });
 }
 function veGT(g) {
   const c = S.c; dau(g, tenBai(), 'Tiếp nhận'); hop(g, 40, 120, W - 80, 250, '#ffffff', '#c4d6d3'); vietGoi(g, c.tre + ', mẹ bế đến khám', 70, 142, W - 140, 44, { dam: true, mau: '#0b4a4f' }); vietGoi(g, 'Mẹ nói:', 70, 212, 200, 34, { dam: true }); vietGoi(g, '“' + c.loi + '”', 70, 258, W - 140, 38);
@@ -315,11 +315,16 @@ function giuTrong(p) {
 function di(ax, ay, dt) { camera.getWorldPosition(_p); camera.getWorldDirection(_f); _f.y = 0; if (_f.lengthSq() < 1e-6) return; _f.normalize(); const v = 1.3 * dt, x0 = _p.x, z0 = _p.z; _p.x += (-_f.x * ay - _f.z * ax) * v; _p.z += (-_f.z * ay + _f.x * ax) * v; giuTrong(_p); rig.position.x += _p.x - x0; rig.position.z += _p.z - z0; }
 function xoay(a) { camera.getWorldPosition(_p); const dx = rig.position.x - _p.x, dz = rig.position.z - _p.z, c = Math.cos(a), s = Math.sin(a); rig.position.x = _p.x + dx * c + dz * s; rig.position.z = _p.z - dx * s + dz * c; rig.rotation.y += a; }
 const PHIM = new Set(); addEventListener('keydown', e => PHIM.add(e.code)); addEventListener('keyup', e => PHIM.delete(e.code)); addEventListener('blur', () => PHIM.clear());
+let KEO = null; // bảng đang được nắm kéo
+function datBang(o, p) { o.position.set(Math.min(2.45, Math.max(-2.45, p.x)), Math.min(2.5, Math.max(.7, p.y)), Math.min(1.7, Math.max(-3.35, p.z))); camera.getWorldPosition(_p); o.lookAt(_p); }
+addEventListener('keydown', e => { if (e.code !== 'KeyB' && e.code !== 'KeyK') return; const o = e.code === 'KeyB' ? B.m : kinh; camera.getWorldPosition(_p); camera.getWorldDirection(_f); datBang(o, _n.copy(_p).addScaledVector(_f, 1.15)); }); // máy tính: B gọi bảng, K gọi khung phóng to ra trước mặt
 function docTay(dt) { let chi = -1, vung = null, veo = null, veoD = null, chiK = -1; nutRa.capNhat(DK.map(d => ({ src: d.c.userData.src, tro: d.c })));
   for (const d of DK) { const src = d.c.userData.src, gp = src?.gamepad; d.c.visible = !!src; d.cham.visible = false; if (!gp) { d.truoc = false; continue; } const b = src.handedness === 'left' ? 'L' : 'R', v = (gp.buttons[0]?.value || 0) > .5;
     _m.identity().extractRotation(d.c.matrixWorld); ray.ray.origin.setFromMatrixPosition(d.c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(_m); const k = tim(); d.que.scale.z = k ? k.xa : 2.5; if (k) { d.cham.visible = true; d.cham.position.copy(k.diem); if (k.nut >= 0) chi = k.nut; if (k.nutK != null) chiK = k.nutK; if (k.vung || k.vt) vung = k.vung || k.vt; if (k.veo && !veo) { veo = k.veo; veoD = d; } }
-    if (v && !d.truoc && !nutRa.nuot[b] && k && k.co) { gp.hapticActuators?.[0]?.pulse?.(.5, 30); k.vt ? nhanTre(k, d) : bam(k); } if (!v && d.truoc && (CX?.d === d || (VEO.gd === 'giu' && VEO.d === d))) nhaTre(); d.truoc = v; const cx = gp.axes[2] || 0, cy = gp.axes[3] || 0;
-    if (b === 'L') { if (Math.hypot(cx, cy) > .2) di(cx, cy, dt); } else { if (Math.abs(cx) > .7 && !d.daXoay) { xoay(-Math.sign(cx) * Math.PI / 6); d.daXoay = true; } else if (Math.abs(cx) < .3) d.daXoay = false; if (Math.abs(cy) > .6 && Math.abs(cx) < .4) rig.position.y = Math.min(.35, Math.max(-.45, rig.position.y - cy * .004)); } }
+    if (v && !d.truoc && !nutRa.nuot[b] && k && k.co) { gp.hapticActuators?.[0]?.pulse?.(.5, 30); k.vt ? nhanTre(k, d) : bam(k); } if (!v && d.truoc && (CX?.d === d || (VEO.gd === 'giu' && VEO.d === d))) nhaTre(); d.truoc = v; const cx = gp.axes[2] || 0, cy = gp.axes[3] || 0, nam = (gp.buttons[1]?.value || 0) > .5;
+    if (nam && !d.namTruoc && !KEO) { const h = ray.intersectObjects(kinh.visible ? [B.m, ...kinh.children] : [B.m], false)[0]; if (h) { const o = h.object === B.m ? B.m : kinh; KEO = { d, o, xa: h.distance, lech: o.position.clone().sub(h.point) }; gp.hapticActuators?.[0]?.pulse?.(.4, 30); } } if (!nam && KEO?.d === d) KEO = null; d.namTruoc = nam;
+    if (KEO?.d === d) { KEO.xa = Math.min(3.5, Math.max(.45, KEO.xa - cy * dt * 1.2)); datBang(KEO.o, _n.copy(ray.ray.origin).addScaledVector(ray.ray.direction, KEO.xa).add(KEO.lech)); } // đang kéo: cần gạt lên xuống để đưa bảng ra xa, lại gần
+    else if (b === 'L') { if (Math.hypot(cx, cy) > .2) di(cx, cy, dt); } else { if (Math.abs(cx) > .7 && !d.daXoay) { xoay(-Math.sign(cx) * Math.PI / 6); d.daXoay = true; } else if (Math.abs(cx) < .3) d.daXoay = false; if (Math.abs(cy) > .6 && Math.abs(cx) < .4) rig.position.y = Math.min(.35, Math.max(-.45, rig.position.y - cy * .004)); } }
   hienNhan(vung); xemVeo(veo, veoD); if (chiK !== nutKChi) { nutKChi = chiK; veBarK(); } if (chi !== chiVao) { chiVao = chi; ve(); } }
 let keo = null, daKeo = false; const nhin = [-.06, -.25], chuot = new THREE.Vector2();
 const tiaChuot = e => { chuot.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(chuot, camera); return tim(); };

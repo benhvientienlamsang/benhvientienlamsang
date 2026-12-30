@@ -372,3 +372,4 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Chưa thể hiện được bằng hình: mắt trũng, phỏng nước tay chân miệng, ban sởi, chấm xuất huyết, vết lõm khi phù, lòng bàn tay mở ngửa; các dấu hiệu này vẫn báo bằng chữ sau khi khám đúng vùng. Trẻ vẫn nằm đầu cao trên giường cá voi, chưa nằm thẳng như tài liệu yêu cầu khi véo da.
 - 31/12/2026: bỏ chữ "nên làm" cạnh các việc khám; khung phóng to có hàng nút Gần, Xa, Xoay trái, Xoay phải, Lên, Xuống, Đặt lại. Thử bằng lệnh trên máy tính, chưa thử trong kính.
 - 31/12/2026: biển logo DNC và "Bệnh viện Tiền Lâm Sàng" gắn ngay trên bảng thao tác và trên tường sau phía trên cửa sổ (biển cũ bị bảng che).
+- 31/12/2026: thêm biển logo lớn trên tường trái; bảng thao tác và khung phóng to dời được bằng nút nắm của tay cầm (máy tính: phím B, K). Phần nắm kéo trong kính chưa thử được trên máy tính.
