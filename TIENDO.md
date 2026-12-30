@@ -337,3 +337,4 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - [DUYỆT] Số mg trong 1 giọt: Dược thư chỉ nêu theo giọt ở Vitamin D3; các thuốc khác chưa ghi, chờ thầy quyết có quy đổi theo quy ước 1 ml khoảng 20 giọt hay không.
 - Thẻ thu chữ xuống 17 đến 18 px ở 31 thuốc để đủ chỗ; cần xem trong kính có đọc được không. Đã thử trên máy tính, chưa đẩy lên GitHub.
 - Theo góp ý của thầy: chỉ thuốc uống dạng nhỏ giọt mới ghi theo giọt. Vitamin D3 in trên hộp 200 IU/giọt (Dược thư nêu); Simethicon ghi Dược thư không nêu lượng trong 1 giọt. Bỏ ý định quy đổi 20 giọt/ml cho mọi chế phẩm nước.
+- Theo yêu cầu của thầy: thay hộp chung "Siro ho thảo dược" bằng ba hộp Siro cao lá thường xuân, Siro bổ phế chỉ khái lộ, Viên ngậm ho thảo dược (nhóm Thuốc từ dược liệu). Tấm nhãn 142 trên 143 ô. Ba loại này không có chuyên luận Dược thư, thẻ không có chỉ định và liều.
