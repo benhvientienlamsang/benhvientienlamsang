@@ -301,3 +301,11 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Khâu: bỏ nút A (quấn nhanh), nút X (cắt) và cách quấn tay. Một vòng nút phải đủ: nhíp giữ đầu dài, kìm đi trọn vòng, kẹp đuôi, lùi cho đuôi chui qua (17 mm), kéo hai phía đối nhau. Nhả giữa chừng thì tuột.
 - Cắt chỉ chỉ bằng kéo, từng đầu một, kéo mở ngậm theo cò, ngón cái và áp út theo vòng kéo. Khâu vắt: mũi đầu chỉ cắt đuôi ngắn.
 - Bài máy làm mẫu viết lại theo đúng các động tác này; bốn bài mẫu đều đủ ba vòng, đổi chiều. CHƯA thử trong kính.
+
+## 30/12/2026 (đêm): phân khu Nhà thuốc, Toa 1
+- Tệp mới: `VRnhathuoc.html`, `nhaThuoc.js`, `ca/toaNhi.json` (chép nguyên văn tệp thầy gửi, không sửa), `mohinh/nhaThuoc.glb` (dựng bằng Blender, mã `blender/ma/dungNhaThuoc.py` ngoài repo), `audio/nhathuoc.*` (giọng người nhà, Piper, tạo bằng `congcu/giongThuoc.py`), `img/bai/nhaThuoc.webp`. Trang chọn bài có thêm nhóm "Nhà thuốc", thẻ "Khoa Nhi". Các tệp đã vào `taiVe.json` để chạy khi mất kết nối. Không gọi AI khi chạy.
+- Luồng 7 bước: hỏi thêm người nhà; chấm từng dòng toa (Đúng, Sai, Cần làm rõ, lý do, mức nguy hiểm); chọn xử trí; dược sĩ kiểm toa còn sót lỗi; hiện toa đã sửa (Toa 7 chọn hoãn kháng sinh thì dùng phuongAnHai); lấy thuốc trên kệ xuống khay; xếp ý dặn dò; nộp bài, chấm theo chamDiem.
+- Đúng quyTacHienThi: chẩn đoán, mức nguy hiểm, loại lỗi, đáp án, nguồn chỉ hiện sau khi nộp; lý do, xử trí, câu hỏi, kệ thuốc, ý dặn dò xáo mỗi lần mở; có bước kiểm lỗi còn sót trước phần dược sĩ.
+- Mới mở Toa 1. Toa 2 đến 10 hiện "sắp có", chờ thầy thử Toa 1 trên Quest 3S.
+- [DUYỆT] cách chia điểm trong từng mục (tệp chỉ cho điểm tối đa): hỏi thêm tính theo số câu có thongTinQuyetDinh đã hỏi; phân loại chia đều theo dòng, dòng lỗi chọn sai mức nguy hiểm được nửa điểm dòng đó; lý giải chia đều theo dòng; lấy thuốc = (số hộp đúng trừ số hộp sai) trên số hộp phải lấy; hướng dẫn: tệp không có ý nhiễu nên trộn huongDan với khamNgayKhi cho sinh viên xếp nhóm, tính theo số ý xếp đúng. Không đặt ngưỡng đạt nào khác ngoài "bỏ sót lỗi mức đỏ thì không đạt"; lỗi đỏ được dược sĩ chặn lại ở bước kiểm toa thì không tính là bỏ sót.
+- Đã chạy thử trên máy tính: lượt làm đúng 100/100; lượt bỏ sót ibuprofen 49,3 điểm, KHÔNG ĐẠT. CHƯA thử trong kính.

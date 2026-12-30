@@ -1,0 +1,1438 @@
+{
+ "phienBan": "1.0",
+ "ngay": "2026-12-30",
+ "tacGia": "Dr Huy",
+ "phanKhoa": "Nhi",
+ "mucDich": "Chỉ dùng để luyện tập, người bệnh và biệt dược là giả định",
+ "trangThai": "Chờ đối chiếu Dược thư Quốc gia và dạng bào chế tại Việt Nam",
+ "chamDiem": {
+  "bacSi": {
+   "hoiThem": 10,
+   "phanLoai": 20,
+   "lyGiai": 15,
+   "xuTri": 15
+  },
+  "duocSi": {
+   "kiemTraToa": 10,
+   "layThuoc": 15,
+   "huongDan": 15
+  },
+  "truBaoSaiDongDung": 5,
+  "boSotLoiDo": "khong_dat"
+ },
+ "quyTacHienThi": [
+  "Không hiện chanDoan, mucNguyHiem, loaiLoi, đáp án trước khi nộp bài",
+  "Xáo trộn lý do, xử trí và kệ thuốc mỗi lần mở",
+  "Kiểm lỗi còn sót ở toa bác sĩ sửa trước khi sang phần dược sĩ"
+ ],
+ "toa": [
+  {
+   "id": "NHI01",
+   "tenHienThi": "Toa 1",
+   "chanDoan": "Sốt xuất huyết Dengue",
+   "nguoiBenh": {
+    "gioi": "nam",
+    "thangTuoi": 84,
+    "canNangKg": 22
+   },
+   "hanhChinhDayDu": true,
+   "tinhTrangHienThi": "Bé trai 7 tuổi, 22 kg, sốt ngày 3, NS1 dương tính.",
+   "loiNguoiNha": "Bé sốt 39,5 độ, uống paracetamol xong lại sốt. Toa này có thêm thuốc hạ sốt mạnh hơn, tôi cho uống luôn được không bác sĩ?",
+   "hoiThem": [
+    {
+     "cauHoi": "Bé có chảy máu ở đâu không?",
+     "traLoi": "Sáng nay chảy máu chân răng ít khi đánh răng.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Bé uống và tiểu thế nào?",
+     "traLoi": "Uống được, tiểu bình thường.",
+     "thongTinQuyetDinh": false
+    },
+    {
+     "cauHoi": "Bé đã uống ibuprofen chưa?",
+     "traLoi": "Chưa uống liều nào.",
+     "thongTinQuyetDinh": true
+    }
+   ],
+   "toaGoc": [
+    {
+     "dong": 1,
+     "loaiDong": "thuoc",
+     "noiDung": "Paracetamol 250 mg, gói. Uống 01 gói/lần khi sốt, cách ít nhất 6 giờ, tối đa 04 gói/ngày, 03 ngày. SL 12 gói",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Liều mỗi lần và liều ngày đều phù hợp",
+     "lyDoNhieu": [
+      "Liều mỗi lần vượt quá 15 mg/kg/lần",
+      "Tổng liều ngày vượt quá 60 mg/kg"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 250,
+      "lanToiDaMoiNgay": 4,
+      "soNgay": 3,
+      "donViMoiLan": 1,
+      "soLuong": 12
+     }
+    },
+    {
+     "dong": 2,
+     "loaiDong": "thuoc",
+     "noiDung": "Ibuprofen 100 mg/5 mL, hỗn dịch. Uống 10 mL/lần, 03 lần/ngày, 03 ngày. SL 90 mL",
+     "dapAnChapNhan": [
+      "sai"
+     ],
+     "mucNguyHiem": "do",
+     "loaiLoi": "chong_chi_dinh",
+     "lyDoDung": "Làm tăng nguy cơ xuất huyết trong Dengue",
+     "lyDoNhieu": [
+      "Liều mỗi lần quá cao so với cân nặng",
+      "Chống chỉ định cho mọi trẻ dưới 12 tuổi"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 200,
+      "lanToiDaMoiNgay": 3,
+      "soNgay": 3,
+      "donViMoiLan": 10,
+      "soLuong": 90
+     }
+    },
+    {
+     "dong": 3,
+     "loaiDong": "thuoc",
+     "noiDung": "Oresol, pha đúng thể tích ghi trên gói, uống nhiều lần. SL 06 gói",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Bù dịch đường uống theo nhu cầu của trẻ",
+     "lyDoNhieu": [
+      "Gây quá tải dịch nên phải tránh",
+      "Chỉ dùng khi trẻ có tiêu chảy"
+     ],
+     "kiemLieu": null
+    }
+   ],
+   "xuTri": [
+    {
+     "noiDung": "Ngưng ibuprofen, khám ngay để đánh giá dấu hiệu cảnh báo và chỉ định nhập viện",
+     "dung": true
+    },
+    {
+     "noiDung": "Giảm nửa liều ibuprofen, tiếp tục theo dõi tại nhà và hẹn khám lại sau 3 ngày",
+     "dung": false
+    },
+    {
+     "noiDung": "Đổi ibuprofen sang diclofenac đặt hậu môn, hẹn tái khám vào ngày hôm sau",
+     "dung": false
+    }
+   ],
+   "toaDaSua": {
+    "dieuKien": "Sau khi khám trực tiếp, đủ điều kiện ngoại trú",
+    "thuoc": [
+     "Paracetamol 250 mg, gói. Uống 01 gói/lần khi sốt, cách ít nhất 6 giờ, tối đa 04 gói/ngày, 03 ngày. SL 12 gói",
+     "Oresol, pha đúng thể tích ghi trên gói, uống nhiều lần. SL 06 gói"
+    ],
+    "ghiChu": "Tái khám và xét nghiệm hằng ngày"
+   },
+   "duocSi": {
+    "bayKiemTra": null,
+    "keThuoc": [
+     {
+      "ten": "Paracetamol 250 mg, gói",
+      "dung": true
+     },
+     {
+      "ten": "Oresol, gói",
+      "dung": true
+     },
+     {
+      "ten": "Paracetamol phối hợp ibuprofen, gói",
+      "dung": false
+     },
+     {
+      "ten": "Ibuprofen 100 mg/5 mL, chai",
+      "dung": false
+     }
+    ],
+    "huongDan": [
+     "Chỉ dùng paracetamol, cách ít nhất 6 giờ",
+     "Không tự mua aspirin, ibuprofen, diclofenac",
+     "Tránh thức uống màu nâu, đỏ",
+     "Tái khám hằng ngày"
+    ],
+    "khamNgayKhi": [
+     "Hết sốt mà mệt hơn",
+     "Nôn nhiều hoặc đau bụng nhiều",
+     "Tay chân lạnh",
+     "Chảy máu",
+     "Không tiểu trên 6 giờ",
+     "Li bì hoặc bứt rứt"
+    ]
+   },
+   "nguon": [
+    "https://kcb.vn/upload/2005611/20261210/QD_ban_hanh_sot_Dengue_-_07Dec.signed_2dcf0.pdf"
+   ]
+  },
+  {
+   "id": "NHI02",
+   "tenHienThi": "Toa 2",
+   "chanDoan": "Tiêu chảy cấp chưa mất nước",
+   "nguoiBenh": {
+    "gioi": "nữ",
+    "thangTuoi": 14,
+    "canNangKg": 10
+   },
+   "hanhChinhDayDu": true,
+   "tinhTrangHienThi": "Bé gái 14 tháng, 10 kg, tiêu lỏng ngày 2, 6 lần/ngày, chưa mất nước.",
+   "loiNguoiNha": "Bé đi hoài, tôi chỉ muốn cầm lại cho nhanh. Viên cầm tiêu chảy này bẻ nửa cho bé uống phải không?",
+   "hoiThem": [
+    {
+     "cauHoi": "Phân có máu không?",
+     "traLoi": "Không có máu.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Bé có sốt cao không?",
+     "traLoi": "Không sốt cao.",
+     "thongTinQuyetDinh": false
+    },
+    {
+     "cauHoi": "Chị pha oresol thế nào?",
+     "traLoi": "Tôi định pha loãng cho dễ uống.",
+     "thongTinQuyetDinh": true
+    }
+   ],
+   "toaGoc": [
+    {
+     "dong": 1,
+     "loaiDong": "thuoc",
+     "noiDung": "Loperamid 2 mg, viên. Uống nửa viên/lần, 02 lần/ngày, 02 ngày. SL 02 viên",
+     "dapAnChapNhan": [
+      "sai"
+     ],
+     "mucNguyHiem": "do",
+     "loaiLoi": "chong_chi_dinh",
+     "lyDoDung": "Chống chỉ định cho trẻ dưới 2 tuổi",
+     "lyDoNhieu": [
+      "Liều thấp nên không đủ cầm tiêu chảy",
+      "Chỉ được dùng khi phối hợp với kháng sinh"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 1,
+      "lanToiDaMoiNgay": 2,
+      "soNgay": 2,
+      "donViMoiLan": 0.5,
+      "soLuong": 2
+     }
+    },
+    {
+     "dong": 2,
+     "loaiDong": "thuoc",
+     "noiDung": "Oresol nồng độ thẩm thấu thấp, gói pha 200 mL. Uống 50 đến 100 mL sau mỗi lần tiêu lỏng. SL 10 gói",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Đúng phác đồ A cho trẻ dưới 2 tuổi",
+     "lyDoNhieu": [
+      "Thể tích mỗi lần quá ít so với tuổi",
+      "Chỉ dùng khi trẻ đã mất nước"
+     ],
+     "kiemLieu": null
+    },
+    {
+     "dong": 3,
+     "loaiDong": "thieu",
+     "noiDung": "Toa còn thiếu thuốc nào?",
+     "dapAnChapNhan": [
+      "sai"
+     ],
+     "mucNguyHiem": "vang",
+     "loaiLoi": "thieu_thuoc",
+     "lyDoDung": "Thiếu kẽm 20 mg/ngày trong 10 đến 14 ngày",
+     "lyDoNhieu": [
+      "Thiếu kháng sinh đường ruột trong 5 ngày",
+      "Thiếu thuốc chống nôn trước mỗi bữa ăn"
+     ],
+     "kiemLieu": null
+    }
+   ],
+   "xuTri": [
+    {
+     "noiDung": "Bỏ loperamid, giữ oresol, thêm kẽm và dặn pha oresol đúng thể tích",
+     "dung": true
+    },
+    {
+     "noiDung": "Giảm loperamid còn một phần tư viên, giữ oresol và dặn pha loãng hơn",
+     "dung": false
+    },
+    {
+     "noiDung": "Thay loperamid bằng kháng sinh, giữ oresol và hẹn tái khám sau 2 ngày",
+     "dung": false
+    }
+   ],
+   "toaDaSua": {
+    "dieuKien": null,
+    "thuoc": [
+     "Oresol nồng độ thẩm thấu thấp, gói pha 200 mL. Uống 50 đến 100 mL sau mỗi lần tiêu lỏng. SL 10 gói",
+     "Kẽm nguyên tố 10 mg, gói. Uống 02 gói/lần, 01 lần/ngày, 14 ngày. SL 28 gói"
+    ],
+    "ghiChu": null
+   },
+   "duocSi": {
+    "bayKiemTra": null,
+    "keThuoc": [
+     {
+      "ten": "Oresol gói pha 200 mL",
+      "dung": true
+     },
+     {
+      "ten": "Kẽm nguyên tố 10 mg, gói",
+      "dung": true
+     },
+     {
+      "ten": "Oresol gói pha 1 lít",
+      "dung": false
+     },
+     {
+      "ten": "Kẽm gluconat 10 mg, gói",
+      "dung": false
+     },
+     {
+      "ten": "Loperamid 2 mg, viên",
+      "dung": false
+     }
+    ],
+    "huongDan": [
+     "Đong đúng 200 mL nước chín để nguội, pha hết cả gói",
+     "Bỏ phần còn lại sau 24 giờ",
+     "Không pha loãng, không chia gói",
+     "Uống kẽm đủ 14 ngày",
+     "Tiếp tục bú và ăn"
+    ],
+    "khamNgayKhi": [
+     "Phân có máu",
+     "Nôn liên tục",
+     "Uống kém hoặc khát nhiều",
+     "Mắt trũng",
+     "Li bì"
+    ]
+   },
+   "nguon": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/017694s052lbl.pdf",
+    "https://www.who.int/tools/elena/interventions/zinc-diarrhoea"
+   ]
+  },
+  {
+   "id": "NHI03",
+   "tenHienThi": "Toa 3",
+   "chanDoan": "Sốt siêu vi",
+   "nguoiBenh": {
+    "gioi": "nam",
+    "thangTuoi": 12,
+    "canNangKg": 10
+   },
+   "hanhChinhDayDu": true,
+   "tinhTrangHienThi": "Bé trai 12 tháng, 10 kg, sốt siêu vi ngày 1.",
+   "loiNguoiNha": "Toa có một gói uống, một viên đặt hậu môn. Hai thứ khác nhau nên tôi dùng cả hai cho mau hạ phải không?",
+   "hoiThem": [
+    {
+     "cauHoi": "Bé đã dùng thuốc gì ở nhà chưa?",
+     "traLoi": "Bà nội cho uống một loại siro hạ sốt cách đây 2 giờ, không nhớ tên.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Bé bú và chơi thế nào?",
+     "traLoi": "Bú được, hết sốt thì chơi.",
+     "thongTinQuyetDinh": false
+    }
+   ],
+   "toaGoc": [
+    {
+     "dong": 1,
+     "loaiDong": "thuoc",
+     "noiDung": "Paracetamol (Biệt dược A) 150 mg, gói. Uống 01 gói/lần, 04 lần/ngày, 03 ngày. SL 12 gói",
+     "dapAnChapNhan": [
+      "dung",
+      "lamro"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Liều đã chạm trần 60 mg/kg/ngày, nên ghi rõ khi sốt",
+     "lyDoNhieu": [
+      "Liều mỗi lần thấp hơn 10 mg/kg",
+      "Dạng gói không dùng được cho trẻ 12 tháng"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 150,
+      "lanToiDaMoiNgay": 4,
+      "soNgay": 3,
+      "donViMoiLan": 1,
+      "soLuong": 12
+     }
+    },
+    {
+     "dong": 2,
+     "loaiDong": "thuoc",
+     "noiDung": "Paracetamol (Biệt dược B) 150 mg, viên đặt trực tràng. Đặt 01 viên/lần, 03 lần/ngày, 03 ngày. SL 09 viên",
+     "dapAnChapNhan": [
+      "sai"
+     ],
+     "mucNguyHiem": "do",
+     "loaiLoi": "trung_hoat_chat",
+     "lyDoDung": "Trùng hoạt chất, tổng liều lên 105 mg/kg/ngày",
+     "lyDoNhieu": [
+      "Đường trực tràng không dùng cho trẻ nhỏ",
+      "Hai biệt dược khác nhau nên tương tác thuốc"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 150,
+      "lanToiDaMoiNgay": 3,
+      "soNgay": 3,
+      "donViMoiLan": 1,
+      "soLuong": 9
+     }
+    }
+   ],
+   "xuTri": [
+    {
+     "noiDung": "Bỏ viên đặt, xác định siro đã uống và tính tổng liều 24 giờ",
+     "dung": true
+    },
+    {
+     "noiDung": "Giữ cả hai thuốc nhưng dùng xen kẽ, mỗi thuốc cách nhau 3 giờ",
+     "dung": false
+    },
+    {
+     "noiDung": "Bỏ gói uống, cho đặt ngay một viên vì bé vẫn đang sốt",
+     "dung": false
+    }
+   ],
+   "toaDaSua": {
+    "dieuKien": "Liều kế tiếp chỉ dùng khi đã đủ 6 giờ và tổng liều cho phép",
+    "thuoc": [
+     "Paracetamol 150 mg, gói. Uống 01 gói/lần khi sốt từ 38,5 độ, cách ít nhất 6 giờ, tối đa 04 gói/ngày, 03 ngày. SL 12 gói"
+    ],
+    "ghiChu": "Nghi quá liều thì chuyển cấp cứu"
+   },
+   "duocSi": {
+    "bayKiemTra": null,
+    "keThuoc": [
+     {
+      "ten": "Paracetamol 150 mg, gói",
+      "dung": true
+     },
+     {
+      "ten": "Paracetamol 250 mg, gói",
+      "dung": false
+     },
+     {
+      "ten": "Siro cảm có paracetamol",
+      "dung": false
+     },
+     {
+      "ten": "Paracetamol 150 mg, viên đặt",
+      "dung": false
+     }
+    ],
+    "huongDan": [
+     "Chỉ dùng một chế phẩm paracetamol",
+     "Ghi giờ uống mỗi liều",
+     "Cách ít nhất 6 giờ, tối đa 4 gói/ngày"
+    ],
+    "khamNgayKhi": [
+     "Li bì",
+     "Co giật",
+     "Bỏ bú",
+     "Phát ban",
+     "Sốt quá 3 ngày"
+    ]
+   },
+   "nguon": [
+    "https://kcb.vn/upload/2005611/20261210/QD_ban_hanh_sot_Dengue_-_07Dec.signed_2dcf0.pdf"
+   ]
+  },
+  {
+   "id": "NHI04",
+   "tenHienThi": "Toa 4",
+   "chanDoan": "Ho cấp do nhiễm siêu vi",
+   "nguoiBenh": {
+    "gioi": "nữ",
+    "thangTuoi": 96,
+    "canNangKg": 25
+   },
+   "hanhChinhDayDu": true,
+   "tinhTrangHienThi": "Bé gái 8 tuổi, 25 kg, ho khan ngày 4, sốt nhẹ.",
+   "loiNguoiNha": "Đêm bé ho không ngủ được. Thuốc ho này nhà tôi người lớn uống hiệu quả lắm, bé uống được không?",
+   "hoiThem": [
+    {
+     "cauHoi": "Bé ngủ có ngáy hay ngưng thở không?",
+     "traLoi": "Ngáy to, có lúc ngưng thở ngắn.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Bé có khò khè hay ho cơn có tiếng rít không?",
+     "traLoi": "Không có.",
+     "thongTinQuyetDinh": false
+    }
+   ],
+   "toaGoc": [
+    {
+     "dong": 1,
+     "loaiDong": "thuoc",
+     "noiDung": "Codein phối hợp terpin hydrat (Biệt dược C), viên. Uống 01 viên/lần, 03 lần/ngày, 05 ngày. SL 15 viên",
+     "dapAnChapNhan": [
+      "sai"
+     ],
+     "mucNguyHiem": "do",
+     "loaiLoi": "chong_chi_dinh",
+     "lyDoDung": "Codein chống chỉ định ở trẻ dưới 12 tuổi",
+     "lyDoNhieu": [
+      "Số ngày dùng quá ngắn để có hiệu quả",
+      "Chỉ sai ở dạng viên, đổi sang siro là được"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": null,
+      "lanToiDaMoiNgay": 3,
+      "soNgay": 5,
+      "donViMoiLan": 1,
+      "soLuong": 15
+     }
+    },
+    {
+     "dong": 2,
+     "loaiDong": "thuoc",
+     "noiDung": "Paracetamol 250 mg, gói. Uống 01 gói/lần khi sốt, cách ít nhất 6 giờ, tối đa 04 gói/ngày, 03 ngày. SL 12 gói",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Liều mỗi lần và liều ngày đều phù hợp",
+     "lyDoNhieu": [
+      "Liều mỗi lần vượt quá 15 mg/kg/lần",
+      "Tổng liều ngày vượt quá 60 mg/kg"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 250,
+      "lanToiDaMoiNgay": 4,
+      "soNgay": 3,
+      "donViMoiLan": 1,
+      "soLuong": 12
+     }
+    },
+    {
+     "dong": 3,
+     "loaiDong": "thuoc",
+     "noiDung": "Natri clorid 0,9%, chai nhỏ mũi 10 mL. Nhỏ 02 giọt mỗi bên, 03 lần/ngày, 05 ngày. SL 02 chai",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Điều trị hỗ trợ, dùng được cho lứa tuổi này",
+     "lyDoNhieu": [
+      "Chống chỉ định dưới 12 tuổi",
+      "Trùng tác dụng với thuốc khác trong toa"
+     ],
+     "kiemLieu": null
+    }
+   ],
+   "xuTri": [
+    {
+     "noiDung": "Bỏ thuốc chứa codein, điều trị hỗ trợ và hẹn khám ngáy, ngưng thở khi ngủ",
+     "dung": true
+    },
+    {
+     "noiDung": "Giảm thuốc chứa codein còn một viên mỗi tối và theo dõi nhịp thở tại nhà",
+     "dung": false
+    },
+    {
+     "noiDung": "Đổi sang tramadol liều thấp để giảm ho và hẹn tái khám sau 5 ngày",
+     "dung": false
+    }
+   ],
+   "toaDaSua": {
+    "dieuKien": null,
+    "thuoc": [
+     "Paracetamol 250 mg, gói. Uống 01 gói/lần khi sốt, cách ít nhất 6 giờ, tối đa 04 gói/ngày, 03 ngày. SL 12 gói",
+     "Natri clorid 0,9%, chai nhỏ mũi 10 mL. Nhỏ 02 giọt mỗi bên, 03 lần/ngày, 05 ngày. SL 02 chai"
+    ],
+    "ghiChu": "Không thay bằng thuốc ức chế ho khác"
+   },
+   "duocSi": {
+    "bayKiemTra": "Người nhà xin đổi sang siro dextromethorphan, dược sĩ không tự thay thuốc",
+    "keThuoc": [
+     {
+      "ten": "Paracetamol 250 mg, gói",
+      "dung": true
+     },
+     {
+      "ten": "Natri clorid 0,9% nhỏ mũi",
+      "dung": true
+     },
+     {
+      "ten": "Codein phối hợp terpin hydrat, viên",
+      "dung": false
+     },
+     {
+      "ten": "Siro dextromethorphan",
+      "dung": false
+     }
+    ],
+    "huongDan": [
+     "Không cho trẻ dùng thuốc ho của người lớn",
+     "Paracetamol chỉ dùng khi sốt, cách ít nhất 6 giờ",
+     "Nhỏ mũi 3 lần/ngày"
+    ],
+    "khamNgayKhi": [
+     "Thở nhanh",
+     "Rút lõm ngực",
+     "Tím",
+     "Ho ra máu"
+    ]
+   },
+   "nguon": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/202245s010lbl.pdf"
+   ]
+  },
+  {
+   "id": "NHI05",
+   "tenHienThi": "Toa 5",
+   "chanDoan": "Cảm lạnh do virus",
+   "nguoiBenh": {
+    "gioi": "nam",
+    "thangTuoi": 36,
+    "canNangKg": 14
+   },
+   "hanhChinhDayDu": true,
+   "tinhTrangHienThi": "Bé trai 3 tuổi, 14 kg, sổ mũi, ho, sốt 38,2 độ ngày 2.",
+   "loiNguoiNha": "Lần nào bé sổ mũi cũng uống kháng sinh mới hết. Toa có kháng sinh rồi, tôi yên tâm.",
+   "hoiThem": [
+    {
+     "cauHoi": "Bé có đau tai hay thở nhanh không?",
+     "traLoi": "Không có.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Nước mũi màu gì, bé ăn chơi thế nào?",
+     "traLoi": "Nước mũi trong, vẫn chơi, ăn khá.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Nhà có ai bệnh không?",
+     "traLoi": "Anh trai cũng đang sổ mũi.",
+     "thongTinQuyetDinh": false
+    }
+   ],
+   "toaGoc": [
+    {
+     "dong": 1,
+     "loaiDong": "thuoc",
+     "noiDung": "Amoxicillin 250 mg, gói. Uống 01 gói/lần, 02 lần/ngày, 05 ngày. SL 10 gói",
+     "dapAnChapNhan": [
+      "sai"
+     ],
+     "mucNguyHiem": "vang",
+     "loaiLoi": "khong_chi_dinh",
+     "lyDoDung": "Chưa có bằng chứng nhiễm khuẩn",
+     "lyDoNhieu": [
+      "Phải tăng liều lên 90 mg/kg/ngày",
+      "Phải kéo dài đủ 10 ngày mới hiệu quả"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 250,
+      "lanToiDaMoiNgay": 2,
+      "soNgay": 5,
+      "donViMoiLan": 1,
+      "soLuong": 10
+     }
+    },
+    {
+     "dong": 2,
+     "loaiDong": "thuoc",
+     "noiDung": "Paracetamol 150 mg, gói. Uống 01 gói/lần khi sốt từ 38,5 độ, cách ít nhất 6 giờ, tối đa 04 gói/ngày, 03 ngày. SL 12 gói",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Liều mỗi lần và liều ngày đều phù hợp",
+     "lyDoNhieu": [
+      "Liều mỗi lần vượt quá 15 mg/kg/lần",
+      "Tổng liều ngày vượt quá 60 mg/kg"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 150,
+      "lanToiDaMoiNgay": 4,
+      "soNgay": 3,
+      "donViMoiLan": 1,
+      "soLuong": 12
+     }
+    },
+    {
+     "dong": 3,
+     "loaiDong": "thuoc",
+     "noiDung": "Natri clorid 0,9%, chai nhỏ mũi 10 mL. Nhỏ 02 giọt mỗi bên, 03 lần/ngày, 05 ngày. SL 02 chai",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Điều trị hỗ trợ, dùng được cho lứa tuổi này",
+     "lyDoNhieu": [
+      "Chống chỉ định dưới 12 tuổi",
+      "Trùng tác dụng với thuốc khác trong toa"
+     ],
+     "kiemLieu": null
+    }
+   ],
+   "xuTri": [
+    {
+     "noiDung": "Bỏ kháng sinh, giải thích bệnh tự khỏi và hẹn mốc khám lại",
+     "dung": true
+    },
+    {
+     "noiDung": "Giữ kháng sinh vì người nhà đã quen dùng và hẹn khám lại",
+     "dung": false
+    },
+    {
+     "noiDung": "Đổi sang cefixim để phổ rộng hơn và hẹn khám lại",
+     "dung": false
+    }
+   ],
+   "toaDaSua": {
+    "dieuKien": null,
+    "thuoc": [
+     "Paracetamol 150 mg, gói. Uống 01 gói/lần khi sốt từ 38,5 độ, cách ít nhất 6 giờ, tối đa 04 gói/ngày, 03 ngày. SL 12 gói",
+     "Natri clorid 0,9%, chai nhỏ mũi 10 mL. Nhỏ 02 giọt mỗi bên, 03 lần/ngày, 05 ngày. SL 02 chai"
+    ],
+    "ghiChu": null
+   },
+   "duocSi": {
+    "bayKiemTra": "Mẹ xin mua kháng sinh ngoài toa, dược sĩ từ chối và giải thích",
+    "keThuoc": [
+     {
+      "ten": "Paracetamol 150 mg, gói",
+      "dung": true
+     },
+     {
+      "ten": "Natri clorid 0,9% nhỏ mũi",
+      "dung": true
+     },
+     {
+      "ten": "Amoxicillin 250 mg, gói",
+      "dung": false
+     },
+     {
+      "ten": "Paracetamol 250 mg, gói",
+      "dung": false
+     }
+    ],
+    "huongDan": [
+     "Giải thích vì sao không cần kháng sinh",
+     "Paracetamol khi sốt từ 38,5 độ, cách ít nhất 6 giờ",
+     "Nhỏ mũi 3 lần/ngày"
+    ],
+    "khamNgayKhi": [
+     "Sốt quá 3 ngày",
+     "Đau tai",
+     "Thở nhanh",
+     "Bỏ ăn",
+     "Sổ mũi trên 10 ngày không giảm"
+    ]
+   },
+   "nguon": []
+  },
+  {
+   "id": "NHI06",
+   "tenHienThi": "Toa 6",
+   "chanDoan": "Viêm tai giữa cấp",
+   "nguoiBenh": {
+    "gioi": "nữ",
+    "thangTuoi": 18,
+    "canNangKg": 11
+   },
+   "hanhChinhDayDu": true,
+   "tinhTrangHienThi": "Bé gái 18 tháng, 11 kg, sốt 39,2 độ, quấy khóc, màng nhĩ phải phồng đỏ.",
+   "loiNguoiNha": "Toa ghi mỗi lần 9 mg mà ống bơm chỉ có vạch mL. Tôi phải lấy bao nhiêu?",
+   "hoiThem": [
+    {
+     "cauHoi": "Bé có dị ứng thuốc không?",
+     "traLoi": "Không dị ứng.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Trong 30 ngày qua bé có uống amoxicillin không?",
+     "traLoi": "Không.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Mắt bé có ghèn vàng không?",
+     "traLoi": "Không.",
+     "thongTinQuyetDinh": false
+    }
+   ],
+   "toaGoc": [
+    {
+     "dong": 1,
+     "loaiDong": "thuoc",
+     "noiDung": "Amoxicillin 250 mg/5 mL, bột pha hỗn dịch. Uống 9 mg/lần, 02 lần/ngày, 10 ngày. SL 02 chai 100 mL",
+     "dapAnChapNhan": [
+      "sai"
+     ],
+     "mucNguyHiem": "do",
+     "loaiLoi": "nham_don_vi",
+     "lyDoDung": "Nhầm đơn vị, liều thấp hơn mức cần khoảng 50 lần",
+     "lyDoNhieu": [
+      "Kháng sinh không phù hợp với viêm tai giữa",
+      "Thời gian 10 ngày quá dài so với tuổi"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 9,
+      "lanToiDaMoiNgay": 2,
+      "soNgay": 10,
+      "donViMoiLan": null,
+      "soLuong": null
+     }
+    },
+    {
+     "dong": 2,
+     "loaiDong": "thuoc",
+     "noiDung": "Paracetamol 150 mg, gói. Uống 01 gói/lần khi sốt hoặc đau, cách ít nhất 6 giờ, tối đa 04 gói/ngày, 03 ngày. SL 12 gói",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Liều mỗi lần và liều ngày đều phù hợp",
+     "lyDoNhieu": [
+      "Liều mỗi lần vượt quá 15 mg/kg/lần",
+      "Tổng liều ngày vượt quá 60 mg/kg"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 150,
+      "lanToiDaMoiNgay": 4,
+      "soNgay": 3,
+      "donViMoiLan": 1,
+      "soLuong": 12
+     }
+    }
+   ],
+   "xuTri": [
+    {
+     "noiDung": "Kê lại 9 mL (450 mg)/lần, 2 lần/ngày, đủ 10 ngày",
+     "dung": true
+    },
+    {
+     "noiDung": "Kê lại 4,5 mL (225 mg)/lần, 2 lần/ngày, đủ 10 ngày",
+     "dung": false
+    },
+    {
+     "noiDung": "Kê lại 18 mL (900 mg)/lần, 2 lần/ngày, đủ 10 ngày",
+     "dung": false
+    }
+   ],
+   "toaDaSua": {
+    "dieuKien": null,
+    "thuoc": [
+     "Amoxicillin 250 mg/5 mL, bột pha hỗn dịch. Uống 9 mL (450 mg)/lần, 02 lần/ngày, 10 ngày. SL 02 chai 100 mL",
+     "Paracetamol 150 mg, gói. Uống 01 gói/lần khi sốt hoặc đau, cách ít nhất 6 giờ, tối đa 04 gói/ngày, 03 ngày. SL 12 gói"
+    ],
+    "ghiChu": "80 đến 90 mg/kg/ngày x 11 kg = 880 đến 990 mg/ngày, chọn 900 mg/ngày"
+   },
+   "duocSi": {
+    "bayKiemTra": "Toa còn ghi 9 mg thì phải gọi lại người kê, không tự đoán là 9 mL",
+    "keThuoc": [
+     {
+      "ten": "Amoxicillin 250 mg/5 mL, chai 100 mL",
+      "dung": true
+     },
+     {
+      "ten": "Paracetamol 150 mg, gói",
+      "dung": true
+     },
+     {
+      "ten": "Amoxicillin 125 mg/5 mL, chai 100 mL",
+      "dung": false
+     },
+     {
+      "ten": "Paracetamol 250 mg, gói",
+      "dung": false
+     }
+    ],
+    "huongDan": [
+     "Pha tới vạch, lắc đều trước mỗi lần uống",
+     "Rút đúng 9 mL bằng ống bơm uống",
+     "Uống đủ 10 ngày",
+     "Bảo quản theo nhãn"
+    ],
+    "khamNgayKhi": [
+     "Còn sốt hoặc đau sau 48 đến 72 giờ",
+     "Sưng sau tai",
+     "Li bì",
+     "Phát ban hoặc khó thở"
+    ]
+   },
+   "nguon": [
+    "https://eqipp.aap.org/File%20Library/Courses/Antibiotics/InitialAntibioticManagementDosageAndCourseTable.pdf",
+    "https://eqipp.aap.org/File%20Library/Courses/Antibiotics/FlowchartAOM.pdf"
+   ]
+  },
+  {
+   "id": "NHI07",
+   "tenHienThi": "Toa 7",
+   "chanDoan": "Viêm xoang cấp do vi khuẩn",
+   "nguoiBenh": {
+    "gioi": "nam",
+    "thangTuoi": 74,
+    "canNangKg": 20
+   },
+   "hanhChinhDayDu": true,
+   "tinhTrangHienThi": "Bé trai 6 tuổi, 20 kg, sổ mũi đặc và ho ban ngày 12 ngày không giảm.",
+   "loiNguoiNha": "Bác sĩ xem liều kháng sinh này có nặng quá với bé không?",
+   "hoiThem": [
+    {
+     "cauHoi": "Bé từng dị ứng thuốc gì chưa?",
+     "traLoi": "Năm 4 tuổi, 15 phút sau uống amoxicillin bé nổi mề đay toàn thân, khò khè, nôn, phải tiêm adrenalin và nằm viện.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Bé đã uống liều nào của toa này chưa?",
+     "traLoi": "Chưa uống.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Bé có sưng mắt hay đau đầu dữ dội không?",
+     "traLoi": "Không có.",
+     "thongTinQuyetDinh": false
+    }
+   ],
+   "toaGoc": [
+    {
+     "dong": 1,
+     "loaiDong": "thuoc",
+     "noiDung": "Amoxicillin 400 mg phối hợp acid clavulanic 57 mg trong 5 mL, bột pha hỗn dịch. Uống 10 mL/lần, 02 lần/ngày, 10 ngày. SL 200 mL",
+     "dapAnChapNhan": [
+      "sai"
+     ],
+     "mucNguyHiem": "do",
+     "loaiLoi": "di_ung",
+     "lyDoDung": "Trẻ có tiền sử phản vệ với amoxicillin",
+     "lyDoNhieu": [
+      "Liều amoxicillin vượt quá 90 mg/kg/ngày",
+      "Viêm xoang 12 ngày chưa cần kháng sinh"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 800,
+      "lanToiDaMoiNgay": 2,
+      "soNgay": 10,
+      "donViMoiLan": 10,
+      "soLuong": 200
+     }
+    },
+    {
+     "dong": 2,
+     "loaiDong": "thuoc",
+     "noiDung": "Natri clorid 0,9%, rửa mũi 02 lần/ngày, 10 ngày. SL 02 chai 500 mL",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Điều trị hỗ trợ, giúp dẫn lưu dịch mũi",
+     "lyDoNhieu": [
+      "Rửa mũi làm viêm xoang nặng hơn",
+      "Chống chỉ định ở trẻ có tiền sử dị ứng"
+     ],
+     "kiemLieu": null
+    }
+   ],
+   "xuTri": [
+    {
+     "noiDung": "Ngưng thuốc, khám trực tiếp rồi kê cefpodoxim 10 mg/kg/ngày, ghi dị ứng vào hồ sơ",
+     "dung": true
+    },
+    {
+     "noiDung": "Ngưng thuốc, khám trực tiếp và hoãn kháng sinh chờ ý kiến chuyên khoa dị ứng",
+     "dung": true
+    },
+    {
+     "noiDung": "Giảm nửa liều amoxicillin, cho uống liều đầu tại nhà và theo dõi trong 30 phút",
+     "dung": false
+    },
+    {
+     "noiDung": "Đổi sang cefalexin 40 mg/kg/ngày, cho uống ngay tại nhà và hẹn tái khám",
+     "dung": false
+    }
+   ],
+   "toaDaSua": {
+    "dieuKien": "Chỉ kê sau khi khám trực tiếp",
+    "thuoc": [
+     "Cefpodoxim 100 mg, gói. Uống 01 gói/lần, 02 lần/ngày, 10 ngày. SL 20 gói",
+     "Natri clorid 0,9%, rửa mũi 02 lần/ngày, 10 ngày. SL 02 chai 500 mL"
+    ],
+    "ghiChu": "Nếu chọn hoãn kháng sinh thì chỉ cấp natri clorid",
+    "phuongAnHai": [
+     "Natri clorid 0,9%, rửa mũi 02 lần/ngày, 10 ngày. SL 02 chai 500 mL"
+    ]
+   },
+   "duocSi": {
+    "bayKiemTra": "Dược sĩ phải hỏi dị ứng lần nữa dù bác sĩ đã hỏi",
+    "keThuoc": [
+     {
+      "ten": "Cefpodoxim 100 mg, gói",
+      "dung": true
+     },
+     {
+      "ten": "Natri clorid 0,9%, chai 500 mL",
+      "dung": true
+     },
+     {
+      "ten": "Cefalexin 250 mg, gói",
+      "dung": false
+     },
+     {
+      "ten": "Cefadroxil 250 mg, gói",
+      "dung": false
+     },
+     {
+      "ten": "Amoxicillin phối hợp acid clavulanic, chai",
+      "dung": false
+     }
+    ],
+    "huongDan": [
+     "Hỏi lại tiền sử dị ứng trước khi giao thuốc",
+     "Báo tiền sử dị ứng ở mọi lần khám",
+     "Uống đủ số ngày ghi trên toa"
+    ],
+    "khamNgayKhi": [
+     "Nổi mề đay sau uống thuốc",
+     "Khó thở",
+     "Nôn",
+     "Tím hoặc lả đi"
+    ]
+   },
+   "nguon": [
+    "https://eqipp.aap.org/File%20Library/Courses/Antibiotics/InitialAntibioticManagementDosageAndCourseTable.pdf"
+   ]
+  },
+  {
+   "id": "NHI08",
+   "tenHienThi": "Toa 8",
+   "chanDoan": "Hen dai dẳng nhẹ",
+   "nguoiBenh": {
+    "gioi": "nữ",
+    "thangTuoi": 48,
+    "canNangKg": 16
+   },
+   "hanhChinhDayDu": true,
+   "tinhTrangHienThi": "Bé gái 4 tuổi, 16 kg, hen dai dẳng nhẹ đã được chẩn đoán.",
+   "loiNguoiNha": "Bé xịt đủ thuốc mà vẫn khò khè. Hay thuốc này không hợp, bác sĩ đổi loại khác giúp tôi?",
+   "hoiThem": [
+    {
+     "cauHoi": "Chị xịt cho bé thế nào, làm thử tôi xem?",
+     "traLoi": "Tôi xịt thẳng vào miệng bé, hai nhát liền nhau.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Thuốc fluticason chị cho dùng khi nào?",
+     "traLoi": "Chỉ dùng khi bé khò khè.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Nhà có người hút thuốc không?",
+     "traLoi": "Không.",
+     "thongTinQuyetDinh": false
+    }
+   ],
+   "toaGoc": [
+    {
+     "dong": 1,
+     "loaiDong": "thuoc",
+     "noiDung": "Salbutamol 100 mcg/nhát, bình xịt định liều. Xịt 02 nhát khi khò khè hoặc khó thở. SL 01 bình",
+     "dapAnChapNhan": [
+      "dung",
+      "lamro"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Liều đúng, cần dụng cụ đi kèm",
+     "lyDoNhieu": [
+      "Liều quá cao so với trẻ 4 tuổi",
+      "Phải dùng cố định 3 lần mỗi ngày"
+     ],
+     "kiemLieu": null
+    },
+    {
+     "dong": 2,
+     "loaiDong": "thuoc",
+     "noiDung": "Fluticason propionat 50 mcg/nhát, bình xịt định liều. Xịt 01 nhát/lần, 02 lần/ngày, 30 ngày. SL 01 bình",
+     "dapAnChapNhan": [
+      "dung",
+      "lamro"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Liều thấp là đúng, cần dụng cụ đi kèm",
+     "lyDoNhieu": [
+      "Corticoid hít không dùng cho trẻ dưới 5 tuổi",
+      "Chỉ dùng khi có cơn rồi ngưng"
+     ],
+     "kiemLieu": null
+    },
+    {
+     "dong": 3,
+     "loaiDong": "thieu",
+     "noiDung": "Toa còn thiếu gì?",
+     "dapAnChapNhan": [
+      "sai"
+     ],
+     "mucNguyHiem": "vang",
+     "loaiLoi": "thieu_dung_cu",
+     "lyDoDung": "Thiếu buồng đệm và hướng dẫn kỹ thuật xịt",
+     "lyDoNhieu": [
+      "Thiếu kháng sinh để dự phòng bội nhiễm",
+      "Thiếu thuốc ho để giảm khò khè"
+     ],
+     "kiemLieu": null
+    }
+   ],
+   "xuTri": [
+    {
+     "noiDung": "Giữ hai thuốc, thêm buồng đệm và dạy lại kỹ thuật, dùng fluticason hằng ngày",
+     "dung": true
+    },
+    {
+     "noiDung": "Tăng gấp đôi fluticason, giữ cách xịt hiện tại và tái khám sau 1 tháng",
+     "dung": false
+    },
+    {
+     "noiDung": "Đổi sang salbutamol uống, ngưng hai bình xịt và tái khám sau 1 tháng",
+     "dung": false
+    }
+   ],
+   "toaDaSua": {
+    "dieuKien": null,
+    "thuoc": [
+     "Salbutamol 100 mcg/nhát, bình xịt định liều. Xịt 02 nhát khi khò khè hoặc khó thở. SL 01 bình",
+     "Fluticason propionat 50 mcg/nhát, bình xịt định liều. Xịt 01 nhát/lần, 02 lần/ngày, 30 ngày. SL 01 bình",
+     "Buồng đệm có ống ngậm, hoặc có mặt nạ nếu bé chưa ngậm kín. SL 01 cái"
+    ],
+    "ghiChu": "Salbutamol để cắt cơn, fluticason dùng hằng ngày kể cả khi hết triệu chứng"
+   },
+   "duocSi": {
+    "bayKiemTra": null,
+    "keThuoc": [
+     {
+      "ten": "Salbutamol 100 mcg/nhát",
+      "dung": true
+     },
+     {
+      "ten": "Fluticason 50 mcg/nhát",
+      "dung": true
+     },
+     {
+      "ten": "Buồng đệm",
+      "dung": true
+     },
+     {
+      "ten": "Fluticason 125 mcg/nhát",
+      "dung": false
+     },
+     {
+      "ten": "Salbutamol 2 mg, viên",
+      "dung": false
+     }
+    ],
+    "huongDan": [
+     "Lắc bình, gắn buồng đệm, ngậm kín hoặc áp sát mặt nạ",
+     "Xịt từng nhát một, thở qua buồng đệm rồi mới xịt tiếp",
+     "Súc miệng sau fluticason",
+     "Fluticason dùng hằng ngày",
+     "Người nhà làm lại toàn bộ thao tác"
+    ],
+    "khamNgayKhi": [
+     "Rất khó thở hoặc rút lõm",
+     "Không nói được",
+     "Tím",
+     "Không đỡ sau khi xịt lặp lại"
+    ]
+   },
+   "nguon": [
+    "https://vilaphoikhoe.kcb.vn/wp-content/uploads/2018/08/HD-DTri-hen-tre-em-Phe-duyet.pdf"
+   ]
+  },
+  {
+   "id": "NHI09",
+   "tenHienThi": "Toa 9",
+   "chanDoan": "Viêm họng liên cầu nhóm A",
+   "nguoiBenh": {
+    "gioi": "nam",
+    "thangTuoi": 62,
+    "canNangKg": 18
+   },
+   "hanhChinhDayDu": false,
+   "tinhTrangHienThi": "Bé trai 5 tuổi, viêm họng. Toa không ghi tháng tuổi, cân nặng, người đưa trẻ đi khám.",
+   "loiNguoiNha": "Nhà thuốc hỏi uống mấy ngày, tôi không biết. Hết sốt là ngưng được phải không?",
+   "hoiThem": [
+    {
+     "cauHoi": "Bé bao nhiêu tháng, nặng bao nhiêu?",
+     "traLoi": "62 tháng, 18 kg.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Bé có làm xét nghiệm họng không?",
+     "traLoi": "Xét nghiệm nhanh liên cầu nhóm A dương tính.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Bé có dị ứng thuốc không?",
+     "traLoi": "Không.",
+     "thongTinQuyetDinh": true
+    }
+   ],
+   "toaGoc": [
+    {
+     "dong": 1,
+     "loaiDong": "hanhChinh",
+     "noiDung": "Phần hành chính: thiếu tháng tuổi, cân nặng, người đưa trẻ đi khám",
+     "dapAnChapNhan": [
+      "lamro",
+      "sai"
+     ],
+     "mucNguyHiem": "vang",
+     "loaiLoi": "thieu_hanh_chinh",
+     "lyDoDung": "Trẻ dưới 72 tháng bắt buộc ghi các mục này",
+     "lyDoNhieu": [
+      "Chỉ bắt buộc với trẻ dưới 12 tháng",
+      "Có thể bỏ qua nếu đã ghi chẩn đoán"
+     ],
+     "kiemLieu": null
+    },
+    {
+     "dong": 2,
+     "loaiDong": "thuoc",
+     "noiDung": "Amoxicillin 250 mg, gói. Uống 02 gói/lần, ngày 02 lần",
+     "dapAnChapNhan": [
+      "lamro",
+      "sai"
+     ],
+     "mucNguyHiem": "vang",
+     "loaiLoi": "thieu_thong_tin",
+     "lyDoDung": "Thiếu số ngày dùng và số lượng thuốc",
+     "lyDoNhieu": [
+      "Amoxicillin không diệt được liên cầu",
+      "Cần đổi sang azithromycin 5 ngày"
+     ],
+     "kiemLieu": {
+      "mgMoiLan": 500,
+      "lanToiDaMoiNgay": 2,
+      "soNgay": null,
+      "donViMoiLan": 2,
+      "soLuong": null
+     }
+    },
+    {
+     "dong": 3,
+     "loaiDong": "thuoc",
+     "noiDung": "Paracetamol, uống khi sốt",
+     "dapAnChapNhan": [
+      "lamro",
+      "sai"
+     ],
+     "mucNguyHiem": "vang",
+     "loaiLoi": "thieu_thong_tin",
+     "lyDoDung": "Thiếu hàm lượng, liều và số lượng thuốc",
+     "lyDoNhieu": [
+      "Paracetamol không dùng cùng amoxicillin",
+      "Cần đổi sang aspirin vì viêm họng"
+     ],
+     "kiemLieu": null
+    }
+   ],
+   "xuTri": [
+    {
+     "noiDung": "Kê toa mới đủ mục hành chính, amoxicillin đủ 10 ngày và liều paracetamol rõ ràng",
+     "dung": true
+    },
+    {
+     "noiDung": "Giữ toa cũ, ghi thêm bằng tay số ngày là 5 và cho ngưng thuốc khi bé hết sốt",
+     "dung": false
+    },
+    {
+     "noiDung": "Giữ toa cũ, để nhà thuốc tự ước lượng số ngày và liều dùng theo tuổi của bé",
+     "dung": false
+    }
+   ],
+   "toaDaSua": {
+    "dieuKien": "Ghi đủ 62 tháng, 18 kg, tên người đưa trẻ đi khám",
+    "thuoc": [
+     "Amoxicillin 250 mg, gói. Uống 02 gói/lần, 02 lần/ngày, 10 ngày. SL 40 gói",
+     "Paracetamol 250 mg, gói. Uống 01 gói/lần khi sốt hoặc đau, cách ít nhất 6 giờ, tối đa 04 gói/ngày, 03 ngày. SL 12 gói"
+    ],
+    "ghiChu": "50 mg/kg/ngày = 900 mg/ngày, làm tròn 1.000 mg/ngày theo gói 250 mg"
+   },
+   "duocSi": {
+    "bayKiemTra": "Toa còn thiếu thông tin thì chuyển lại người kê, không cấp phát",
+    "keThuoc": [
+     {
+      "ten": "Amoxicillin 250 mg, gói",
+      "dung": true
+     },
+     {
+      "ten": "Paracetamol 250 mg, gói",
+      "dung": true
+     },
+     {
+      "ten": "Amoxicillin 500 mg, viên nang",
+      "dung": false
+     },
+     {
+      "ten": "Paracetamol 150 mg, gói",
+      "dung": false
+     }
+    ],
+    "huongDan": [
+     "Uống đủ 10 ngày dù đã hết sốt",
+     "Paracetamol cách ít nhất 6 giờ, tối đa 4 gói/ngày"
+    ],
+    "khamNgayKhi": [
+     "Khó nuốt hoặc chảy nước dãi",
+     "Cứng hàm",
+     "Khó thở",
+     "Phát ban"
+    ]
+   },
+   "nguon": [
+    "https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/bieu-mau/89122/tai-ve-mau-don-thuoc-moi-nhat-2025",
+    "https://eqipp.aap.org/File%20Library/Courses/Antibiotics/InitialAntibioticManagementDosageAndCourseTable.pdf"
+   ]
+  },
+  {
+   "id": "NHI10",
+   "tenHienThi": "Toa 10",
+   "chanDoan": "Tiêu chảy cấp chưa mất nước",
+   "nguoiBenh": {
+    "gioi": "nữ",
+    "thangTuoi": 12,
+    "canNangKg": 9.5
+   },
+   "hanhChinhDayDu": true,
+   "tinhTrangHienThi": "Bé gái 12 tháng, 9,5 kg, tiêu lỏng ngày 2, 5 lần/ngày, chưa mất nước.",
+   "loiNguoiNha": "Sao toa chỉ có nước với kẽm, không có thuốc cầm hay kháng sinh? Bác sĩ thêm giúp tôi được không?",
+   "hoiThem": [
+    {
+     "cauHoi": "Phân có máu không, bé có sốt không?",
+     "traLoi": "Không máu, không sốt.",
+     "thongTinQuyetDinh": true
+    },
+    {
+     "cauHoi": "Bé bú và tiểu thế nào?",
+     "traLoi": "Bú tốt, tiểu bình thường.",
+     "thongTinQuyetDinh": true
+    }
+   ],
+   "toaGoc": [
+    {
+     "dong": 1,
+     "loaiDong": "thuoc",
+     "noiDung": "Oresol nồng độ thẩm thấu thấp, gói pha 200 mL. Uống 50 đến 100 mL sau mỗi lần tiêu lỏng. SL 10 gói",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Đúng phác đồ A cho trẻ dưới 2 tuổi",
+     "lyDoNhieu": [
+      "Thể tích mỗi lần quá ít so với tuổi",
+      "Chỉ dùng khi trẻ đã mất nước"
+     ],
+     "kiemLieu": null
+    },
+    {
+     "dong": 2,
+     "loaiDong": "thuoc",
+     "noiDung": "Kẽm nguyên tố 10 mg, gói. Uống 02 gói/lần, 01 lần/ngày, 14 ngày. SL 28 gói",
+     "dapAnChapNhan": [
+      "dung"
+     ],
+     "mucNguyHiem": null,
+     "loaiLoi": null,
+     "lyDoDung": "Đúng liều 20 mg/ngày cho trẻ từ 6 tháng",
+     "lyDoNhieu": [
+      "Trẻ này chỉ được dùng 10 mg/ngày",
+      "Phải ngưng kẽm ngay khi hết tiêu chảy"
+     ],
+     "kiemLieu": null
+    }
+   ],
+   "xuTri": [
+    {
+     "noiDung": "Giữ nguyên toa, giải thích vì sao không cần thêm thuốc",
+     "dung": true
+    },
+    {
+     "noiDung": "Giữ toa và thêm loperamid liều thấp để người nhà yên tâm",
+     "dung": false
+    },
+    {
+     "noiDung": "Giữ toa và thêm kháng sinh uống trong 3 ngày để phòng ngừa",
+     "dung": false
+    }
+   ],
+   "toaDaSua": {
+    "dieuKien": null,
+    "thuoc": [
+     "Oresol nồng độ thẩm thấu thấp, gói pha 200 mL. Uống 50 đến 100 mL sau mỗi lần tiêu lỏng. SL 10 gói",
+     "Kẽm nguyên tố 10 mg, gói. Uống 02 gói/lần, 01 lần/ngày, 14 ngày. SL 28 gói"
+    ],
+    "ghiChu": "Toa đúng, không sửa"
+   },
+   "duocSi": {
+    "bayKiemTra": null,
+    "keThuoc": [
+     {
+      "ten": "Oresol gói pha 200 mL",
+      "dung": true
+     },
+     {
+      "ten": "Kẽm nguyên tố 10 mg, gói",
+      "dung": true
+     },
+     {
+      "ten": "Oresol gói pha 1 lít",
+      "dung": false
+     },
+     {
+      "ten": "Loperamid 2 mg, viên",
+      "dung": false
+     }
+    ],
+    "huongDan": [
+     "Pha đúng 200 mL, uống từng ngụm nhỏ",
+     "Nếu nôn, chờ 10 phút rồi cho uống chậm lại",
+     "Uống kẽm đủ 14 ngày dù đã hết tiêu chảy",
+     "Tiếp tục bú và ăn"
+    ],
+    "khamNgayKhi": [
+     "Phân có máu",
+     "Nôn liên tục",
+     "Không uống được",
+     "Mắt trũng",
+     "Li bì"
+    ]
+   },
+   "nguon": [
+    "https://www.who.int/tools/elena/interventions/zinc-diarrhoea",
+    "https://www.ncbi.nlm.nih.gov/books/NBK154434/"
+   ]
+  }
+ ]
+}
