@@ -281,3 +281,9 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Màn hình đầu: đổi chữ "mất mạng" thành "mất kết nối", "Cần có mạng" thành "Cần duy trì internet". Đã đẩy cùng nút Cập nhật và ảnh nền (3514630).
 - VR khâu: bàn tay cầm kìm, kéo kiểu ba điểm tựa (đốt xa ngón I và ngón IV trong vòng, ngón II duỗi dọc thân, ngón III đỡ trước vòng dưới), nhíp kiểu cầm bút, theo tài liệu "Cách cầm dụng cụ trong khâu vết thương" thầy gửi. Tư thế tính bằng tối ưu số trên máy, bảng CAM trong khau.js. Vòng kìm, kéo nới bán kính 10,5 mm. Chưa đẩy, chưa thử trong kính.
 - Video giới thiệu 74 giây dựng ngoài repo (D:\Claude VR\video): cảnh quay từ app, giọng Piper vi_VN vais1000 hạ cao độ, nhạc và hiệu ứng tự tổng hợp bằng numpy.
+
+## Giao diện dành cho kính (30/12/2026)
+- Màn hình đầu chỉ còn hai nút "Online" (dùng trực tiếp) và "Offline" (tải về cài, vẫn hỏi mật khẩu), đặt bên trái để không che ảnh nền. Bỏ kiểu kính mờ.
+- Màn hình chọn bài và vào bài làm lại cho cửa sổ ngang của kính: OSCE và Huấn luyện kỹ năng là hai nhóm bên trái, mỗi bài một ảnh chụp từ chính cảnh 3D (`img/bai/`), bấm vào thì mở màn hình vào bài. Bốn bài Điều dưỡng hiện thẳng ở nhóm kỹ năng, `VRkimluon.html` không có `?bai=` thì chuyển về `./#kynang`.
+- Kiểu dáng dùng chung nằm ở `giaoDien.css`. Hướng dẫn nút tay cầm gom vào hộp "Cách điều khiển".
+- Đã xem trên máy ở ba cỡ cửa sổ, chưa xem trong kính.

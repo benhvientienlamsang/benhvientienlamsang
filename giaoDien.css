@@ -1,0 +1,70 @@
+/* Giao diện các màn hình phẳng trước khi vào kính. Thiết kế cho cửa sổ ngang của trình duyệt trong kính:
+   mọi cỡ tính bằng rem, rem co giãn theo cửa sổ (1280 x 720 thì 1rem = 16px) nên không phải cuộn. */
+@font-face{font-family:BVP;font-weight:500;src:url(lib/be-vietnam-pro-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:BVP;font-weight:700;src:url(lib/be-vietnam-pro-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:BVPV;font-weight:500;src:url(lib/be-vietnam-pro-vietnamese-500-normal.woff2) format("woff2")}
+@font-face{font-family:BVPV;font-weight:700;src:url(lib/be-vietnam-pro-vietnamese-700-normal.woff2) format("woff2")}
+:root{--nen:#143d3c;--sam:#0e302f;--vua:#1f5553;--vien:#6f9b97;--sang:#eef3f1;--muc:#10302f;--do:#d3222a;--vang:#ffd45e;--phu:#c4d6d3;font-size:clamp(10px,min(1.25vw,2.222vh),26px)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--nen);color:#fff;color-scheme:dark;font:500 16px/1.5 BVP,BVPV,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.man{position:fixed;inset:0;display:flex;background:var(--nen);color:var(--sang);font-size:1.375rem;line-height:1.45}
+.man h1{margin:0;font-size:2.5rem;line-height:1.2;text-wrap:balance}
+.man p{margin:0}
+.ray{flex:none;width:18rem;padding:1.75rem 1.5rem;display:flex;flex-direction:column;gap:1rem;background:var(--sam)}
+.hieu{background:#f1f3f0;border-radius:.375rem;padding:.8rem;text-align:center;color:#0a7d33;font-weight:700;font-size:1.25rem;line-height:1.3}
+.hieu img{display:block;height:5.25rem;margin:0 auto .3rem}
+.ray .hieu{margin-bottom:1rem}
+.cuoi{margin-top:auto;display:flex;flex-direction:column;gap:.75rem}
+.nut,.nhom{font:700 1.5rem/1.25 BVP,BVPV,"Segoe UI",sans-serif;border:0;border-radius:.375rem;cursor:pointer;display:flex;align-items:center;text-decoration:none;color:var(--sang)}
+.nhom{min-height:5.75rem;padding:.5rem 1.25rem;background:var(--vua);text-align:left}
+.nhom[aria-pressed=true]{background:var(--sang);color:var(--muc)}
+.nut{justify-content:center;text-align:center;min-height:4.75rem;padding:.5rem 1rem;background:none;border:2px solid var(--vien)}
+.nut.chinh{background:var(--do);border-color:var(--do);color:#fff;font-size:1.75rem;min-height:5.5rem}
+.nut.nhat{background:var(--sang);border-color:var(--sang);color:var(--muc)}
+.nut:disabled{background:var(--vua);border-color:var(--vua);color:var(--phu);cursor:default}
+.ray .nut{font-size:1.25rem;min-height:4.25rem;justify-content:flex-start;text-align:left}
+.nut:hover:not(:disabled),.nhom:hover,.the:hover,.nut:focus-visible,.nhom:focus-visible,.the:focus-visible,.man input:focus-visible,.man label:hover{outline:.375rem solid var(--vang);outline-offset:0}
+.luoi{flex:1;min-width:0;padding:1.75rem;display:grid;gap:1.25rem}
+.luoi.ba{grid-template-columns:repeat(3,minmax(0,1fr))}
+.luoi.nam{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.luoi.nam .the{grid-column:span 2}.luoi.nam .the:nth-child(-n+2){grid-column:span 3}
+.the{font:500 1.25rem/1.35 BVP,BVPV,"Segoe UI",sans-serif;display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;border:0;border-radius:.375rem;overflow:hidden;background:var(--sang);color:var(--muc);text-align:left;text-decoration:none;cursor:pointer}
+.the img{flex:1;min-height:0;width:100%;object-fit:cover}
+.the span{display:block;padding:.85rem 1.1rem 1rem}
+.the b{display:block;font-size:1.625rem;line-height:1.25}
+.canh{flex:1;min-width:0;display:flex;flex-direction:column}
+.canh>img{flex:1;min-height:0;width:100%;object-fit:cover}
+.vao{flex:none;width:28.75rem;padding:1.75rem 2.1rem 1.25rem;display:flex;flex-direction:column;gap:.8rem;overflow:auto}
+.vao p{font-size:1.25rem}.vao p.nho{font-size:1rem}.vao .thuoc{color:var(--phu);margin-bottom:-.9rem}
+
+.canh .kn{flex:none;padding:.6rem 1rem;background:var(--sam);color:var(--phu);font-size:.95rem;line-height:1.4}
+.vao .chinh{flex:none;min-height:6rem;font-size:2.1rem}
+.vao>*{flex:none}
+.doi{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.doi .nut{font-size:1.25rem}
+.vao .loi{color:var(--vang);font-size:1.15rem}.loi:empty{display:none}
+.nho{font-size:1.05rem;line-height:1.4;color:var(--phu)}
+.vao .duoi{margin-top:auto}
+.lienKet{color:var(--vang)}
+.man label.hd{display:flex;gap:.9rem;align-items:center;background:var(--vua);border-radius:.375rem;padding:.8rem 1rem;cursor:pointer;font-size:1.15rem;line-height:1.35}
+label.hd input{flex:none;width:2rem;height:2rem;accent-color:var(--vang)}
+.tuyChon{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;padding:1rem;background:var(--sam);font-size:1.15rem}.tuyChon .hd{flex:1 1 26rem}
+.vao .nut:not(.chinh){min-height:4.3rem}
+/* năm vết thương của bài khâu */
+.vt{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:1rem;background:var(--sam)}
+.vt a{display:flex;align-items:center;min-height:3.9rem;padding:.4rem 1rem;border-radius:.375rem;background:var(--vua);color:var(--sang);text-decoration:none;font-size:1.2rem;line-height:1.25}
+.vt a:last-child{grid-column:1/-1}.vt a.chon{background:var(--sang);color:var(--muc);font-weight:700}
+.vt a:hover,.vt a:focus-visible{outline:.375rem solid var(--vang)}
+/* hướng dẫn tay cầm */
+dialog.dk{width:min(74rem,94vw);max-height:92vh;padding:0;border:2px solid var(--vien);border-radius:.375rem;background:var(--sam);color:var(--sang);font-size:1.3rem;line-height:1.5}
+dialog.dk[open]{display:flex;flex-direction:column}
+dialog.dk::backdrop{background:rgba(4,16,16,.72)}
+.dkDau{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.5rem}
+.dkDau h2{margin:0;font-size:2rem;line-height:1.2}.dkDau .nut{min-width:10rem}
+.dkThan{overflow:auto;padding:0 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.9rem}.dkThan p{margin:0;max-width:62rem}
+.dkThan>*{flex:none}#tayCam{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (orientation:portrait){ /* điện thoại dựng đứng: vẫn dùng được, xếp dọc và cuộn */
+:root{font-size:12.5px}.man{flex-direction:column;overflow:auto}.ray,.vao{width:100%}.ray{padding:1.25rem}.cuoi{margin-top:0}.luoi,.luoi.ba,.luoi.nam{flex:none;grid-template-columns:1fr;grid-template-rows:none}.luoi .the,.luoi.nam .the:nth-child(n){grid-column:auto}.the img{flex:none;height:14rem}.canh{flex:none}.canh>img{flex:none;height:22rem}.vao{overflow:visible}
+}

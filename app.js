@@ -335,7 +335,7 @@ const ring = mk(scene, new THREE.RingGeometry(.15, .19, 40), new THREE.MeshBasic
 // biển tên bệnh viện trên tường đầu giường, logo ở trên, chữ xanh lá đậm ở dưới
 const sign = new Panel(2.3, .74, 900); sign.mesh.position.set(0, 2.47, -2.735); scene.add(sign.mesh);
 const signDraw = im => sign.draw((p, g, W, H) => { let px = 150; do p.font(px -= 2, true); while (g.measureText(SIGN.text).width > W - 40); g.textAlign = 'center'; g.fillStyle = '#0a7d33'; g.fillText(SIGN.text, W / 2, H - 60); g.textAlign = 'left'; if (im) { const h = H - px - 90, w = h * im.width / im.height; g.drawImage(im, (W - w) / 2, 10, w, h); } });
-let logoIm = null; signDraw(); if (SIGN.logo) { logoIm = new Image(); logoIm.onload = () => { signDraw(logoIm); const e = $('logo'); e.src = logoIm.src; e.hidden = false; }; logoIm.src = 'img/' + SIGN.logo; } $('sign').textContent = SIGN.text;
+let logoIm = null; signDraw(); if (SIGN.logo) { logoIm = new Image(); logoIm.onload = () => { signDraw(logoIm); const e = $('logo'); e.src = logoIm.src; e.hidden = false; }; logoIm.src = 'img/' + SIGN.logo; }
 
 curCa = 'nhi'; item('A', bed, [-.27, 1.02, -.4], 'Xem đường thở', () => { }, { lp: [-.13, .27, .14], hb: [.01, .01, .01], w: .29, ls: 1.35 });
 { const t = targets.at(-1); t.hit.removeFromParent(); t.hit = mk(K.head, ball(.15, 10), new THREE.MeshBasicMaterial(), [0, 0, 0]); t.hit.visible = false; t.hit.userData.t = t; t.body = K.head; t.noScale = true; }
@@ -675,7 +675,7 @@ function setCase(ca) {
   CA = ca; Q = CASES[ca]; K0 = ca === 'nhi' ? K : W; IDX = PACK = null; vbuf.clear(); kid.visible = bed.visible = ca === 'nhi'; bedS.visible = wo.visible = ca === 'san'; if (ca === 'nhi') W.pads.visible = false; nebKit.visible = ca === 'nhi';
   tag.mesh.position.z = ca === 'nhi' ? -.655 : -.46; tagB.position.copy(tag.mesh.position); tagB.translateZ(-.01);
   for (const t of targets) { const on = alive(t); t.g.visible = on; if (t.ca || !t.fixed) t.label.mesh.visible = on && !t.box && t.id !== 'kid'; } for (const b of boxes) if (b.names) b.t.label.setText(b.names[ca]); T('hx').label.setText(Q.KIN || 'Hỏi mẹ');
-  for (const e of document.querySelectorAll('[data-ca]')) e.setAttribute('aria-pressed', String(e.dataset.ca === ca)); $('case').textContent = ca === 'nhi' ? 'Bé trai 4 tuổi khó thở' : 'Sản phụ co giật, thai 35 tuần';
+  dispatchEvent(new CustomEvent('doiCa', { detail: ca })); $('case').textContent = ca === 'nhi' ? 'Bé trai 4 tuổi khó thở' : 'Sản phụ co giật, thai 35 tuần';
 }
 function lobby() {
   S.on = false; listen(null); openModal((p, g, W0, H0) => {
@@ -880,8 +880,8 @@ $('vr').onclick = $('vr2').onclick = enter;
 (async () => {
   let ok = false; try { ok = !!(await navigator.xr?.isSessionSupported('immersive-vr')); } catch { }
   canvas.style.opacity = THU || CU ? 1 : 0; const nut = $('flat'), chu = nut.textContent; if (!THU) { nut.disabled = $('vr').disabled = true; nut.textContent = 'Đang tải phòng và nhân vật'; await CHO; canvas.style.opacity = 1; nut.disabled = false; nut.textContent = chu; } // chờ nạp xong mới cho vào ca
-  $('vr').disabled = !ok; $('vr').textContent = ok ? 'Vào VR' : 'Không thấy kính VR'; $('vr2').hidden = !ok;
-  if (!ok) $('why').textContent = 'Trình duyệt này chưa mở được VR. Hãy mở địa chỉ này bằng trình duyệt trong kính, hoặc chạy trên màn hình.';
+  $('vr').disabled = !ok; $('vr').textContent = ok ? 'Vào kính' : 'Không thấy kính VR'; $('vr2').hidden = !ok;
+  if (!ok) $('why').textContent = 'Không mở được VR ở đây. Hãy dùng trình duyệt trong kính.';
 })();
 const pumpT = targets.find(t => t.id === 'pump'); pumpP.mesh.position.set(-.07, .064, .0765); pumpT.body.add(pumpP.mesh);
 for (const e of document.querySelectorAll('[data-ca]')) e.onclick = () => { setCase(e.dataset.ca); S = fresh(); aimLabels(); drawBoard(); drawTag(); drawPump(); dress(); try { history2(e.dataset.ca); } catch { } };
