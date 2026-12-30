@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { taoOBung, TROCAR, VOM, DAY } from './oBung.js';
 import { nhanHieu, bienTen, gan } from './hieu.js';
 import { NUT_NOISOI, taoBangTay, veTrang } from './tayCam.js';
+import { taoNutThoat, thoatKinh } from './nutThoat.js';
 const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z), kep = (x, a, b) => Math.min(b, Math.max(a, x)), $ = i => document.getElementById(i), Q = new URLSearchParams(location.search);
 const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor'); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 const phong = new THREE.Scene(); phong.background = new THREE.Color('#dfe9e7'); const camera = new THREE.PerspectiveCamera(60, 1, .03, 20), rig = new THREE.Group(); rig.add(camera); phong.add(rig); camera.position.set(0, 1.55, .32);
@@ -127,18 +128,19 @@ function luyen(dt) {
 function toi(b) { tt.buoc = b; tt.dem = 0; tieng(b === 4 ? 1046 : 700, .25); hud.ve(tt.fps); }
 
 /* ---------- tay cầm Quest ---------- */
-const tayCam = [0, 1].map(i => { const g = renderer.xr.getControllerGrip(i), c = renderer.xr.getController(i); rig.add(g, c); const t = { g, c: g, src: null, lech: V(0, 0, 0), nha: false, cu: {} }; c.addEventListener('connected', e => { t.src = e.data; }); c.addEventListener('disconnected', () => { t.src = null; }); return t; });
+const tayCam = [0, 1].map(i => { const g = renderer.xr.getControllerGrip(i), c = renderer.xr.getController(i); rig.add(g, c); const t = { g, c: g, tro: c, src: null, lech: V(0, 0, 0), nha: false, cu: {} }; c.addEventListener('connected', e => { t.src = e.data; }); c.addEventListener('disconnected', () => { t.src = null; }); return t; });
 const rung = (ten, m, ms) => tayCam.find(t => t.src?.handedness === (ten === 'trai' ? 'left' : 'right'))?.src?.gamepad?.hapticActuators?.[0]?.pulse?.(m, ms);
 let choCao = 0; const _e = new THREE.Euler(), hd = taoBangTay(NUT_NOISOI, 1.3); phong.add(hd.m); veTrang($('tayCam'), NUT_NOISOI);
+const nutRa = taoNutThoat(() => thoatKinh(renderer, () => { location.href = './'; }), .36); nutRa.m.position.set(.46, .47, .03); mh.add(nutRa.m); phong.add(...nutRa.que);
 function docTay(dt) {
-  hd.m.position.set(mh.position.x, mh.position.y + .02, mh.position.z + .25); hd.capNhat(dt, tayCam, camera);
+  hd.m.position.set(mh.position.x, mh.position.y + .02, mh.position.z + .25); hd.capNhat(dt, tayCam, camera); nutRa.capNhat(tayCam);
   for (const t of tayCam) {
     const s = t.src, gp = s?.gamepad; if (!gp || !['left', 'right'].includes(s.handedness)) continue; const trai = s.handedness === 'left', d = trai ? DC.trai : DC.phai, nut = i => gp.buttons[i]?.value || 0, bam = i => { const v = nut(i) > .5, k = v && !t.cu[i]; t.cu[i] = v; return k; };
     t.g.updateWorldMatrix(true, false); const H = ban.worldToLocal(t.g.getWorldPosition(V(0, 0, 0))); t.g.getWorldQuaternion(_q); _e.setFromQuaternion(_q, 'YXZ');
     if (nut(1) > .6) { t.lech.copy(d.tay).sub(H); t.nha = true; } // nút bên: giữ để đổi thế tay, dụng cụ đứng yên
     else if (trai && camTay) { H.add(t.lechSoi || V(0, 0, 0)); _t.copy(H).negate(); const L = _t.length(); huongSoi.copy(_t).divideScalar(L); if (huongSoi.y > -.15) { huongSoi.y = -.15; huongSoi.normalize(); } tamSoi = kep(.33 - L, .02, .15); lanSoi.goc = _e.z - t.z0; }
     else { d.datTay(H.add(t.lech)); d.xoay = _e.z; }
-    if (!(trai && camTay)) { d.bop = nut(0); if (!trai) d.bat = nut(4) > .5; } if (trai && bam(4)) { // đổi người cầm camera: hình và dụng cụ không được giật
+    if (!(trai && camTay)) { d.bop = nutRa.nuot[trai ? 'L' : 'R'] ? 0 : nut(0); if (!trai) d.bat = nut(4) > .5; } if (trai && bam(4)) { // đổi người cầm camera: hình và dụng cụ không được giật
       camTay = !camTay; const h = ban.worldToLocal(t.g.getWorldPosition(V(0, 0, 0))); if (camTay) { t.lechSoi = huongSoi.clone().multiplyScalar(-(.33 - tamSoi)).sub(h); t.z0 = _e.z; lanSoi.goc = 0; } else { t.lech.copy(d.tay).sub(h); tamSoi = .1; const f = V(0, 0, -1).applyQuaternion(soi.quaternion); nhin.copy(soi.position).addScaledVector(f, .1); }
     } if (trai && bam(5)) hd.doi(); if (!trai) { if (nut(5) > .5) { t.g5 = (t.g5 || 0) + dt; if (t.g5 > 1.2) { t.g5 = -1e9; lamLai(); } } else t.g5 = 0; } // giữ nút B mới làm lại, vì nút này nằm sát nút A đang giữ để đốt
     const y = gp.axes[3] || 0; if (Math.abs(y) > .5) ban.position.y = kep(ban.position.y - y * dt * .25, .7, 1.35);
@@ -158,6 +160,6 @@ $('kinh').onclick = async () => { moTieng(); const s = await navigator.xr.reques
 /* ---------- vòng lặp ---------- */
 let truoc = 0, nHinh = 0, moc = 0, chan = 0; const doi = () => { const w = innerWidth, h = innerHeight; if (renderer.xr.isPresenting) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 78 : 56; camera.updateProjectionMatrix(); }; addEventListener('resize', doi); doi();
 function veSoi() { const x = renderer.xr.enabled, t = renderer.getRenderTarget(); renderer.xr.enabled = false; renderer.setRenderTarget(khung); renderer.render(trong, soi); renderer.xr.enabled = x; renderer.setRenderTarget(t); }
-function buoc(dt) { if (!renderer.xr.isPresenting) { DC.trai.datMui(ch.L); DC.phai.datMui(ch.R); camera.rotation.set(quay[0], quay[1], 0, 'YXZ'); } else docTay(dt); datSoi(); DC.trai.chay(dt); DC.phai.chay(dt); soi.updateMatrixWorld(true); soi.matrixWorldInverse.copy(soi.matrixWorld).invert(); luyen(dt); cotBan.scale.y = kep(ban.position.y - .27, .3, 1.2); cotBan.position.y = -.27 - cotBan.scale.y / 2; }
+function buoc(dt) { nutRa.m.visible = renderer.xr.isPresenting; if (!renderer.xr.isPresenting) { DC.trai.datMui(ch.L); DC.phai.datMui(ch.R); camera.rotation.set(quay[0], quay[1], 0, 'YXZ'); } else docTay(dt); datSoi(); DC.trai.chay(dt); DC.phai.chay(dt); soi.updateMatrixWorld(true); soi.matrixWorldInverse.copy(soi.matrixWorld).invert(); luyen(dt); cotBan.scale.y = kep(ban.position.y - .27, .3, 1.2); cotBan.position.y = -.27 - cotBan.scale.y / 2; }
 renderer.setAnimationLoop(ms => { const dt = Math.min(.05, (ms - truoc) / 1000 || .016); truoc = ms; buoc(dt); veSoi(); renderer.render(phong, camera); nHinh++; if (ms - moc > 1000) { if (moc) { tt.fps = Math.round(nHinh * 1000 / (ms - moc)); if (++chan > 4) tt.thap = Math.min(tt.thap, tt.fps); } nHinh = 0; moc = ms; hud.ve(tt.fps); } });
-window.nsoi = { hd, dichDot, KHOI, baoDot, DC, mm, tt, ch, soi, phong, trong, camera, renderer, ban, mh, nhin, buoc, veSoi, hud, khung, toi, lamLai, quay, docTay, tayCam, buocTay(dt) { datSoi(); DC.trai.chay(dt); DC.phai.chay(dt); soi.updateMatrixWorld(true); luyen(dt); }, get camTay() { return camTay; }, set camTay(v) { camTay = v; } };
+window.nsoi = { hd, nutRa, dichDot, KHOI, baoDot, DC, mm, tt, ch, soi, phong, trong, camera, renderer, ban, mh, nhin, buoc, veSoi, hud, khung, toi, lamLai, quay, docTay, tayCam, buocTay(dt) { datSoi(); DC.trai.chay(dt); DC.phai.chay(dt); soi.updateMatrixWorld(true); luyen(dt); }, get camTay() { return camTay; }, set camTay(v) { camTay = v; } };

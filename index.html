@@ -50,16 +50,16 @@ body.play #intro{display:none} body.play #bar{display:flex} body.play:not(.ask) 
 <div class="row"><button id="vr" disabled>Đang kiểm tra kính</button><button id="flat" class="alt">Chạy trên màn hình</button></div><p id="nogl" hidden>Trình duyệt này đang tắt WebGL nên không dựng được phòng 3D. Hãy mở bằng Chrome, Edge hoặc trình duyệt trong kính và bật tăng tốc phần cứng.</p>
 <p id="why"></p>
 <p id="moPhong"><b>Hình ảnh mô phỏng phục vụ đào tạo, không phải người bệnh thật.</b><br>Simulated image for training purposes, not a real patient.</p>
-<small>Trong kính: chĩa tay cầm vào vật, bóp cò để chọn. Chĩa xuống sàn để di chuyển. Cần gạt để xoay và chỉnh độ cao.<br>Trên máy tính: kéo chuột để nhìn quanh, bấm vật để cầm, bấm sàn hoặc phím W A S D để đi.</small>
+<small>Trong kính: chĩa tay cầm vào vật, bóp cò để chọn. Chĩa xuống sàn để di chuyển. Cần gạt để xoay và chỉnh độ cao. Nút đỏ THOÁT ở bên trái: bóp cò hai lần để ra ngoài.<br>Trên máy tính: kéo chuột để nhìn quanh, bấm vật để cầm, bấm sàn hoặc phím W A S D để đi.</small>
 <small>Sản phẩm được thiết kế bởi ThS. BSNT. Trần Quốc Huy đến từ Bệnh Viện Tiền Lâm Sàng và TT HLKN Y Khoa - Trường KHSK - DNC</small>
 </section>
-<div id="bar"><button id="vr2" class="alt" hidden>Vào VR</button><button id="snd" class="alt" aria-pressed="true">Tắt tiếng</button><button id="again" class="alt">Làm lại</button></div>
+<div id="bar"><button id="vr2" class="alt" hidden>Vào VR</button><button id="snd" class="alt" aria-pressed="true">Tắt tiếng</button><button id="again" class="alt">Làm lại</button><button id="ra" class="alt">✕ Thoát</button></div>
 <div id="hint">Kéo để nhìn quanh, bấm vật có nhãn để dùng, bấm sàn để di chuyển</div>
 <div id="live" aria-live="polite"></div>
 <script>
 addEventListener('DOMContentLoaded',()=>{const c=document.createElement('canvas');if(c.getContext('webgl2'))return;const v=document.getElementById('vr'),f=document.getElementById('flat');v.textContent='Không mở được 3D';f.disabled=true;document.getElementById('nogl').hidden=false});
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="app.js?v=8"></script>
+<script type="module" src="app.js?v=9"></script>
 </body>
 </html>

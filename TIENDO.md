@@ -202,3 +202,11 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Để dễ phân biệt, lúc buộc nút đuôi chỉ tô nhạt hơn phần chỉ phía kim, và chỉ vẽ đậm hơn trước khoảng 30%. Đây là quy ước dạy học, không phải màu chỉ thật.
 - Bàn tay: mỗi ngón ba khớp, ngón trỏ theo cò, ba ngón sau theo nút bên, ngón cái theo nút và cần (kể cả khi chỉ chạm nhẹ). Thế cầm riêng cho nhíp, kìm và kéo, bơm tiêm. Cẳng tay hướng về khuỷu nên cổ tay gập được.
 - Đã thử trên máy bằng bài mẫu và tay giả lập. CHƯA thử trong kính.
+
+## Nút thoát trong kính, khâu khắp miếng da, tay trái kéo kim (30/12/2026)
+- `nutThoat.js` (mới): nút đỏ THOÁT trong kính ở phòng Nhi, Sản, VR nội soi và VR khâu. Chĩa tay cầm, bóp cò hai lần trong 4 giây thì rời kính và về màn hình chọn bài. Trên máy tính có nút Thoát ở góc trên bên phải.
+- VR khâu: đâm kim và móc lên ở bất kỳ chỗ nào trên miếng da giả đều dính chỉ, buộc nút và cắt được. Mũi ngoài vết thương là mũi tập: không kéo mép vết thương, không tính điểm. Chui kim từ mép ngoài miếng da thì không tính là mũi.
+- Kim được ghi nhận đã qua da khi đuôi kim ra sau cùng, dù tay nào kéo. Rút lui theo đường cũ thì không tính.
+- Nhíp tay trái gắp và kéo được kim cả khi kim còn trong da. Tay kẹp sau thì dẫn kim; kìm chưa thả thì kim trượt khỏi hàm kìm. Tầm kẹp kim nới từ 6 lên 8 mm (theo mô hình).
+- Chuyển động tay được làm mượt nhẹ để bớt rung; kim xoay dần về thế chuẩn khi vừa kẹp, không nhảy.
+- Đã thử trên máy bằng bài mẫu và tay giả lập. CHƯA thử trong kính.

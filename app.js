@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { nhanHieu, gan } from './hieu.js';
+import { taoNutThoat, thoatKinh } from './nutThoat.js';
 import { RoundedBoxGeometry } from './lib/RoundedBoxGeometry.js';
 import { mergeGeometries } from './lib/BufferGeometryUtils.js';
 import * as NHI from './scenario.js?v=4';
@@ -765,13 +766,14 @@ function drawMon() {
 
 /* ---------- tia chọn, tay cầm, bàn tay ---------- */
 const ray = new THREE.Raycaster(); let hot = null, focus = -1;
-const cast = () => { if (modal.mesh.visible) { const h = ray.intersectObject(modal.mesh)[0]; return h ? { panel: modal, i: modal.hit(h.uv), d: h.distance, p: h.point } : null; }
+const nutRa = taoNutThoat(() => raNgoai(), .34); nutRa.m.position.set(-.82, 1.12, -.62); nutRa.m.rotation.set(-.2, .92, 0, 'YXZ'); rig.add(nutRa.m); // đi theo người dùng, nằm bên trái, thấp hơn mắt
+const cast = () => { if (nutRa.m.visible) { const k = ray.intersectObject(nutRa.m)[0]; if (k) return { thoat: true, i: 0, d: k.distance, p: k.point }; } if (modal.mesh.visible) { const h = ray.intersectObject(modal.mesh)[0]; return h ? { panel: modal, i: modal.hit(h.uv), d: h.distance, p: h.point } : null; }
   if (!S.on) return null; const h = ray.intersectObjects([board.mesh, floor, ...targets.filter(t => alive(t) && (!t.box || t.box.open) && t.label.mesh.visible).flatMap(t => [t.hit, t.label.mesh])], false)[0]; if (!h) return null;
   if (h.object === floor) return free(h.point.x, h.point.z) ? { floor: h.point, d: h.distance, p: h.point } : null;
   return h.object === board.mesh ? { panel: board, i: board.hit(h.uv), d: h.distance, p: h.point } : { t: h.object.userData.t, d: h.distance, p: h.point }; };
 function setHot(t) { if (t === hot) return false; if (hot) { hot.label.hot = false; hot.label.draw(); if (!hot.noScale) hot.body.scale.setScalar(1); } hot = t; if (t) { t.label.hot = true; t.label.draw(); if (!t.noScale) t.body.scale.setScalar(1.25); } return !!t; }
-function hover(h) { ring.visible = !!h?.floor; if (h?.floor) ring.position.set(h.floor.x, .012, h.floor.z); let c = setHot(h?.t || null); c = modal.setHover(h?.panel === modal ? h.i : -1) || c; c = board.setHover(h?.panel === board ? h.i : -1) || c; return c; }
-function fire(h) { if (!h) return; audio(); if (h.panel) { if (h.panel === modal && performance.now() - modalAt < 350) return; h.panel.buttons[h.i]?.cb(); } else if (h.floor) goTo(h.floor.x, h.floor.z); else act(h.t.id); }
+function hover(h) { ring.visible = !!h?.floor; if (h?.floor) ring.position.set(h.floor.x, .012, h.floor.z); let c = setHot(h?.t || null); c = nutRa.hover(!!h?.thoat) || c; c = modal.setHover(h?.panel === modal ? h.i : -1) || c; c = board.setHover(h?.panel === board ? h.i : -1) || c; return c; }
+function fire(h) { if (!h) return; audio(); if (h.thoat) return nutRa.bam(); if (h.panel) { if (h.panel === modal && performance.now() - modalAt < 350) return; h.panel.buttons[h.i]?.cb(); } else if (h.floor) goTo(h.floor.x, h.floor.z); else act(h.t.id); }
 
 const ctrls = [0, 1].map(i => {
   const c = renderer.xr.getController(i); rig.add(c); c.userData.on = false;
@@ -853,12 +855,14 @@ renderer.setAnimationLoop(ms => {
   handM.rotation.z = -S.t / 3600 * Math.PI * 2; handS.rotation.z = -Math.floor(S.t % 60) / 60 * Math.PI * 2;
   stepWaves(dt); if ((monAcc += dt) > .075) { monAcc = 0; drawMon(); }
   if (fx) { fx.t += Math.min(dt, .1); fade.visible = true; fade.material.opacity = clamp(fx.t < .9 ? fx.t / .6 : (1.7 - fx.t) / .7, 0, 1); if (!fx.mid && fx.t > .75) { fx.mid = true; fx.cb(); } if (fx.t > 1.7) { fade.visible = false; const e = fx.end; fx = null; e(); } }
-  if (renderer.xr.isPresenting) { if (lift && ms > lift) { lift = 0; camera.getWorldPosition(_v); if (_v.y < 1.35) rig.position.y += 1.5 - _v.y; placeModal(); } xrTick(dt); } else camera.rotation.set(pitch, yaw, 0);
+  nutRa.m.visible = renderer.xr.isPresenting; if (renderer.xr.isPresenting) { if (lift && ms > lift) { lift = 0; camera.getWorldPosition(_v); if (_v.y < 1.35) rig.position.y += 1.5 - _v.y; placeModal(); } xrTick(dt); } else camera.rotation.set(pitch, yaw, 0);
   renderer.render(scene, camera);
 });
 
 /* ---------- vào ca, vào VR ---------- */
 const play = () => { document.body.classList.add('play'); size(); restart(); canvas.focus({ preventScroll: true }); };
+const raNgoai = () => thoatKinh(renderer, () => { if (S.hold) putBack(true); S.on = false; fx = null; fade.visible = false; closeModal(); listen(null); hush(); drawBoard(); document.body.classList.remove('play'); size(); $('flat').focus({ preventScroll: true }); }); // về màn hình chọn bài
+$('ra').onclick = raNgoai;
 $('flat').onclick = () => { audio(); play(); };
 $('again').onclick = () => { restart(); canvas.focus({ preventScroll: true }); };
 $('snd').onclick = e => { muted = !muted; if (muted) hush(); if (master) master.gain.value = muted ? 0 : 1; e.target.textContent = muted ? 'Bật tiếng' : 'Tắt tiếng'; e.target.setAttribute('aria-pressed', String(!muted)); };
