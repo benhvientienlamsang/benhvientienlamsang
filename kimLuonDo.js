@@ -46,7 +46,7 @@ export function kimLuon(co) { // kim luồn: nòng thép và ống nhựa (cathe
   khoi(ong, tru(r, .03, 8, r * .8), trong('#ffe9c9', .75), [0, 0, .0016]); khoi(ong, tru(.0032, .014, 12, .0022), mauCo, [0, 0, .0316]); khoi(ong, new THREE.BoxGeometry(.016, .0012, .008), mauCo, [0, -.002, .037]);
   return Object.assign(g, { nong, ong, co, mauBao: v => { mb.visible = v; }, coong: .0316, buong });
 }
-export function nutChan() { const g = new THREE.Group(); khoi(g, tru(.0034, .012, 12), '#f3d04a'); khoi(g, tru(.0042, .004, 12), '#e9eef0', [0, 0, .012]); return g; }
+export function nutChan() { const g = new THREE.Group(); khoi(g, tru(.0034, .012, 14), '#f3d04a'); khoi(g, tru(.0042, .004, 14), '#e9eef0', [0, 0, .012]); const gan = son('#d9b32e'); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; khoi(g, new THREE.BoxGeometry(.0011, .0009, .008), gan, [Math.cos(a) * .0035, Math.sin(a) * .0035, .006], [0, 0, a + PI / 2]); } khoi(g, new THREE.BoxGeometry(.0013, .0012, .004), '#0b4a4f', [0, .0043, .014]); return g; } // gân dọc và vạch xanh để thấy nút đang xoay
 export function garo() { const g = new THREE.Group(); khoi(g, new THREE.TorusGeometry(.02, .004, 6, 20), '#c9743a', [0, 0, .02], [0, PI / 2, 0]).scale.set(1, .5, 1); khoi(g, new THREE.BoxGeometry(.012, .004, .06), '#c9743a', [0, 0, .06]); return g; }
 export function vongGaro(R) { const g = new THREE.Group(), t = khoi(g, new THREE.TorusGeometry(1, .0045, 8, 28), '#c9743a'); t.scale.set(R, R, 1); khoi(g, new THREE.BoxGeometry(.03, .004, .012), '#c9743a', [R + .012, .006, 0], [0, 0, .5]); return g; }
 export function bongCon() { const g = new THREE.Group(); khoi(g, new THREE.SphereGeometry(.009, 12, 8), '#fdfdfb'); khoi(g, tru(.0012, .1, 6), thep, [0, .002, .006]); return g; }
