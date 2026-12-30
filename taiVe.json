@@ -125,12 +125,13 @@
 ["img/bai/nhaThuoc.webp",38600],
 ["ca/thuocNhaThuoc.json",28019],
 ["ca/thuocThongTin.json",151044],
-["VRimci.html",3227],
-["imci.js",36668],
+["VRimci.html",3721],
+["imci.js",60337],
 ["ca/imci.json",32742],
 ["mohinh/phongImci.glb",3471084],
 ["mohinh/aoMeTron.jpg",76339],
 ["mohinh/quanBeTron.jpg",42612],
 ["img/bai/imci.webp",75522],
 ["audio/imci.json",2935],
-["audio/imci.mp3",385944]]
+["audio/imci.mp3",385944],
+["mohinh/banTayKham.glb",198204]]

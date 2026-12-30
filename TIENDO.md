@@ -359,3 +359,14 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - 5 bài học có hướng dẫn (HD1 đến HD5) và 5 bài tự làm có chấm điểm (TL1 đến TL5). Luồng: nghe lời mẹ, hỏi và khám theo 7 nhóm (dùng được đồng hồ, nhiệt kế, thước MUAC, cốc nước, ống nghe, sổ tiêm chủng, cân), đếm nhịp thở 60 giây, phân loại 11 mục theo ba màu, chọn xử trí, xem tổng kết.
 - Đã thử trên máy tính bằng lệnh: cả 10 bài chạy hết, làm đúng được 100 điểm; bài TL3 cố ý làm sai ra 36,9 điểm và "không đạt" vì sót hai phân loại hồng; 42 câu giọng mẹ đủ; console không lỗi. Chưa thử trong kính.
 - [ĐÃ DUYỆT 31/12/2026] Số liệu 10 ca do Claude soạn. Thang điểm 30/50/20, mục chính hệ số 3, sót phân loại hồng thì không đạt. Chưa có phần vấn đề về tai, liều thuốc, lịch tiêm chủng. Trẻ mọi tuổi dùng chung một mô hình bé trai co giãn theo tuổi.
+
+## 31/12/2026: IMCI, khám trực tiếp trên trẻ (xong trên máy, chưa đẩy)
+
+- Việc khám không còn bấm trên bảng là ra kết quả: chọn việc khám rồi phải làm trên người trẻ, đúng vùng (đầu mặt cổ, ngực, bụng, cánh tay, bàn tay, bàn chân). Sai vùng hoặc thả tay sớm thì bị ghi lỗi thao tác; ở bài tự làm việc đó chỉ được nửa điểm.
+- Khung phóng to cạnh giường hiện cận cảnh vùng đang khám.
+- Véo da bụng: người học tự chọn vị trí (giữa rốn và thành bụng), hướng nếp véo (dọc thân trẻ, theo cổ tay), giữ đủ một giây rồi thả; nếp da mất nhanh, chậm hay rất chậm theo ca; người học tự nhận định.
+- Bàn tay người khám `mohinh/banTayKham.glb` dựng bằng Blender (mã `blender/ma/dungBanTay.py`), đủ năm ngón, gập từng đốt: véo bằng ngón cái và ngón trỏ, ấn ngón trỏ tìm phù (theo ý thầy), đỡ, chạm.
+- Trẻ thiếu máu hiện da tái. Gập cổ khi khám cổ cứng.
+- Đã thử bằng lệnh trên máy tính: 10 bài chạy hết với luồng mới, 100 điểm khi làm đúng; véo sai vị trí, sai hướng, chưa đủ một giây đều bị bắt. Chưa thử trong kính.
+- [CHỜ DUYỆT] Lời mô tả thao tác từng dấu hiệu (ngoài véo da) viết theo tài liệu huấn luyện IMCI của WHO vì tài liệu bộ môn không tả. Thời gian mô phỏng: ấn tìm phù 3 giây, nếp da mất chậm 1,2 giây, rất chậm 3 giây, nhanh 0,2 giây. Thao tác chưa đạt lần đầu tính nửa điểm.
+- Chưa thể hiện được bằng hình: mắt trũng, phỏng nước tay chân miệng, ban sởi, chấm xuất huyết, vết lõm khi phù, lòng bàn tay mở ngửa; các dấu hiệu này vẫn báo bằng chữ sau khi khám đúng vùng. Trẻ vẫn nằm đầu cao trên giường cá voi, chưa nằm thẳng như tài liệu yêu cầu khi véo da.
