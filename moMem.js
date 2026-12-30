@@ -33,6 +33,8 @@ export class MoMem {
   }
   _tach(k) { for (const c of this.noi) if (c.con && c.loai === 'mac' && (c.a === k || c.b === k)) c.con = false; const i = Math.floor(k / this.M), j = k % this.M; for (const a of [i - 1, i]) for (const b of [j - 1, j]) if (a >= 0 && b >= 0 && a < this.N - 1 && b < this.M - 1) this.o[a * (this.M - 1) + b] = 0; this._doiO = true;
     const con = new Uint8Array(this.n); for (const c of this.noi) if (c.con) con[c.a] = con[c.b] = 1; for (let q = 2 * this.M; q < this.n; q++) if (!con[q] && !this.roi[q]) { this.roi[q] = 1; this.w[q] = 0; } }
+  // nút mạc treo sát ruột thừa, chưa đứt, gần đầu đốt nhất: chỗ cần đốt kế tiếp
+  diemDot(p) { let t = -1, d = 9; for (let i = 2; i < this.N; i++) { const k = this.id(i, 1); if (this.roi[k] || this.dot[k] >= 1.8) continue; const x = this.p[k].distanceTo(p); if (x < d) { d = x; t = k; } } return t; }
   // phần mạc treo còn nối ruột thừa với thành sau: 1 còn nguyên, 0 đã rời hẳn
   conNoi() {
     const ke = Array.from({ length: this.n }, () => []); for (const c of this.noi) if (c.con && c.loai === 'mac') { ke[c.a].push(c.b); ke[c.b].push(c.a); } const tham = new Uint8Array(this.n), hang = [];
@@ -66,7 +68,7 @@ export class MoMem {
     for (let i = 0; i <= S; i++) { const u = 1 - (1 - Math.min(1, i / (S - 1))) ** 1.7; this.duongCong.getPoint(u, _a); this.duongCong.getPoint(Math.min(1, u + .012), _b); this.duongCong.getPoint(Math.max(0, u - .012), _c); t0.subVectors(_b, _c).normalize(); nn.addScaledVector(t0, -nn.dot(t0)).normalize(); bb.crossVectors(t0, nn); const cuoi = Math.max(0, (u - .94) / .06), r = i === S ? 0 : (.0048 + .0007 * Math.sin(u * 19) * Math.sin(u * 7) + .0008 * Math.exp(-(((u - .72) / .16) ** 2)) + .0012 * Math.exp(-u * 26)) * Math.sqrt(Math.max(.0004, 1 - cuoi * cuoi));
       for (let j = 0; j <= V; j++) { const a = j / V * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = (i * (V + 1) + j) * 3; for (const [q, e] of [[0, 'x'], [1, 'y'], [2, 'z']]) { const m = nn[e] * c + bb[e] * s; Nn[k + q] = i === S ? t0[e] : m; P[k + q] = _a[e] + m * r; } } }
     this.hinhRuot.attributes.position.needsUpdate = this.hinhRuot.attributes.normal.needsUpdate = true;
-    const Q = this.hinhMac.attributes.position.array, C = this.hinhMac.attributes.color.array; for (let k = 0; k < this.n; k++) { this.p[k].toArray(Q, k * 3); const d = this.dot[k], a = kep(d, 0, 1), b = kep(d - 1, 0, 1); C[k * 3] = 1 - a * .05 - b * .72; C[k * 3 + 1] = 1 - a * .02 - b * .8; C[k * 3 + 2] = 1 + a * .12 - b * .9; }
+    const Q = this.hinhMac.attributes.position.array, C = this.hinhMac.attributes.color.array; for (let k = 0; k < this.n; k++) { this.p[k].toArray(Q, k * 3); const d = this.dot[k], a = kep(d, 0, 1), b = kep(d - 1, 0, 1); C[k * 3] = (1 + a * .1) * (1 - b * .8); C[k * 3 + 1] = (1 + a * .7) * (1 - b * .88); C[k * 3 + 2] = (1 + a * 4) * (1 - b * .93); } // đốt: vàng sang trắng (a), rồi sém nâu đen (b)
     if (this._doiO) { const ix = []; for (let i = 0; i < this.N - 1; i++) for (let j = 0; j < this.M - 1; j++) if (this.o[i * (this.M - 1) + j]) { const a = this.id(i, j), b = this.id(i + 1, j); ix.push(a, b, a + 1, b, b + 1, a + 1); } this.hinhMac.setIndex(ix); this._doiO = false; }
     this.hinhMac.attributes.position.needsUpdate = this.hinhMac.attributes.color.needsUpdate = true; this.hinhMac.computeVertexNormals();
   }

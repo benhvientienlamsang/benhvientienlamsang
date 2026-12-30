@@ -187,3 +187,11 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Nhãn gói chỉ đổi sang tiếng Anh như bao bì thật (tên chỉ, cấu trúc sợi, tính tiêu, loại kim): Nylon, Polyglactin 910, Silk.
 - Kéo, nhíp và các dụng cụ khác tì lên mặt da (và mặt băng), không còn chìm xuống dưới. Nhíp vẫn đưa được vào lòng vết thương; kim tê vẫn đâm được qua da.
 - Bài mẫu chạy lại trên vết thương 1, 2, 3, 5: đều tới bảng điểm, 100 điểm.
+
+## VR khâu và VR nội soi: tay trái phải, không rơi vật phẩm, đốt, hướng dẫn tay cầm (30/12/2026, chờ duyệt)
+- `tayCam.js` (mới): hướng dẫn nút tay cầm Meta Quest 3S cho hai trang VR. Vào kính thì hiện bảng, nút đang bấm sáng lên; phải bóp cò cả hai tay mới đóng; báo khi có vẻ cầm ngược hai tay cầm. Mở lại: nội soi bấm Y, khâu giữ Y 1 giây.
+- VR khâu, bàn tay: tay phải trước đây bị xoay lệch 100 độ cùng dụng cụ nên ngón cái chúc xuống. Nay bàn tay theo đúng tay cầm; có nhãn TRÁI (xanh), PHẢI (cam). Bàn tay ẩn trong hình cận.
+- VR khâu, không rơi: kim nhả ngoài vùng mổ hoặc dưới mặt bàn thì tự về cạnh vết thương; dụng cụ giữ kim không chui xuống dưới bàn; chỉ và chỉ thừa nằm trong gờ bàn.
+- VR nội soi, đốt: vòng xanh chỉ chỗ đốt, thanh báo mức đốt, mô trắng rồi sém, khói, tia lửa, tiếng xèo, báo khi chạm ruột thừa hoặc sát manh tràng, đếm thời gian đốt.
+- Nút B (làm lại) ở cả hai trang phải giữ hơn 1 giây, vì nằm sát nút A.
+- Đã thử trên máy bằng tay cầm giả lập và bài mẫu: năm vết thương vẫn 100 điểm như bản trước. CHƯA thử trong kính.
