@@ -199,7 +199,7 @@ const _c = V(0, 0, 0), _d = V(0, 0, 0);
 function moThe(ten, phu, muc, diem, chan) {
   const g = the.g; let px = 31;
   const cao = p => muc.reduce((a, [n, t]) => a + (n ? p * 1.3 : 0) + caoGoi(g, t, TW - 80, p, false, 1.25) + p * .5, 0);
-  while (px > 19 && cao(px) > TH_ - 150 - 70) px--;
+  while (px > 15 && cao(px) > TH_ - 150 - 70) px--; moThe.px = px; moThe.tran = cao(px) > TH_ - 150 - 70;
   g.fillStyle = '#fbfcfb'; g.fillRect(0, 0, TW, TH_); g.fillStyle = '#0b4a4f'; g.fillRect(0, 0, TW, 132); g.textAlign = 'left'; g.textBaseline = 'middle'; let pt = 54; chu(g, pt, true); while (g.measureText(ten).width > TW - 80) chu(g, --pt, true); g.fillStyle = '#fff'; g.fillText(ten, 40, 50); chu(g, 26); g.fillStyle = '#ffd45e'; g.fillText(phu, 40, 104);
   let y = 150; for (const [n, t] of muc) { if (n) y = vietGoi(g, n, 40, y, TW - 80, px, { dam: true, mau: '#0b6b62', gian: 1.3 }); y = vietGoi(g, t, 40, y, TW - 80, px, { gian: 1.25 }) + px * .5; }
   g.fillStyle = '#e6eeec'; g.fillRect(0, TH_ - 62, TW, 62); g.textBaseline = 'middle'; g.textAlign = 'left'; chu(g, 24, true); g.fillStyle = '#0b6b62'; g.fillText(chan || '', 40, TH_ - 31); g.textAlign = 'right'; g.fillStyle = '#3d5a57'; chu(g, 24); g.fillText('Bấm vào thẻ để đóng', TW - 40, TH_ - 31);
@@ -210,9 +210,10 @@ const MUC_TT = [['congDung', 'Công dụng'], ['chiDinh', 'Chỉ định'], ['ch
 function theThuoc(i, diem) {
   const t = TH.ds[i], tt = TT[t.ten], khongThuoc = t.khu.startsWith('SẢN PHẨM') || (t.khu.startsWith('VẬT TƯ') && t.nhom !== 'Dịch truyền'), muc = [['Vị trí', `${t.khu} · ${t.nhom}${t.lanh ? ' · Bảo quản trong tủ lạnh' : ''}`]];
   const co = tt && MUC_TT.some(([k]) => tt[k]);
+  if (t.hlDT) muc.push(['Dạng và hàm lượng', t.hlDT]);
   if (co) { for (const [k, n] of MUC_TT) if (tt[k]) muc.push([n, tt[k]]); if (tt.baoQuan) muc.push(['Bảo quản', tt.baoQuan]); if (!tt.lieuNguoiLon && !tt.lieuTreEm) muc.push(['Liều dùng', 'Bản Dược thư tra cứu được không có mục liều dùng cho thuốc này.']); muc.push(['Nguồn', tt.nguon || 'Dược thư Quốc gia Việt Nam 2022']); }
   else muc.push(['Thông tin thuốc', khongThuoc ? 'Sản phẩm này không phải là thuốc nên không có chuyên luận trong Dược thư Quốc gia Việt Nam.' : 'Dược thư Quốc gia Việt Nam 2022 không có chuyên luận riêng cho mục này.']);
-  moThe(t.ten, t.dang, muc, diem, co ? 'Tóm tắt theo Dược thư Quốc gia Việt Nam 2022' : '');
+  moThe(t.ten, t.hl ? `${t.dang} ${t.hl}` : t.dang, muc, diem, co ? 'Tóm tắt theo Dược thư Quốc gia Việt Nam 2022' : '');
 }
 const baoTin = (ten, loi, diem) => moThe(ten, '', [['', loi]], diem);
 
@@ -269,4 +270,4 @@ $('may').onclick = batDau;
 $('kinh').onclick = async () => { batDau(); try { const s = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] }); renderer.xr.setReferenceSpaceType('local-floor'); renderer.xr.setFoveation(.5); await renderer.xr.setSession(s); camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0); rig.position.set(0, 0, .35); s.addEventListener('end', () => { camera.position.set(0, 1.6, .35); rig.position.set(0, 0, 0); coDan(); }); } catch (e) { $('kinh').textContent = 'Không vào được kính'; } };
 if (navigator.xr?.isSessionSupported) navigator.xr.isSessionSupported('immersive-vr').then(ok => { $('kinh').disabled = !ok; $('kinh').textContent = ok ? 'Vào kính VR' : 'Không thấy kính VR'; }).catch(() => { $('kinh').textContent = 'Không thấy kính VR'; }); else $('kinh').textContent = 'Không thấy kính VR';
 ve(); Promise.all([fetch('ca/toaNhi.json').then(r => r.json()), sanSang, fetch('ca/thuocNhaThuoc.json').then(r => r.json()).then(d => { TH = d; }).catch(() => { }), fetch('ca/thuocThongTin.json').then(r => r.json()).then(d => { TT = d; }).catch(() => { })]).then(([d]) => { DL = d; ve(); if (Q.get('toa')) moToa(Q.get('toa')); }).catch(e => { const g = bang.g; dau(g, 'Nhà thuốc', ''); vietGoi(g, 'Không đọc được dữ liệu toa thuốc: ' + e.message, 40, 140, W - 80, 40, { mau: '#a5301f' }); bang.ve(); });
-window.nt = { THREE, renderer, phong, camera, rig, bang, HOP, get S() { return S; }, get NUT() { return NUT; }, get DL() { return DL; }, moToa, ve, cham, bam, datHop, NN, nhin, CUA, the, tim, ray, di, xoay, get TH() { return TH; }, get luoiThuoc() { return luoiThuoc; } };
+window.nt = { THREE, moThe, renderer, phong, camera, rig, bang, HOP, get S() { return S; }, get NUT() { return NUT; }, get DL() { return DL; }, moToa, ve, cham, bam, datHop, NN, nhin, CUA, the, tim, ray, di, xoay, get TH() { return TH; }, get luoiThuoc() { return luoiThuoc; } };

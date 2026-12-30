@@ -329,3 +329,10 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Không có điều kiện bảo quản (bản tra được không có mục này). 36 nhãn không phải thuốc: thẻ ghi "không phải là thuốc nên không có chuyên luận".
 - Đã thử trên máy tính: thẻ Erythropoietin (dài nhất), Amoxicilin, Dầu gió, Fentanyl hiện đủ, không tràn. CHƯA thử trong kính. Chưa đẩy lên GitHub.
 - Theo yêu cầu "bỏ hãng giả định, chỉ cần hoạt chất": bỏ tên hãng trên thẻ thuốc và trên nhãn hộp (vẽ lại tấm nhãn, dựng lại `mohinh/nhaThuoc.glb`), bỏ trường `hang` trong `ca/thuocNhaThuoc.json`. Hộp còn dải màu, chữ Rx, hoạt chất, dạng bào chế. Đã xem trên máy tính.
+
+## 31/12/2026 Hàm lượng trên hộp thuốc
+- Theo yêu cầu ghi dạng bào chế kèm hàm lượng: tra mục "Dạng thuốc và hàm lượng" của Dược thư Quốc gia 2022 cho 92 hộp. 80 hộp in thêm một hàm lượng dưới dạng bào chế; thẻ có mục "Dạng và hàm lượng" liệt kê các hàm lượng Dược thư nêu, chế phẩm nước có quy đổi theo 1 ml (phép chia, ghi "tương đương"). Mã gộp và bảng chọn: `D:\Claude VR\congcu\gopHamLuong.py` (bảng `CHON`), kết quả ở `D:\Claude VR\blender\nhaThuocHamLuong.json`.
+- [DUYỆT] Hàm lượng in trên hộp do Claude chọn trong số các hàm lượng Dược thư nêu (bảng `CHON`), chờ thầy xem lại.
+- 12 hộp không in hàm lượng vì Dược thư không nêu đúng dạng đó: Ibuprofen hỗn dịch uống (chỉ có sirô 20 mg/ml), Calci ống uống, Nystatin bột rơ miệng, Oresol, Albendazol viên nhai, Mebendazol viên nhai, Insulin trộn sẵn lọ, Kẽm gluconat siro, Sắt + acid folic, Ringer lactat, Glucose 5%, Natri clorid 0,9% (hai mục cuối đã có nồng độ trong tên).
+- [DUYỆT] Số mg trong 1 giọt: Dược thư chỉ nêu theo giọt ở Vitamin D3; các thuốc khác chưa ghi, chờ thầy quyết có quy đổi theo quy ước 1 ml khoảng 20 giọt hay không.
+- Thẻ thu chữ xuống 17 đến 18 px ở 31 thuốc để đủ chỗ; cần xem trong kính có đọc được không. Đã thử trên máy tính, chưa đẩy lên GitHub.
