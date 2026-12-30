@@ -195,3 +195,10 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - VR nội soi, đốt: vòng xanh chỉ chỗ đốt, thanh báo mức đốt, mô trắng rồi sém, khói, tia lửa, tiếng xèo, báo khi chạm ruột thừa hoặc sát manh tràng, đếm thời gian đốt.
 - Nút B (làm lại) ở cả hai trang phải giữ hơn 1 giây, vì nằm sát nút A.
 - Đã thử trên máy bằng tay cầm giả lập và bài mẫu: năm vết thương vẫn 100 điểm như bản trước. CHƯA thử trong kính.
+
+## VR khâu: nút chỉ có lớp, bàn tay có khớp (30/12/2026)
+- Nút chỉ: mỗi vòng là hai cọng xoắn quanh nhau theo đúng chiều quấn, vòng sau chồng lên vòng trước, thu nhỏ dần khi siết. Mũi đã cắt giữ nguyên nút này thay cho chấm tròn. Chỉ quấn thấy được quanh đầu kìm.
+- Hai cọng chỉ cản nhau, nhớ cọng nào nằm trên. Khi đổi tay lúc chỉ đang căng vẫn có vài khung hình chạm nhau.
+- Để dễ phân biệt, lúc buộc nút đuôi chỉ tô nhạt hơn phần chỉ phía kim, và chỉ vẽ đậm hơn trước khoảng 30%. Đây là quy ước dạy học, không phải màu chỉ thật.
+- Bàn tay: mỗi ngón ba khớp, ngón trỏ theo cò, ba ngón sau theo nút bên, ngón cái theo nút và cần (kể cả khi chỉ chạm nhẹ). Thế cầm riêng cho nhíp, kìm và kéo, bơm tiêm. Cẳng tay hướng về khuỷu nên cổ tay gập được.
+- Đã thử trên máy bằng bài mẫu và tay giả lập. CHƯA thử trong kính.
