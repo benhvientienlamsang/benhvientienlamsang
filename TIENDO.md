@@ -210,3 +210,12 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Nhíp tay trái gắp và kéo được kim cả khi kim còn trong da. Tay kẹp sau thì dẫn kim; kìm chưa thả thì kim trượt khỏi hàm kìm. Tầm kẹp kim nới từ 6 lên 8 mm (theo mô hình).
 - Chuyển động tay được làm mượt nhẹ để bớt rung; kim xoay dần về thế chuẩn khi vừa kẹp, không nhảy.
 - Đã thử trên máy bằng bài mẫu và tay giả lập. CHƯA thử trong kính.
+
+## VR khâu: hai cọng chỉ móc nhau, nắm và đặt dụng cụ như thật (30/12/2026, theo video thử trong kính)
+- Nguyên nhân chỉ xuyên nhau trong video: hai tay giữ căng hai cọng, đuôi chỉ bị ghim cả hai đầu nên không đẩy ra được. Nay app theo dõi mỗi lần cọng này đi ngang cọng kia; bị chặn thì hai cọng móc vào nhau và gập lại, quấn mấy vòng thì hiện bấy nhiêu vòng.
+- Buộc nút bằng tay: nhíp giữ đuôi chỉ, tay cầm kim đi một vòng quanh cọng kia rồi kéo căng là thành một vòng nút. Chiều quấn đổi giữa các vòng thì mới là nút vuông. Nút A và cách quấn bằng kìm vẫn còn.
+- Nắm: bóp đồng thời cò và nút bên. Giữ một trong hai là còn cầm. Buông cả hai thì dụng cụ rời tay, rơi xuống mặt bàn, nằm tại chỗ và nhặt lại được; thả ngoài bàn thì tự về khay. Kim cũng đặt được khắp mặt bàn và nằm xuống. Áp dụng cho sáu dụng cụ ở khay phải (tay phải) và nhíp (tay trái, vào kính phải nhặt nhíp).
+- Bỏ chức năng giữ nút bên để đổi thế tay ở trang khâu. Kéo bảng: dùng bàn tay đang trống.
+- Con trỏ: bàn tay trống luôn có tia thẳng; trúng dụng cụ thì tia xanh và có vòng tròn.
+- Bàn tay: ngón 3, 4, 5 nắm trọn cán, ngón 2 duỗi theo thân, ngón cái tì lên. Kìm, kéo, nhíp, bơm tiêm có cán dài hơn cho vừa tay.
+- Đã thử trên máy: 32 kiểu chuyển động ngẫu nhiên và một lượt buộc ba vòng bằng tay cầm giả lập, không có khung hình nào hai cọng xuyên nhau khi hai tay giữ chỉ. Bản này CHƯA thử trong kính.
