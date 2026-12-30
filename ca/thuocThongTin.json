@@ -1,0 +1,32 @@
+{
+"Paracetamol": {
+ "congDung": "Hạ sốt, giảm đau.",
+ "chiDinh": "Sốt; đau nhẹ đến vừa (đau đầu, đau răng, đau cơ, đau sau tiêm chủng).",
+ "chongChiDinh": "Quá mẫn với paracetamol. Suy gan nặng.",
+ "lieuNguoiLon": "500 đến 1000 mg mỗi lần, cách nhau 4 đến 6 giờ, tối đa 4 g mỗi ngày.",
+ "lieuTreEm": "10 đến 15 mg/kg mỗi lần, cách nhau 4 đến 6 giờ, tối đa 60 mg/kg mỗi ngày.",
+ "cachDung": "Uống hoặc đặt hậu môn tùy dạng thuốc. Không dùng cùng lúc nhiều chế phẩm có paracetamol.",
+ "nguon": "Dược thư Quốc gia Việt Nam; Bộ Y tế, Hướng dẫn chẩn đoán, điều trị sốt xuất huyết Dengue (liều trẻ em).",
+ "trangThai": "ĐỀ XUẤT, CHỜ DUYỆT"
+},
+"Ibuprofen": {
+ "congDung": "Hạ sốt, giảm đau, kháng viêm (thuốc kháng viêm không steroid).",
+ "chiDinh": "Sốt; đau nhẹ đến vừa; viêm khớp.",
+ "chongChiDinh": "Quá mẫn với ibuprofen, aspirin hoặc thuốc kháng viêm không steroid khác. Loét dạ dày tá tràng tiến triển hoặc đang chảy máu. Suy gan, suy thận, suy tim nặng. Ba tháng cuối thai kỳ. Không dùng khi sốt nghi sốt xuất huyết Dengue.",
+ "lieuNguoiLon": "200 đến 400 mg mỗi lần, cách nhau 4 đến 6 giờ, tối đa 1200 mg mỗi ngày khi tự dùng.",
+ "lieuTreEm": "5 đến 10 mg/kg mỗi lần, cách nhau 6 đến 8 giờ, tối đa 40 mg/kg mỗi ngày. Không dùng cho trẻ dưới 3 tháng tuổi.",
+ "cachDung": "Uống sau ăn hoặc cùng thức ăn, uống đủ nước.",
+ "nguon": "Dược thư Quốc gia Việt Nam; Bộ Y tế, Hướng dẫn chẩn đoán, điều trị sốt xuất huyết Dengue.",
+ "trangThai": "ĐỀ XUẤT, CHỜ DUYỆT"
+},
+"Oresol": {
+ "congDung": "Bù nước và điện giải đường uống.",
+ "chiDinh": "Phòng và điều trị mất nước do tiêu chảy, sốt, nôn.",
+ "chongChiDinh": "Mất nước nặng hoặc sốc (cần truyền tĩnh mạch). Nôn nhiều kéo dài, tắc ruột, liệt ruột. Vô niệu.",
+ "lieuNguoiLon": "Uống theo nhu cầu sau mỗi lần tiêu lỏng.",
+ "lieuTreEm": "Sau mỗi lần tiêu lỏng: dưới 2 tuổi 50 đến 100 mL; 2 đến dưới 10 tuổi 100 đến 200 mL; từ 10 tuổi uống theo nhu cầu.",
+ "cachDung": "Pha cả gói với đúng thể tích nước ghi trên gói, không chia nhỏ gói, không pha với sữa hay nước ngọt. Cho uống từng ngụm nhỏ. Dung dịch đã pha dùng trong 24 giờ.",
+ "nguon": "WHO, The treatment of diarrhoea (2005), phác đồ A; Dược thư Quốc gia Việt Nam.",
+ "trangThai": "ĐỀ XUẤT, CHỜ DUYỆT"
+}
+}

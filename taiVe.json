@@ -116,10 +116,12 @@
 ["audio/noisoi.mp3",318960],
 ["audio/thaotac.json",921],
 ["audio/thaotac.mp3",200736],
-["VRnhathuoc.html",2958],
-["nhaThuoc.js",33256],
+["VRnhathuoc.html",3473],
+["nhaThuoc.js",40297],
 ["ca/toaNhi.json",42473],
 ["audio/nhathuoc.json",104],
 ["audio/nhathuoc.mp3",70493],
-["mohinh/nhaThuoc.glb",1584572],
-["img/bai/nhaThuoc.webp",38600]]
+["mohinh/nhaThuoc.glb",1746068],
+["img/bai/nhaThuoc.webp",38600],
+["ca/thuocNhaThuoc.json",19486],
+["ca/thuocThongTin.json",2712]]

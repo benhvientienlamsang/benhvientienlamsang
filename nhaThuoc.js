@@ -34,9 +34,11 @@ const bienNN = bangChu(.5, .15, 900, (g, W, H) => { g.fillStyle = '#fbfaf6'; g.f
 gan(phong, nhanHieu(.16, { mau: '#ffffff' }), [-.78, .78, -.668]);
 
 /* ---------- phòng dựng bằng Blender và người nhà ---------- */
-let ke = null; const KHAY = V(.48, .975, -.86), NN = new THREE.Group(); NN.position.set(-.95, 0, -1.55); NN.rotation.y = .5; phong.add(NN); gan(NN, bienNN.m, [0, 1.9, 0]);
+let ke = null, luoiThuoc = null, TH = null, TT = {}; const CUA = [], KHAY = V(.48, .975, -.86), NN = new THREE.Group(); NN.position.set(-.95, 0, -1.55); NN.rotation.y = .5; phong.add(NN); gan(NN, bienNN.m, [0, 1.9, 0]);
 const sanSang = (async () => {
-  const { scene: g } = await new GLTFLoader().loadAsync('mohinh/nhaThuoc.glb'); phong.add(g); g.traverse(o => { if (o.material?.map) { o.material.map.anisotropy = 8; o.material.map.needsUpdate = true; } }); ke = g.getObjectByName('keThuoc'); g.updateMatrixWorld(true);
+  const { scene: g } = await new GLTFLoader().loadAsync('mohinh/nhaThuoc.glb'); phong.add(g); g.traverse(o => { if (o.material?.map) { o.material.map.anisotropy = 8; o.material.map.needsUpdate = true; } }); ke = g.getObjectByName('keThuoc'); luoiThuoc = g.getObjectByName('thuoc');
+  for (const [ten, khoa] of [['tuLanhBanLe', false], ['tuTraiBanLe', true]]) { const ban = g.getObjectByName(ten); if (!ban) continue; const c = { ban, ten, khoa, daMoKhoa: false, mo: false, luoi: [] }; ban.traverse(o => { if (!o.isMesh) return; o.userData.cua = c; c.luoi.push(o); if (/Khoa$/.test(o.name)) { o.material = o.material.clone(); c.oKhoa = o; } }); CUA.push(c); }
+  g.updateMatrixWorld(true);
   try { khoiNap(renderer); const { scene: me } = await napGlb('mohinh/meThu.glb'); me.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; const m = o.material, t = m.name, toc = /long01|ponytail01/.test(t), mo = /eyebrow|eyelashes/.test(t); m.transparent = mo; m.depthWrite = !mo; m.side = mo || toc ? THREE.DoubleSide : THREE.FrontSide; if (toc) m.alphaTest = .35; if (/high-poly/.test(t)) m.alphaTest = .5; m.metalness = 0; m.roughness = /high-poly/.test(t) ? .4 : .7; });
     const hop = new THREE.Box3().setFromObject(me), cao = hop.max.y - hop.min.y; if (cao > .2) { const k = 1.58 / cao; me.scale.multiplyScalar(k); me.position.y -= hop.min.y * k; } NN.add(me); } catch (e) { console.warn('Không nạp được người nhà', e); }
 })();
@@ -90,7 +92,7 @@ function veChon(g) {
   vietGoi(g, 'Toa thuốc', 40, 286, 300, 36, { dam: true });
   DL.toa.forEach((t, i) => { const mo = DA_MO.includes(t.id); nut(g, 40 + (i % 5) * 306, 336 + Math.floor(i / 5) * 150, 286, 124, mo ? t.tenHienThi : t.tenHienThi + ' (sắp có)', () => moToa(t.id), { tat: !mo, px: mo ? 42 : 30 }); });
   nut(g, 40, 660, 590, 110, 'Ngẫu nhiên', () => moToa(DA_MO[Math.floor(Math.random() * DA_MO.length)]), { px: 42 });
-  vietGoi(g, DL.mucDich + '.', 40, 820, W - 80, 32, { mau: '#3d5a57' }); vietGoi(g, 'Chĩa tay cầm vào ô, bóp cò để chọn. Trên máy tính: bấm chuột.', 40, 880, W - 80, 32, { mau: '#3d5a57' });
+  vietGoi(g, DL.mucDich + '.', 40, 820, W - 80, 32, { mau: '#3d5a57' }); vietGoi(g, 'Chĩa tay cầm vào ô, bóp cò để chọn. Đi quanh phòng, chĩa vào hộp thuốc bất kỳ rồi bóp cò để xem thông tin thuốc.', 40, 870, W - 80, 30, { mau: '#3d5a57' });
 }
 function khungTrai(g, cao = 780) { g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(30, 112, 740, cao, 18); g.fill(); g.strokeStyle = '#c4d6d3'; g.lineWidth = 3; g.stroke(); }
 function veHoi(g) {
@@ -191,32 +193,72 @@ function veKQ(g) {
   nut(g, 990, 906, 270, 76, 'Làm lại toa này', () => moToa(t.id), { px: 28 }); nut(g, 1280, 906, 270, 76, 'Chọn toa khác', () => { S = null; xepKe(); ve(); }, { px: 28 });
 }
 
+/* ---------- thẻ thông tin thuốc: bấm vào hộp thuốc bất kỳ trên kệ ---------- */
+const TW = 1200, TH_ = 900, the = bangChu(.88, .66, TW, () => { }); the.m.visible = false; the.m.renderOrder = 6; the.m.material.depthTest = false; the.m.material.transparent = true; phong.add(the.m);
+const _c = V(0, 0, 0), _d = V(0, 0, 0);
+function moThe(ten, phu, muc, diem, chan) {
+  const g = the.g; let px = 31;
+  const cao = p => muc.reduce((a, [n, t]) => a + (n ? p * 1.3 : 0) + caoGoi(g, t, TW - 80, p, false, 1.25) + p * .5, 0);
+  while (px > 19 && cao(px) > TH_ - 150 - 70) px--;
+  g.fillStyle = '#fbfcfb'; g.fillRect(0, 0, TW, TH_); g.fillStyle = '#0b4a4f'; g.fillRect(0, 0, TW, 132); g.textAlign = 'left'; g.textBaseline = 'middle'; let pt = 54; chu(g, pt, true); while (g.measureText(ten).width > TW - 80) chu(g, --pt, true); g.fillStyle = '#fff'; g.fillText(ten, 40, 50); chu(g, 26); g.fillStyle = '#ffd45e'; g.fillText(phu, 40, 104);
+  let y = 150; for (const [n, t] of muc) { if (n) y = vietGoi(g, n, 40, y, TW - 80, px, { dam: true, mau: '#0b6b62', gian: 1.3 }); y = vietGoi(g, t, 40, y, TW - 80, px, { gian: 1.25 }) + px * .5; }
+  g.fillStyle = '#e6eeec'; g.fillRect(0, TH_ - 62, TW, 62); g.textBaseline = 'middle'; g.textAlign = 'left'; chu(g, 24, true); g.fillStyle = '#a5301f'; g.fillText(chan || '', 40, TH_ - 31); g.textAlign = 'right'; g.fillStyle = '#3d5a57'; chu(g, 24); g.fillText('Bấm vào thẻ để đóng', TW - 40, TH_ - 31);
+  g.strokeStyle = '#0b4a4f'; g.lineWidth = 8; g.strokeRect(4, 4, TW - 8, TH_ - 8); the.m.material.map.needsUpdate = true;
+  camera.getWorldPosition(_c); camera.getWorldDirection(_d); _d.y = Math.max(-.35, Math.min(.2, _d.y)); the.m.position.copy(_c).addScaledVector(_d.normalize(), .8); the.m.lookAt(_c); the.m.visible = true; // thẻ hiện giữa tầm nhìn, cách mắt 0,8 m
+}
+const MUC_TT = [['congDung', 'Công dụng'], ['chiDinh', 'Chỉ định'], ['chongChiDinh', 'Chống chỉ định'], ['lieuNguoiLon', 'Liều người lớn'], ['lieuTreEm', 'Liều trẻ em'], ['cachDung', 'Cách dùng']];
+function theThuoc(i, diem) {
+  const t = TH.ds[i], tt = TT[t.ten], muc = [['Vị trí', `${t.khu} · ${t.nhom}${t.lanh ? ' · Bảo quản trong tủ lạnh' : ''}`]];
+  if (tt) { for (const [k, n] of MUC_TT) if (tt[k]) muc.push([n, tt[k]]); if (tt.nguon) muc.push(['Nguồn', tt.nguon]); } else muc.push(['Công dụng, chỉ định, chống chỉ định, liều dùng, cách dùng', 'Chưa có nội dung. Phần này chờ giảng viên soạn và duyệt.']);
+  moThe(t.ten, `${t.dang} · Hãng giả định: ${t.hang}`, muc, diem, tt ? tt.trangThai || '' : 'CHỜ DUYỆT NỘI DUNG');
+}
+const baoTin = (ten, loi, diem) => moThe(ten, '', [['', loi]], diem);
+
 /* ---------- chĩa và chọn ---------- */
 const ray = new THREE.Raycaster(), _m = new THREE.Matrix4(), DK = [0, 1].map(i => { const c = renderer.xr.getController(i); c.addEventListener('connected', e => { c.userData.src = e.data; }); c.addEventListener('disconnected', () => { c.userData.src = null; }); rig.add(c);
   const que = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), V(0, 0, -1)]), new THREE.LineBasicMaterial({ color: '#0b6b62' })); que.frustumCulled = false; c.add(que); c.add(new THREE.Mesh(new THREE.CylinderGeometry(.012, .016, .1, 12).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: i ? '#c8553d' : '#2f7fb8', roughness: .5 })));
   const cham = new THREE.Mesh(new THREE.SphereGeometry(.009, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffb300', depthTest: false })); cham.renderOrder = 5; cham.visible = false; phong.add(cham); return { c, que, cham, truoc: false }; });
 function tim() { // vật đang bị tia chĩa vào: ô trên bảng hoặc hộp thuốc
-  const hs = ray.intersectObjects([bang.m, ...(S?.buoc === 'lay' ? HOP.map(h => h.m) : [])], false)[0]; if (!hs) return null;
-  if (hs.object === bang.m) { const x = hs.uv.x * W, y = (1 - hs.uv.y) * H, i = NUT.findIndex(n => n.fn && x >= n.x && x <= n.x + n.w && y >= n.y && y <= n.y + n.h); return { diem: hs.point, xa: hs.distance, nut: i }; }
-  return { diem: hs.point, xa: hs.distance, hop: HOP.find(h => h.m === hs.object) };
+  const ds = [bang.m, ...(S?.buoc === 'lay' ? HOP.map(h => h.m) : [])]; if (the.m.visible) ds.push(the.m); for (const c of CUA) ds.push(...c.luoi); if (luoiThuoc && TH) ds.push(luoiThuoc);
+  const tatCa = ray.intersectObjects(ds, false), hs = tatCa.find(h => h.object === the.m) || tatCa[0]; if (!hs) return null; const k = { diem: hs.point, xa: hs.distance, nut: -1 };
+  if (hs.object === the.m) k.dong = k.co = true;
+  else if (hs.object === bang.m) { const x = hs.uv.x * W, y = (1 - hs.uv.y) * H; k.nut = NUT.findIndex(n => n.fn && x >= n.x && x <= n.x + n.w && y >= n.y && y <= n.y + n.h); k.co = k.nut >= 0; }
+  else if (hs.object.userData.cua) { k.cua = hs.object.userData.cua; k.laKhoa = hs.object === k.cua.oKhoa; k.co = true; }
+  else if (hs.object === luoiThuoc) { const x = hs.uv.x * TH.K, y = hs.uv.y * TH.K, i = Math.floor(y / TH.CH) * TH.COT + Math.floor(x / TH.CW); if (y < TH.CH * Math.ceil(TH.ds.length / TH.COT) && TH.ds[i]) { k.thuoc = i; k.co = true; } }
+  else { k.hop = HOP.find(h => h.m === hs.object); k.co = true; }
+  return k;
 }
-function bam(k) { if (!k) return; if (k.hop) { S.lay.has(k.hop.k) ? S.lay.delete(k.hop.k) : S.lay.add(k.hop.k); datHop(); ve(); } else if (k.nut >= 0) NUT[k.nut].fn(); }
+function bamCua(k) { const c = k.cua;
+  if (c.khoa && !c.daMoKhoa) { if (!k.laKhoa) return baoTin('Tủ đang khóa', 'Thuốc kiểm soát đặc biệt để trong tủ riêng có khóa. Chĩa vào ổ khóa ở mép cửa rồi bóp cò để mở khóa.', k.diem); c.daMoKhoa = true; c.mo = true; c.oKhoa.material.color.set('#1f9d55'); return; }
+  c.mo = !c.mo; if (!c.mo && c.khoa) { c.daMoKhoa = false; c.oKhoa.material.color.set('#16181a'); } }
+function bam(k) { if (!k || !k.co) return; if (k.dong) { the.m.visible = false; return; } if (k.cua) return bamCua(k); if (k.thuoc != null) return theThuoc(k.thuoc, k.diem); if (k.hop) { S.lay.has(k.hop.k) ? S.lay.delete(k.hop.k) : S.lay.add(k.hop.k); datHop(); ve(); } else if (k.nut >= 0) NUT[k.nut].fn(); }
 const nutRa = taoNutThoat(() => thoatKinh(renderer, () => { location.href = './#nhathuoc'; }), .34, true); nutRa.m.position.set(1.75, 2.48, -3.0); phong.add(nutRa.m); nutRa.que.forEach(l => phong.add(l));
-function docTay() { let chi = -1; nutRa.capNhat(DK.map(d => ({ src: d.c.userData.src, tro: d.c })));
+/* ---------- đi lại trong phòng ---------- */
+const _p = V(0, 0, 0), _f = V(0, 0, 0), VAT = [[-1.05, 1.05, -1.275, -.625]], TRON = [[1.35, -.55, .8], [-.95, -1.55, .4]], GAN = .3;
+function giuTrong(p) {
+  for (const [x0, x1, z0, z1] of VAT) if (p.x > x0 - GAN && p.x < x1 + GAN && p.z > z0 - GAN && p.z < z1 + GAN) { const d = [p.x - (x0 - GAN), (x1 + GAN) - p.x, p.z - (z0 - GAN), (z1 + GAN) - p.z], i = d.indexOf(Math.min(...d)); if (i === 0) p.x = x0 - GAN; else if (i === 1) p.x = x1 + GAN; else if (i === 2) p.z = z0 - GAN; else p.z = z1 + GAN; }
+  for (const [x, z, r] of TRON) { const dx = p.x - x, dz = p.z - z, d = Math.hypot(dx, dz); if (d < r && d > 1e-4) { p.x = x + dx / d * r; p.z = z + dz / d * r; } }
+  p.x = Math.min(1.9, Math.max(-1.72, p.x)); p.z = Math.min(1.6, Math.max(-2.4, p.z)); }
+function di(ax, ay, dt) { camera.getWorldPosition(_p); camera.getWorldDirection(_f); _f.y = 0; if (_f.lengthSq() < 1e-6) return; _f.normalize(); const v = 1.3 * dt, x0 = _p.x, z0 = _p.z; _p.x += (-_f.x * ay - _f.z * ax) * v; _p.z += (-_f.z * ay + _f.x * ax) * v; giuTrong(_p); rig.position.x += _p.x - x0; rig.position.z += _p.z - z0; }
+function xoay(a) { camera.getWorldPosition(_p); const dx = rig.position.x - _p.x, dz = rig.position.z - _p.z, c = Math.cos(a), s = Math.sin(a); rig.position.x = _p.x + dx * c + dz * s; rig.position.z = _p.z - dx * s + dz * c; rig.rotation.y += a; }
+const PHIM = new Set(); addEventListener('keydown', e => PHIM.add(e.code)); addEventListener('keyup', e => PHIM.delete(e.code)); addEventListener('blur', () => PHIM.clear());
+function docTay(dt) { let chi = -1; nutRa.capNhat(DK.map(d => ({ src: d.c.userData.src, tro: d.c })));
   for (const d of DK) { const src = d.c.userData.src, gp = src?.gamepad; d.c.visible = !!src; d.cham.visible = false; if (!gp) { d.truoc = false; continue; } const b = src.handedness === 'left' ? 'L' : 'R', v = (gp.buttons[0]?.value || 0) > .5;
     _m.identity().extractRotation(d.c.matrixWorld); ray.ray.origin.setFromMatrixPosition(d.c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(_m); const k = tim(); d.que.scale.z = k ? k.xa : 2.5; if (k) { d.cham.visible = true; d.cham.position.copy(k.diem); if (k.nut >= 0) chi = k.nut; }
-    if (v && !d.truoc && !nutRa.nuot[b] && k && (k.hop || k.nut >= 0)) { gp.hapticActuators?.[0]?.pulse?.(.5, 30); bam(k); } d.truoc = v; const cy = gp.axes[3] || 0; if (Math.abs(cy) > .6) rig.position.y = Math.min(.35, Math.max(-.45, rig.position.y - cy * .004)); }
+    if (v && !d.truoc && !nutRa.nuot[b] && k && k.co) { gp.hapticActuators?.[0]?.pulse?.(.5, 30); bam(k); } d.truoc = v; const cx = gp.axes[2] || 0, cy = gp.axes[3] || 0;
+    if (b === 'L') { if (Math.hypot(cx, cy) > .2) di(cx, cy, dt); } else { if (Math.abs(cx) > .7 && !d.daXoay) { xoay(-Math.sign(cx) * Math.PI / 6); d.daXoay = true; } else if (Math.abs(cx) < .3) d.daXoay = false; if (Math.abs(cy) > .6 && Math.abs(cx) < .4) rig.position.y = Math.min(.35, Math.max(-.45, rig.position.y - cy * .004)); } }
   if (chi !== chiVao) { chiVao = chi; ve(); } }
 // máy tính: kéo chuột để nhìn quanh, bấm để chọn
 let keo = null, daKeo = false; const nhin = [-.06, 0], chuot = new THREE.Vector2();
 const tiaChuot = e => { chuot.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(chuot, camera); return tim(); };
 canvas.addEventListener('pointerdown', e => { keo = [e.clientX, e.clientY]; daKeo = false; });
-canvas.addEventListener('pointermove', e => { if (renderer.xr.isPresenting) return; if (keo && (daKeo || Math.hypot(e.clientX - keo[0], e.clientY - keo[1]) > 6)) { daKeo = true; nhin[1] -= (e.clientX - keo[0]) * .003; nhin[0] = Math.min(.9, Math.max(-.9, nhin[0] - (e.clientY - keo[1]) * .003)); keo = [e.clientX, e.clientY]; return; } const k = tiaChuot(e), i = k && k.nut >= 0 ? k.nut : -1; canvas.style.cursor = k && (k.hop || i >= 0) ? 'pointer' : 'grab'; if (i !== chiVao) { chiVao = i; ve(); } });
+canvas.addEventListener('pointermove', e => { if (renderer.xr.isPresenting) return; if (keo && (daKeo || Math.hypot(e.clientX - keo[0], e.clientY - keo[1]) > 6)) { daKeo = true; nhin[1] -= (e.clientX - keo[0]) * .003; nhin[0] = Math.min(.9, Math.max(-.9, nhin[0] - (e.clientY - keo[1]) * .003)); keo = [e.clientX, e.clientY]; return; } const k = tiaChuot(e), i = k && k.nut >= 0 ? k.nut : -1; canvas.style.cursor = k && k.co ? 'pointer' : 'grab'; if (i !== chiVao) { chiVao = i; ve(); } });
 canvas.addEventListener('pointerup', e => { if (!daKeo && !renderer.xr.isPresenting) bam(tiaChuot(e)); keo = null; });
 
 /* ---------- vòng lặp ---------- */
 const dh = new THREE.Clock();
-function buoc(dt) { if (renderer.xr.isPresenting) docTay(); else camera.rotation.set(nhin[0], nhin[1], 0, 'YXZ'); const a = 1 - Math.exp(-dt * 9); for (const h of HOP) { h.m.position.lerp(h.dich, a); h.m.quaternion.slerp(h.qDich, a); } nutRa.m.visible = renderer.xr.isPresenting; }
+function buoc(dt) { if (renderer.xr.isPresenting) docTay(dt); else { camera.rotation.set(nhin[0], nhin[1], 0, 'YXZ'); const ax = (PHIM.has('KeyD') || PHIM.has('ArrowRight') ? 1 : 0) - (PHIM.has('KeyA') || PHIM.has('ArrowLeft') ? 1 : 0), ay = (PHIM.has('KeyS') || PHIM.has('ArrowDown') ? 1 : 0) - (PHIM.has('KeyW') || PHIM.has('ArrowUp') ? 1 : 0); if ((ax || ay) && document.body.classList.contains('chay')) di(ax, ay, dt); }
+  const b_ = 1 - Math.exp(-dt * 6); for (const c of CUA) c.ban.rotation.y += ((c.mo ? -1.9 : 0) - c.ban.rotation.y) * b_; const a = 1 - Math.exp(-dt * 9); for (const h of HOP) { h.m.position.lerp(h.dich, a); h.m.quaternion.slerp(h.qDich, a); } nutRa.m.visible = renderer.xr.isPresenting; }
 renderer.setAnimationLoop(() => { buoc(Math.min(.05, dh.getDelta())); renderer.render(phong, camera); });
 
 /* ---------- vào bài ---------- */
@@ -224,5 +266,5 @@ const batDau = () => { moTieng(); document.body.classList.add('chay'); };
 $('may').onclick = batDau;
 $('kinh').onclick = async () => { batDau(); try { const s = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] }); renderer.xr.setReferenceSpaceType('local-floor'); renderer.xr.setFoveation(.5); await renderer.xr.setSession(s); camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0); rig.position.set(0, 0, .35); s.addEventListener('end', () => { camera.position.set(0, 1.6, .35); rig.position.set(0, 0, 0); coDan(); }); } catch (e) { $('kinh').textContent = 'Không vào được kính'; } };
 if (navigator.xr?.isSessionSupported) navigator.xr.isSessionSupported('immersive-vr').then(ok => { $('kinh').disabled = !ok; $('kinh').textContent = ok ? 'Vào kính VR' : 'Không thấy kính VR'; }).catch(() => { $('kinh').textContent = 'Không thấy kính VR'; }); else $('kinh').textContent = 'Không thấy kính VR';
-ve(); Promise.all([fetch('ca/toaNhi.json').then(r => r.json()), sanSang]).then(([d]) => { DL = d; ve(); if (Q.get('toa')) moToa(Q.get('toa')); }).catch(e => { const g = bang.g; dau(g, 'Nhà thuốc', ''); vietGoi(g, 'Không đọc được dữ liệu toa thuốc: ' + e.message, 40, 140, W - 80, 40, { mau: '#a5301f' }); bang.ve(); });
-window.nt = { THREE, renderer, phong, camera, rig, bang, HOP, get S() { return S; }, get NUT() { return NUT; }, get DL() { return DL; }, moToa, ve, cham, bam, datHop, NN, nhin };
+ve(); Promise.all([fetch('ca/toaNhi.json').then(r => r.json()), sanSang, fetch('ca/thuocNhaThuoc.json').then(r => r.json()).then(d => { TH = d; }).catch(() => { }), fetch('ca/thuocThongTin.json').then(r => r.json()).then(d => { TT = d; }).catch(() => { })]).then(([d]) => { DL = d; ve(); if (Q.get('toa')) moToa(Q.get('toa')); }).catch(e => { const g = bang.g; dau(g, 'Nhà thuốc', ''); vietGoi(g, 'Không đọc được dữ liệu toa thuốc: ' + e.message, 40, 140, W - 80, 40, { mau: '#a5301f' }); bang.ve(); });
+window.nt = { THREE, renderer, phong, camera, rig, bang, HOP, get S() { return S; }, get NUT() { return NUT; }, get DL() { return DL; }, moToa, ve, cham, bam, datHop, NN, nhin, CUA, the, tim, ray, di, xoay, get TH() { return TH; }, get luoiThuoc() { return luoiThuoc; } };

@@ -313,3 +313,11 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - [DUYỆT] Tên trên hộp là tên hoạt chất, không ghi hàm lượng; tên hãng (TLS Pharma, DNC Care, Sen Việt, An Nhi, Mộc Lam, Bình Minh) là giả định, không dùng nhãn hiệu có thật. Cách xếp hoạt chất vào khu kê đơn, không kê đơn, kiểm soát đặc biệt là đề xuất của máy, chờ thầy rà theo danh mục Bộ Y tế. Thầy ghi "GDP"; tôi bố trí theo cách chia khu của nhà thuốc bán lẻ (GPP), chờ thầy xác nhận.
 - Thêm tủ "VẬT TƯ Y TẾ · DỊCH TRUYỀN" ở tường trái (găng tay; bơm tiêm, kim tiêm; dây truyền, vật tư tiêm truyền; dịch truyền; vật tư khác). Phòng nay có 7 tủ, 463 hộp, 132 nhãn. Thùng biệt trữ và máy lạnh dời về phía sau bên trái. [DUYỆT] dịch truyền là thuốc, đang để chung tủ vật tư theo yêu cầu; chờ thầy xác nhận.
 - Kệ "THUỐC CẤP PHÁT THEO TOA": tầng trên cùng và tầng dưới xếp hộp trang trí (không bấm được); hai tầng giữa có nhãn "Thuốc của toa đang cấp phát", dành cho hộp thuốc của bài. Phòng nay 502 hộp.
+
+## 30/12/2026 (khuya): Nhà thuốc, tủ lạnh, tủ khóa, đi lại, thẻ thông tin thuốc
+- Tủ lạnh "THUỐC BẢO QUẢN LẠNH" ở tường trái (insulin, liraglutid, huyết thanh kháng độc tố uốn ván, erythropoietin, oxytocin, latanoprost), cửa mở đóng được. Insulin chuyển từ tủ kê đơn sang tủ lạnh.
+- Tủ "THUỐC KIỂM SOÁT ĐẶC BIỆT": cửa kính có bản lề và ổ khóa. Bấm vào cửa khi đang khóa thì báo "Tủ đang khóa"; bấm vào ổ khóa thì mở khóa và mở cửa; bấm lần nữa thì đóng và khóa lại.
+- Đi lại: cần gạt tay trái để đi, cần gạt tay phải gạt ngang xoay 30 độ, đẩy dọc chỉnh độ cao; máy tính dùng W A S D hoặc mũi tên. Có chặn tường, quầy, kệ cấp phát, người nhà.
+- Bấm vào hộp thuốc bất kỳ (518 hộp, 140 nhãn) mở thẻ thông tin: vị trí khu và nhóm, công dụng, chỉ định, chống chỉ định, liều người lớn, liều trẻ em, cách dùng, nguồn. Danh sách hộp ở `ca/thuocNhaThuoc.json` (máy sinh từ `veNhanThuoc.py`); nội dung chuyên môn ở `ca/thuocThongTin.json`, khóa là tên hoạt chất.
+- [DUYỆT] Nội dung chuyên môn: mới có 3 thuốc mẫu (Paracetamol, Ibuprofen, Oresol), ghi "ĐỀ XUẤT, CHỜ DUYỆT" ngay trên thẻ, nguồn: Dược thư Quốc gia Việt Nam, Bộ Y tế (hướng dẫn Dengue), WHO (tiêu chảy 2005). 137 nhãn còn lại hiện "Chưa có nội dung", chờ thầy quyết cách soạn. Danh sách thuốc để tủ lạnh cũng là đề xuất, chờ duyệt.
+- Đã thử trên máy tính: mở tủ lạnh, mở khóa và khóa lại tủ, thẻ thuốc, chặn tường. CHƯA thử trong kính.
