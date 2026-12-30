@@ -370,3 +370,4 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Đã thử bằng lệnh trên máy tính: 10 bài chạy hết với luồng mới, 100 điểm khi làm đúng; véo sai vị trí, sai hướng, chưa đủ một giây đều bị bắt. Chưa thử trong kính.
 - [CHỜ DUYỆT] Lời mô tả thao tác từng dấu hiệu (ngoài véo da) viết theo tài liệu huấn luyện IMCI của WHO vì tài liệu bộ môn không tả. Thời gian mô phỏng: ấn tìm phù 3 giây, nếp da mất chậm 1,2 giây, rất chậm 3 giây, nhanh 0,2 giây. Thao tác chưa đạt lần đầu tính nửa điểm.
 - Chưa thể hiện được bằng hình: mắt trũng, phỏng nước tay chân miệng, ban sởi, chấm xuất huyết, vết lõm khi phù, lòng bàn tay mở ngửa; các dấu hiệu này vẫn báo bằng chữ sau khi khám đúng vùng. Trẻ vẫn nằm đầu cao trên giường cá voi, chưa nằm thẳng như tài liệu yêu cầu khi véo da.
+- 31/12/2026: bỏ chữ "nên làm" cạnh các việc khám; khung phóng to có hàng nút Gần, Xa, Xoay trái, Xoay phải, Lên, Xuống, Đặt lại. Thử bằng lệnh trên máy tính, chưa thử trong kính.
