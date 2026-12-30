@@ -18,4 +18,5 @@ Công cụ dựng (không đi kèm app): Blender và MPFB (GPL), MCP for Blender
 Nệm, chăn, gối và bóng đổ trong phòng: tự dựng và nung bằng Blender.
 Sản phụ và chị gái: tự làm áo bệnh viện, nhãn, vòng tay, dụng cụ, bọt mép, mặt nạ màu da `mohinh/matNaSp.ktx2`, tư thế, cử động co giật, màu áo chị gái. Nệm giường Sản dựng bằng mã (`giuongSan.js`).
 Người bệnh nam (bài kim luồn): dựng bằng MPFB, da `young_asian_male`, tóc `short01`, lông mày, lông mi, răng, lưỡi, mắt từ gói tài nguyên MakeHuman (CC0). Tự làm: bộ pyjama kẻ sọc, nhãn, vòng tay, nét mặt đau và lo sợ, tư thế. Dụng cụ, phòng, giường trong `kimLuon.js` và `kimLuonDo.js` tự dựng bằng mã.
+Giọng đọc bài truyền máu và các câu nhắc thêm (`audio/truyenmau.*`): cùng Piper vi_VN vais1000 (dữ liệu VAIS-1000, CC BY 4.0), tạo ngày 30/12/2026.
 Giọng đọc bài kim luồn: Piper vi_VN vais1000 (dữ liệu VAIS-1000, CC BY 4.0), chạy trên máy; giọng người bệnh là cùng giọng đã hạ cao độ.

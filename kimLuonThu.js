@@ -11,7 +11,7 @@ export function chayNam({ hat = 1, tran = false, rung = .003 } = {}) {
   const nam = b => { tay[b].co = 1; tay[b].nam = 1; buoc(3); }, tha = b => { tay[b].co = 0; tay[b].nam = 0; buoc(15); }, nhat = (b, d) => { if (typeof d === 'string') d = theoMa[d]; tha(b); di(b, k.viTri(d)); nam(b); return tay[b].cam === d; }, can = (ten, v) => { log[ten] = v; };
   const huong = (b, g) => { const n = k.tren(T, k.matDa(T, .05, 0, 0)).n.clone(), r = g * Math.PI / 180, h = T.a.clone().negate().multiplyScalar(Math.cos(r)).addScaledVector(n, -Math.sin(r)); tay[b].q.setFromRotationMatrix(new THREE.Matrix4().lookAt(V(), h, n)); };
   const thung = ma => CHO[ma].o.localToWorld(V(0, CHO[ma].o.mieng[1] + .05, 0)), da = (t, x = 0, cao = 0) => k.matDa(T, t, T.uV(t) + x, cao), zcua = d => V(0, 0, 1).applyQuaternion(d.o.quaternion), nghi = b => di(b, V(b === 'R' ? .3 : -.1, 1.35, .15));
-  k.chonHang({ k: 'tenMo' }); k.chonHang({ k: 'khop' }); k.so = 10; k.layVat('R', CHO.gel); k.layVat('R', CHO.gang);
+  k.chonHang({ k: 'tenMo' }); k.chonHang({ k: 'khop' }); k.so = 10; k.veSinhTay(); k.layVat('R', CHO.gang);
   // garô: thả ra ở cánh tay là buộc
   can('cầm garô', nhat('R', 'garo')); di('R', k.matDa(T, -.25, 0, .01)); tha('R'); can('thả garô thì buộc', !!T.garo);
   can('cầm bông', nhat('R', 'bong1')); di('R', da(.05, 0, .003)); buoc(450); di('R', thung('layNhiem')); tha('R'); can('bông vào thùng', c.kt.rac.dung === 1 && c.kt.rac.sai === 0); nghi('R'); buoc(400); can('sát khuẩn đủ', T.sat.giay >= 30 && T.sat.kho >= 30 && !T.sat.cham);
@@ -24,7 +24,7 @@ export function chayNam({ hat = 1, tran = false, rung = .003 } = {}) {
   // chuyển máu qua ống bỏ qua; bỏ kim
   d.ml = 0; di('R', thung('sacNhon')); tha('R'); can('kim vào hộp sắc nhọn', c.mau.boKim === true); nghi('R');
   // kim luồn
-  k.layVat('R', CHO.layNhiem); k.layVat('R', CHO.gel); k.layVat('R', CHO.gang); nhat('R', 'garo'); di('R', k.matDa(T, .15, 0, .01)); tha('R'); nhat('R', 'bong2'); di('R', da(.45, 0, .003)); buoc(450); di('R', thung('layNhiem')); tha('R'); nghi('R'); buoc(400);
+  k.layVat('R', CHO.layNhiem); k.veSinhTay(); k.layVat('R', CHO.gang); nhat('R', 'garo'); di('R', k.matDa(T, .15, 0, .01)); tha('R'); nhat('R', 'bong2'); di('R', da(.45, 0, .003)); buoc(450); di('R', thung('layNhiem')); tha('R'); nghi('R'); buoc(400);
   const e = theoMa.kl20; can('cầm kim luồn', nhat('R', e)); k.chonHang({ k: 'baoDam' }); huong('R', 22); di('R', da(.45, -.004, .02)); di('R', da(.45, -.004, -.004), 24); buoc(20); can('kim luồn thấy máu', c.kl.trung && !!e.ghim); huong('R', 10); buoc(40); can('hạ góc', c.kl.trung); tha('R'); nghi('R'); buoc(200); can('buông tay, kim luồn còn nguyên', !!e.ghim && c.kl.trung && !c.kl.hong);
   di('L', e.o.localToWorld(V(0, .004, .034))); nam('L'); can('nắm cánh ống nhựa', tay.L.cam?.ma === 'pit'); dich('L', zcua(e).multiplyScalar(-.05), 200); can('luồn hết', c.kl.luon >= 1); tha('L'); k.thaoGaro(T); di('L', da(.33, 0, .01)); tay.L.co = 1; tay.L.nam = 1; buoc(5);
   can('nắm lại nòng', nhat('R', e)); dich('R', zcua(e).multiplyScalar(.05), 40); can('rút nòng, ống nhựa ở lại', c.kl.xong && !!T.kimLuon && e.loai === 'nong'); can('ấn chặn', c.kl.anChan); tha('L'); nghi('L'); di('R', thung('sacNhon')); tha('R'); can('nòng vào hộp sắc nhọn', c.kl.boNong === true);
@@ -42,6 +42,7 @@ export function chayTheoDau() {
   let truoc = '', lap = 0;
   for (let v = 0; v < 260; v++) { k.tt.nhac = null; k.capNhatHang(); const ten = k.goiY()[0], s = k.chiDan(), khoa = ten + (s.vat?.ten || '') + (s.tenCho || ''); if (khoa === truoc) { if (++lap > 7) { nk.push('KẸT: ' + khoa); break; } } else { lap = 0; nk.push(khoa); } truoc = khoa;
     if (ten === 'Hoàn tất' && s.vat?.k === 'nop') break;
+    if (ten === 'Chà hai bàn tay') { const G = V(.05, 1.25, .1); di('R', G.clone().add(V(.05, 0, 0))); di('L', G.clone().add(V(-.05, 0, 0))); for (let i = 0; i < 30 && k.RUA.dang; i++) { nhich('R', V(0, i % 2 ? .05 : -.05, 0), 12); } di('L', V(-.2, 1.3, .1)); di('R', V(.25, 1.3, .2)); continue; }
     if (s.vat?.k) { const h = k.HANG.find(r => r.k === s.vat.k), P = s.vat.p(); if (!h || !P || k.HANG.length > 11) { nk.push(`THIẾU DÒNG ${s.vat.k} (${k.HANG.length} dòng)`); break; } if (s.vat.k !== 'ky' && !s.vat.k.startsWith('hs:')) lap = 0; k.chonHang(h); buoc(2); continue; }
     if (/^Đọc nhãn/.test(s.vat?.ten || '')) { s.vat.d.daXem = true; c.xem.add(s.vat.d.ma); continue; } if (/Chờ/.test(s.tenCho || '')) { buoc(120); continue; }
     if (/^Mở: bấm/.test(s.vat?.ten)) { const n = k.nutGiot().find(x => x.d.v === 10); di('R', n.p); for (let i = 0; i < 6; i++) { bop('R'); tha('R'); } buoc(400); continue; } if (/^Bấm KHÓA|^Bấm CHỐT/.test(s.vat?.ten)) { di('R', k.nutGiot().find(x => x.d.v === (/KHÓA/.test(s.vat.ten) ? 'khoa' : 'chot')).p); bop('R'); tha('R'); continue; } if (s.vat?.ten === 'Chỉnh số giọt') { const e = (k.tm ? k.tm.dich() : k.GIOT_PHUT) - DT.chay; di('R', k.nutGiot().find(x => x.d.v === (e > 9 ? 10 : e > 0 ? 1 : -1)).p); bop('R'); tha('R'); if (Math.abs(e) > 9 && e > 0) lap = 0; continue; }

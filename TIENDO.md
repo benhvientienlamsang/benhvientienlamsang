@@ -262,3 +262,8 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Bảng kiểm 15 mục, tách thành từng tiêu chí đạt hoặc không (`bangKiemTM.js`). Trong kính: chọn "Xem bảng kiểm" ở bảng bên phải để xem khi đang làm; nộp bài thì bảng hiện kết quả.
 - `bangKiemTruyenMau.html`: xem kết quả lần gần nhất trên thiết bị đó, in ra, hoặc in bảng trống để giảng viên chấm tay. Tên người học điền trực tiếp trên trang, không lưu.
 - Icon ứng dụng mới (bác sĩ đeo kính, chữ VR BVTLS): `img/vrbvtls*.png`. Hai tệp `img/icon192.png`, `img/icon512.png` không còn dùng.
+
+## Rửa tay bằng động tác, giọng đọc truyền máu (30/12/2026)
+- Bốn bài Điều dưỡng: chọn chai sát khuẩn xong phải đưa hai tay lại chà vào nhau, đủ 30 giây (đồng hồ bài chạy nhanh gấp 6; đứng yên thì chậm hơn) mới tính là đã vệ sinh tay. Có bọt, tiếng chà, rung tay cầm. Đang cầm dụng cụ thì phải đặt xuống trước.
+- Giọng đọc: `audio/truyenmau.mp3`, `audio/truyenmau.json`, 64 câu (hướng dẫn truyền máu, lời người bệnh, các câu nhắc trước đây chưa có tiếng). Sửa lời hướng dẫn thì phải tạo lại giọng câu đó. Chuông báo khi có phản ứng, tiếng báo khi qua bước mới.
+- Người máy thử `chayTheoDau()` làm cả động tác chà tay. Giọng chưa được người nghe kiểm tra.
