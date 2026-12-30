@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { khoiNap, napGlb } from './nap.js';
 import { nhanHieu, bienTen, gan } from './hieu.js';
-import * as DO_ from './kimLuonDo.js?v=4';
+import * as DO_ from './kimLuonDo.js?v=5';
 import { taoNutThoat, thoatKinh } from './nutThoat.js?v=2';
 import { taoTM, TEN_NANG_TM, HO_SO_TM } from './truyenMau.js?v=3';
 import { BanTay, docKhop, thTayTran } from './banTay.js?v=1';
