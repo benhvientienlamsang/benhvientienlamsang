@@ -257,3 +257,8 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Hồ sơ: trước đây bảng chỉ hiện 6 dòng nên dòng "Ký tên" bị cắt mất, người học kẹt lại. Nay hiện đủ, có dòng quay lại bảng ngoài, mũi tên chỉ đúng từng dòng cần chọn.
 - Máu ở chỗ chọc: lau bằng gòn hoặc gạc thì sạch, giữ khoảng 3 giây thì cầm máu; vết kim và quầng đỏ còn lại.
 - Ứng dụng cài về đổi tên thành VR BVTLS. Màn hình tải về ghi rõ còn một bước cài vào Thư viện; lời mời cài của trình duyệt được bắt sớm hơn. Chưa xác nhận được trên kính thật.
+
+## Bảng kiểm truyền máu, icon mới (30/12/2026)
+- Bảng kiểm 15 mục, tách thành từng tiêu chí đạt hoặc không (`bangKiemTM.js`). Trong kính: chọn "Xem bảng kiểm" ở bảng bên phải để xem khi đang làm; nộp bài thì bảng hiện kết quả.
+- `bangKiemTruyenMau.html`: xem kết quả lần gần nhất trên thiết bị đó, in ra, hoặc in bảng trống để giảng viên chấm tay. Tên người học điền trực tiếp trên trang, không lưu.
+- Icon ứng dụng mới (bác sĩ đeo kính, chữ VR BVTLS): `img/vrbvtls*.png`. Hai tệp `img/icon192.png`, `img/icon512.png` không còn dùng.
