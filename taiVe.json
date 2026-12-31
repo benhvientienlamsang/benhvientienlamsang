@@ -126,7 +126,7 @@
 ["ca/thuocNhaThuoc.json",28019],
 ["ca/thuocThongTin.json",151044],
 ["VRimci.html",4112],
-["imci.js",63507],
+["imci.js",66908],
 ["ca/imci.json",32742],
 ["mohinh/phongImci.glb",3460580],
 ["mohinh/aoMeTron.jpg",76339],
@@ -134,4 +134,5 @@
 ["img/bai/imci.webp",75522],
 ["audio/imci.json",2935],
 ["audio/imci.mp3",385944],
-["mohinh/banTayKham.glb",198204]]
+["khamTre.js",35886],
+["mohinh/banTayNguoi.glb",120328]]

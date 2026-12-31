@@ -377,3 +377,15 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - 31/12/2026: áp phích thở nhanh vẽ lại theo bảng thầy gửi: < 2 tháng > 60; 2-12 tháng > 50; 1-5 tuổi > 40; 6-8 tuổi > 30; > 8 tuổi > 20 lần/phút. [CHỜ DUYỆT] áp phích ghi dấu ">" theo bảng của thầy, còn bảng phân loại và lời giải thích trong ca/imci.json vẫn ghi "từ 50 (40) lần/phút trở lên" theo tài liệu HLKN2 IMCI; chưa sửa phần này, chờ thầy quyết.
 - 31/12/2026: theo ý thầy, trên tường chỉ còn một biển logo DNC và tên bệnh viện (tường trái); bỏ biển nhỏ trên cửa sổ. Biển trên đầu bảng thao tác còn giữ.
 - 31/12/2026: bỏ luôn biển logo trên đầu bảng thao tác theo ý thầy; trong phòng chỉ còn một biển lớn ở tường trái.
+
+## 31/12/2026: IMCI, dựng lại thao tác khám cho nhìn rõ (`khamTre.js`)
+
+- Bỏ dòng "làm trên trẻ" ở bảng và các câu nhắc tương tự; bảng chỉ còn mô tả thao tác.
+- Mỗi việc khám có diễn hoạt riêng: hai bàn tay cử động, trẻ đáp ứng, dụng cụ hiện ra (nhiệt kế, thước MUAC, cốc và thìa), chú thích từng giai đoạn ở đầu khung phóng to. Bước "nhìn" trước đây bấm là xong, nay có góc quay lia qua vùng cần nhìn.
+- Bàn tay mới `mohinh/banTayNguoi.glb` (thay `banTayKham.glb`), có da liền khối và khớp ngón.
+- Khung phóng to lớn hơn, mỗi bước một góc quay (trước đây khám đầu mặt lại nhìn vào đỉnh tóc), chỉ vẽ trẻ, giường, tay và dụng cụ; trong kính vẽ cách một khung hình.
+- Bài có hướng dẫn: chọn việc khám thì chiếu mẫu bằng bàn tay mờ và hiện vòng sáng ở chỗ cần khám. Bài tự làm không có mẫu và vòng sáng.
+- Bấm "Bắt đầu khám" thì đưa người khám tới sát giường. Đếm nhịp thở có khung phóng to ngực bụng.
+- Dấu hiệu nay nhìn thấy được: mắt trũng, chấm xuất huyết cẳng tay, máu mũi, chảy nước mũi, phỏng nước tay chân, loét miệng, lòng bàn tay (ngửa được).
+- Thời gian giữ cò đổi theo diễn hoạt (3,5 đến 5 giây). Đã thử bằng lệnh: 10 bài chạy hết, 100 điểm khi làm đúng; sai vùng, thả sớm vẫn bị bắt. Chưa thử trong kính.
+- [CHỜ DUYỆT] Hình dấu hiệu và cách đặt tay do Claude dựng.
