@@ -66,12 +66,12 @@ let DL = null, S = null; const KQ = { trang: 0 };
 const viec = id => DL.viec.find(v => v.id === id), bang = id => DL.bang.find(b => b.id === id), lop = (b, id) => bang(b).lop.find(l => l.id === id);
 function moCa(id) {
   const c = DL.ca.find(x => x.id === id), xt = {}; for (const b of c.chinh) xt[b] = { ds: xao([...new Set(bang(b).lop.flatMap(l => l.xuTri))]), chon: new Set(), kiem: false };
-  S = { c, hd: c.che === 'hd', buoc: 'gt', nhomXem: 'nh', da: {}, dem: null, chon: {}, bangXem: 'nh', xt, xtTrang: 0, sai: 0, phanHoi: null, diem: null, cho: null, buocTT: 0, benTruoc: null, loiKT: {}, tin: null, veo: null }; CX = null; VEO.gd = null; nepDa.visible = vach.visible = tayK.visible = false; KH?.dung(); dongKinh(); datTre(c); ve(); noi(c.loi);
+  S = { c, hd: c.che === 'hd', buoc: 'gt', nhomXem: 'nh', da: {}, dem: null, chon: {}, bangXem: 'nh', xt, xtTrang: 0, sai: 0, phanHoi: null, diem: null, cho: null, buocTT: 0, lam: {}, vung: null, loiKT: {}, tin: null, veo: null }; CX = null; VEO.gd = null; nepDa.visible = vach.visible = tayK.visible = false; KH?.dung(); dongKinh(); datTre(c); ve(); noi(c.loi);
 }
 const ketQua = id => S.c.kq[id] ?? viec(id).macDinh;
-function lamViec(id) { const v = viec(id); S.nhomXem = v.nhom; S.tin = null; S.cho = null; vach.visible = false; if (v.kieu === 'dem') { S.dem = { chay: false, t: 0, so: 0, xong: false }; S.buoc = 'dem'; KH?.dung(); moKinh('dem', 0, 'Nhìn ngực và bụng trẻ, đếm nhịp thở'); return ve(); }
+function lamViec(id) { const v = viec(id); S.nhomXem = v.nhom; S.vung = null; S.tin = null; S.cho = null; vach.visible = false; if (v.kieu === 'dem') { S.dem = { chay: false, t: 0, so: 0, xong: false }; S.buoc = 'dem'; KH?.dung(); moKinh('dem', 0, 'Nhìn ngực và bụng trẻ, đếm nhịp thở'); return ve(); }
   KH?.dung(); dongKinh();
-  if (THAO_TAC[id] && KH) { S.cho = id; S.buocTT = 0; S.benTruoc = null; if (id === 'tc6' && !MB) matBung(); chuanBi(); return ve(); } // việc khám: phải làm trên người trẻ
+  if (THAO_TAC[id] && KH) { S.cho = id; if (S.da[id]) delete S.lam[id]; S.buocTT = buocChua(id); if (id === 'tc6' && !MB) matBung(); chuanBi(); return ve(); } // việc khám: phải làm trên người trẻ
   S.da[id] = ketQua(id); noi(loiMe(S.da[id])); ve(); }
 const conThieu = () => S.c.can.filter(i => !S.da[i]);
 
@@ -101,20 +101,20 @@ function veChon(g) {
 function veGT(g) {
   const c = S.c; dau(g, tenBai(), 'Tiếp nhận'); hop(g, 40, 120, W - 80, 250, '#ffffff', '#c4d6d3'); vietGoi(g, c.tre + ', mẹ bế đến khám', 70, 142, W - 140, 44, { dam: true, mau: '#0b4a4f' }); vietGoi(g, 'Mẹ nói:', 70, 212, 200, 34, { dam: true }); vietGoi(g, '“' + c.loi + '”', 70, 258, W - 140, 38);
   let y = 400; y = vietGoi(g, S.hd ? 'Bài có hướng dẫn' : 'Bài tự làm', 40, y, W - 80, 38, { dam: true, mau: '#0b4a4f' }) + 6;
-  for (const s of S.hd ? ['Làm lần lượt theo bảng IMCI: dấu hiệu nguy hiểm toàn thân, ho hoặc khó thở, tiêu chảy, sốt, dinh dưỡng và thiếu máu, tiêm chủng.', 'Mỗi nhóm có ô gợi ý cách hỏi và khám.', 'Khi phân loại và chọn xử trí, bảng báo đúng sai ngay và nêu dấu hiệu của từng phân loại.'] : ['Tự quyết định hỏi gì, khám gì. Không có gợi ý và không báo đúng sai trong lúc làm.', 'Phân loại đủ mười một mục, chọn xử trí rồi nộp bài.', `Thang điểm: đánh giá ${DL.chamDiem.danhGia}, phân loại ${DL.chamDiem.phanLoai}, xử trí ${DL.chamDiem.xuTri}. Bỏ sót một phân loại màu hồng thì không đạt.`]) y = vietGoi(g, '• ' + s, 60, y, W - 120, 34) + 10;
+  for (const s of S.hd ? ['Hỏi và khám theo thứ tự nào cũng được: chọn việc trên bảng, hoặc chạm thẳng vào vùng muốn khám.', 'Cuối bài có bảng kiểm đối chiếu với quy trình IMCI.', 'Mỗi nhóm có ô gợi ý cách hỏi và khám.', 'Khi phân loại và chọn xử trí, bảng báo đúng sai ngay và nêu dấu hiệu của từng phân loại.'] : ['Tự quyết định hỏi gì, khám gì, chỗ nào trước cũng được. Không có gợi ý và không báo đúng sai trong lúc làm. Cuối bài có bảng kiểm theo quy trình IMCI.', 'Phân loại đủ mười một mục, chọn xử trí rồi nộp bài.', `Thang điểm: đánh giá ${DL.chamDiem.danhGia}, phân loại ${DL.chamDiem.phanLoai}, xử trí ${DL.chamDiem.xuTri}. Bỏ sót một phân loại màu hồng thì không đạt.`]) y = vietGoi(g, '• ' + s, 60, y, W - 120, 34) + 10;
   nut(g, 40, 890, 360, 84, 'Chọn bài khác', () => { S = null; dongKinh(); datTre(null); ve(); }, { px: 32 }); nut(g, 430, 890, 400, 84, 'Nghe lại lời mẹ', () => noi(c.loi), { px: 32 }); nut(g, 1090, 890, 470, 84, 'Bắt đầu khám', () => { S.buoc = 'kham'; toiGiuong(); ve(); }, { px: 40, chon: true });
 }
 function veKham(g) {
   const c = S.c; dau(g, tenBai(), 'Hỏi và khám'); let y = 112;
-  for (const n of DL.nhom) { const ds = DL.viec.filter(v => v.nhom === n.id), xong = ds.filter(v => S.da[v.id]).length; nut(g, 30, y, 430, 92, n.ten, () => { S.nhomXem = n.id; ve(); }, { chon: S.nhomXem === n.id, px: 24, trai: true, phu: `Đã làm ${xong}/${ds.length}`, mau: '#1f5553' }); y += 100; }
+  for (const n of DL.nhom) { const ds = DL.viec.filter(v => v.nhom === n.id), xong = ds.filter(v => S.da[v.id]).length; nut(g, 30, y, 430, 92, n.ten, () => { S.nhomXem = n.id; S.vung = null; ve(); }, { chon: !S.vung && S.nhomXem === n.id, px: 24, trai: true, phu: `Đã làm ${xong}/${ds.length}`, mau: '#1f5553' }); y += 100; }
   const n = DL.nhom.find(x => x.id === S.nhomXem); y = 112;
   const tt = S.cho && THAO_TAC[S.cho], bt = tt && tt[S.buocTT], xr = renderer.xr.isPresenting;
-  const huong = !tt ? (S.hd ? n.hd : null) : bt.k === 'veo' ? (S.hd ? HD_VEO + ' ' : '') + `Giữ cò để véo, thả cò để thả da. ${xr ? 'Xoay cổ tay để đổi hướng nếp véo.' : 'Lăn chuột hoặc bấm phím Q, E để đổi hướng nếp véo.'}` : S.hd ? `${tt.length > 1 ? `Bước ${S.buocTT + 1}/${tt.length}: ` : ''}${bt.n}. ${bt.k === 'giu' ? 'Giữ cò đến khi vòng tròn đầy.' : 'Bóp cò một lần vào vòng sáng.'}` : tt.length > 1 ? `Bước ${S.buocTT + 1}/${tt.length}` : null;
-  if (huong) { const px = tt ? 27 : 26, ch = caoGoi(g, huong, 1040, px); hop(g, 490, y, 1080, ch + 28, tt ? '#e3f0ff' : '#fff6e0', tt ? '#2f7fb8' : '#d9a521'); vietGoi(g, huong, 510, y + 14, 1040, px, { mau: tt ? '#123a5c' : '#5a4300' }); y += ch + 40; }
-  for (const v of DL.viec.filter(x => x.nhom === n.id)) { const da = S.da[v.id], h = caoNut(g, v.ten, 1080, 29, 58); nut(g, 490, y, 1080, h, v.ten, () => lamViec(v.id), { chon: !!da, trai: true, px: 29, mau: '#1f5553', nen: S.cho === v.id ? '#d6e9ff' : null }); y += h + 4; if (da) { const ch = caoGoi(g, da, 1030, 27); hop(g, 520, y, 1050, ch + 16, '#fff4d6'); vietGoi(g, da, 534, y + 8, 1030, 27); y += ch + 22; } else y += 4; }
+  const huong = !tt ? (S.hd ? n.hd : null) : bt.k === 'veo' ? (S.hd ? HD_VEO + ' ' : '') + `Giữ cò để véo, thả cò để thả da. ${xr ? 'Xoay cổ tay để đổi hướng nếp véo.' : 'Lăn chuột hoặc bấm phím Q, E để đổi hướng nếp véo.'}` : S.hd ? `${bt.n}. ${bt.k === 'giu' ? 'Giữ cò đến khi vòng tròn đầy.' : 'Bóp cò một lần vào vòng sáng.'}` : null;
+  if (S.vung) { y = vietGoi(g, `Khám ở ${TEN_VUNG[S.vung]}: chọn việc cần làm`, 490, y + 6, 1080, 34, { dam: true, mau: '#0b4a4f' }) + 14; } else if (huong) { const px = tt ? 27 : 26, ch = caoGoi(g, huong, 1040, px); hop(g, 490, y, 1080, ch + 28, tt ? '#e3f0ff' : '#fff6e0', tt ? '#2f7fb8' : '#d9a521'); vietGoi(g, huong, 510, y + 14, 1040, px, { mau: tt ? '#123a5c' : '#5a4300' }); y += ch + 40; }
+  for (const v of S.vung ? viecO(S.vung) : DL.viec.filter(x => x.nhom === n.id)) { const da = S.da[v.id], nl = S.lam[v.id]?.size || 0, tong = THAO_TAC[v.id]?.length || 0, ten = v.ten + (!da && tong > 1 && nl ? ` (đã khám ${nl}/${tong} chỗ)` : ''), h = caoNut(g, ten, 1080, 29, 58); nut(g, 490, y, 1080, h, ten, () => lamViec(v.id), { chon: !!da, trai: true, px: 29, mau: '#1f5553', nen: S.cho === v.id ? '#d6e9ff' : null }); y += h + 4; if (da && !S.vung) { const ch = caoGoi(g, da, 1030, 27); hop(g, 520, y, 1050, ch + 16, '#fff4d6'); vietGoi(g, da, 534, y + 8, 1030, 27); y += ch + 22; } else y += 4; }
   const thieu = S.hd ? conThieu() : [];
   nut(g, 30, 900, 300, 80, 'Lời mẹ lúc đầu', () => noi(c.loi), { px: 28 }); if (S.tin) vietGoi(g, S.tin[1], 350, 906, 720, 25, { dam: true, mau: S.tin[0] ? '#0a5a26' : '#8f1f3d', gian: 1.2 });
-  if (thieu.length) nut(g, 1090, 900, 480, 80, `Còn ${thieu.length} việc nên làm`, () => { S.nhomXem = viec(thieu[0]).nhom; ve(); }, { px: 32 }); else nut(g, 1090, 900, 480, 80, 'Sang phân loại', () => { S.buoc = 'loai'; S.cho = null; KH?.dung(); dongKinh(); ve(); }, { px: 36, chon: true });
+  if (thieu.length && !S.tin) vietGoi(g, `Còn ${thieu.length} việc trong bảng kiểm chưa làm.`, 350, 922, 720, 26, { mau: '#3d5a57' }); nut(g, 1090, 900, 480, 80, 'Sang phân loại', () => { S.buoc = 'loai'; S.cho = S.vung = null; KH?.dung(); dongKinh(); ve(); }, { px: 36, chon: true });
 }
 function veDem(g) {
   const d = S.dem, c = S.c; dau(g, tenBai(), 'Đếm nhịp thở'); vietGoi(g, 'Nhìn ngực và bụng trẻ trên giường khám. Đếm trong đủ 60 giây khi trẻ nằm yên.', 60, 130, W - 120, 38, { dam: true });
@@ -162,7 +162,7 @@ function cham() {
 }
 const so = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
 function veKQ(g) {
-  const c = S.c, D = S.diem, tr = KQ.trang, TR = S.hd ? ['Tổng kết', 'Phân loại', 'Xử trí, nguồn'] : ['Điểm', 'Đáp án phân loại', 'Xử trí, nguồn']; dau(g, tenBai(), TR[tr]);
+  const c = S.c, D = S.diem, tr = KQ.trang, TR = S.hd ? ['Tổng kết', 'Phân loại', 'Xử trí, nguồn', 'Bảng kiểm'] : ['Điểm', 'Đáp án phân loại', 'Xử trí, nguồn', 'Bảng kiểm']; dau(g, tenBai(), TR[tr]);
   if (tr === 0 && !S.hd) {
     hop(g, 50, 116, 520, 300, D.khongDat ? '#a5301f' : '#0b6b62'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; chu(g, 150, true); g.fillText(so(D.tong), 310, 230); chu(g, 40, true); g.fillText('trên ' + D.toiDa + ' điểm', 310, 350);
     if (D.khongDat) { vietGoi(g, 'KHÔNG ĐẠT', 50, 436, 520, 60, { dam: true, mau: '#a5301f', giua: true }); vietGoi(g, 'Bỏ sót phân loại màu hồng: ' + D.sotHong.map(b => lop(b, c.dung[b]).ten).join('; '), 50, 520, 520, 28, { mau: '#a5301f', giua: true }); }
@@ -176,12 +176,16 @@ function veKQ(g) {
     y = vietGoi(g, 'Lập luận của ca', 50, y, W - 100, 36, { dam: true, mau: '#0b4a4f' }) + 4; y = vietGoi(g, c.giaiThich, 50, y, W - 100, 33) + 20; if (S.demSo != null) vietGoi(g, `Nhịp thở bạn đếm: ${S.demSo} lần/phút. Nhịp thở của trẻ: ${c.tho} lần/phút.`, 50, y, W - 100, 32, { dam: true });
   } else if (tr === 1) {
     let y = 106; for (const b of DL.bang) { const dg = lop(b.id, c.dung[b.id]), ch = lop(b.id, S.chon[b.id]), ok = dg === ch; hop(g, 40, y, W - 80, 68, ok ? '#ffffff' : '#fde3ea'); g.fillStyle = MAU[dg.mau]; g.fillRect(40, y, 14, 68); vietGoi(g, b.ten, 70, y + 6, 400, 25, { dam: true }); vietGoi(g, dg.ten, 480, y + 6, 1060, 24, { dam: true, mau: MAU[dg.mau] }); vietGoi(g, ok ? 'Bạn chọn đúng.' : 'Bạn chọn: ' + ch.ten, 480, y + 36, 1060, 23, { mau: ok ? '#3d5a57' : '#8f1f3d' }); y += 72; }
+  } else if (tr === 3) { // bảng kiểm: xếp theo quy trình IMCI, đối chiếu với việc người học đã làm; thứ tự làm chỉ ghi lại, không tính điểm
+    const ds = DL.viec.filter(v => c.can.includes(v.id)), thu = Object.keys(S.da), dat = ds.filter(v => S.da[v.id] && !S.loiKT[v.id]).length, moi = Math.ceil(ds.length / 2); vietGoi(g, `Đạt ${dat}/${ds.length} mục. Thứ tự làm chỉ ghi lại, không tính điểm.`, 40, 106, W - 80, 30, { dam: true, mau: '#0b4a4f' }); const cao = Math.min(82, 740 / moi);
+    ds.forEach((v, i) => { const x = 40 + Math.floor(i / moi) * 770, y = 156 + (i % moi) * cao, da = S.da[v.id], loi = S.loiKT[v.id], nl = S.lam[v.id]?.size || 0, tong = THAO_TAC[v.id]?.length || 0, mau = !da ? '#a5301f' : loi ? '#8a5a00' : '#0a7d33'; hop(g, x, y, 750, cao - 6, da ? (loi ? '#fff3cf' : '#ffffff') : '#fde3ea'); g.fillStyle = mau; g.fillRect(x, y, 12, cao - 6); let px = 25; chu(g, px, true); while (g.measureText(v.ten).width > 710 && px > 17) chu(g, --px, true); vietGoi(g, v.ten, x + 28, y + 7, 9999, px, { dam: true });
+      vietGoi(g, !da ? (nl ? `Chưa đủ: mới khám ${nl}/${tong} chỗ` : 'Chưa làm') : `${loi ? 'Làm được, thao tác chưa đạt ngay lần đầu' : 'Đạt'} · làm thứ ${thu.indexOf(v.id) + 1}`, x + 28, y + 39, 700, 22, { mau }); });
   } else {
     let y = vietGoi(g, c.giaiThich, 50, 108, W - 100, 27) + 12;
     for (const id of c.chinh) { const dg = lop(id, c.dung[id]), x = S.xt[id], ds = new Set(dg.xuTri), thua = [...x.chon].filter(s => !ds.has(s)), thieu = dg.xuTri.filter(s => !x.chon.has(s)); y = vietGoi(g, `Xử trí của ${dg.ten}: ${dg.xuTri.join('; ') || 'không có'}.`, 50, y, W - 100, 26, { dam: true, mau: '#0a5a26' }) + 2; y = vietGoi(g, thua.length || thieu.length ? `${thieu.length ? 'Bạn chọn thiếu: ' + thieu.join('; ') + '. ' : ''}${thua.length ? 'Bạn chọn thừa: ' + thua.join('; ') + '.' : ''}` : 'Bạn chọn đúng tất cả.', 50, y, W - 100, 25, { mau: thua.length || thieu.length ? '#8f1f3d' : '#3d5a57' }) + 12; }
     y = vietGoi(g, 'Nguồn: ' + DL.nguon, 50, y + 6, W - 100, 25, { dam: true, mau: '#0b4a4f' }) + 4; vietGoi(g, DL.trangThai + '.', 50, y, W - 100, 24, { mau: '#3d5a57' });
   }
-  TR.forEach((s, i) => nut(g, 40 + i * 290, 906, 280, 76, s, () => { KQ.trang = i; ve(); }, { chon: tr === i, px: 26 }));
+  [0, 3, 1, 2].forEach((i, j) => nut(g, 40 + j * 236, 906, 228, 76, TR[i], () => { KQ.trang = i; ve(); }, { chon: tr === i, px: 24 }));
   nut(g, 990, 906, 270, 76, 'Làm lại bài này', () => moCa(c.id), { px: 28 }); nut(g, 1280, 906, 280, 76, 'Chọn bài khác', () => { S = null; dongKinh(); datTre(null); ve(); }, { px: 28 });
 }
 
@@ -213,7 +217,7 @@ const THAO_TAC = {
   s4: [{ v: ['nguc', 'bung'], k: 'bam', n: 'Nhìn da toàn thân tìm ban' }, { v: ['dau'], k: 'bam', n: 'Nhìn mắt, mũi của trẻ' }],
   s5: [{ v: ['tay'], k: 'giu', giay: 3, n: 'Sờ bàn tay, bắt mạch quay', tay: 'cham' }, { v: ['chan'], k: 'bam', n: 'Sờ bàn chân xem ấm hay lạnh', tay: 'do' }, { v: ['nguc', 'bung', 'canhTay'], k: 'bam', n: 'Nhìn da tìm chấm, nốt, mảng xuất huyết' }, { v: ['dau'], k: 'bam', n: 'Nhìn mũi và lợi tìm chảy máu' }],
   s6: [{ v: ['tay'], k: 'bam', n: 'Mở lòng bàn tay tìm phỏng nước', tay: 'do' }, { v: ['chan'], k: 'bam', n: 'Nhìn lòng bàn chân, gối tìm phỏng nước' }, { v: ['dau'], k: 'bam', n: 'Nhìn trong miệng tìm vết loét' }],
-  dd1: [{ v: ['chan'], k: 'giu', giay: 3, n: 'Ấn nhẹ ngón trỏ lên mu bàn chân thứ nhất trong vài giây', tay: 'an' }, { v: ['chan'], k: 'giu', giay: 3, khac: true, n: 'Ấn nhẹ ngón trỏ lên mu bàn chân còn lại trong vài giây', tay: 'an' }],
+  dd1: [{ v: ['chan'], k: 'giu', giay: 3, n: 'Ấn nhẹ ngón trỏ lên mu bàn chân phải trong vài giây', tay: 'an' }, { v: ['chan'], k: 'giu', giay: 3, khac: true, n: 'Ấn nhẹ ngón trỏ lên mu bàn chân trái trong vài giây', tay: 'an' }],
   dd2: [{ v: ['canhTay'], k: 'giu', giay: 2, n: 'Quấn thước MUAC quanh điểm giữa cánh tay, vừa khít, không siết', tay: 'do' }],
   tm1: [{ v: ['tay'], k: 'giu', giay: 2, n: 'Đỡ bàn tay trẻ mở ra từ phía bên, không bẻ ngửa các ngón, so với lòng bàn tay mình', tay: 'do' }],
   tc6: [{ v: ['bung'], k: 'veo' }],
@@ -244,7 +248,9 @@ function dongKinh() { K = null; kinh.visible = false; }
 function chupKinh() { if (!kinh.visible || (renderer.xr.isPresenting && nhipVe++ % 2)) return; // trong kính chỉ vẽ lại cách một khung hình để giữ mượt
   const rt = renderer.getRenderTarget(), xr = renderer.xr.enabled; renderer.xr.enabled = false; renderer.setRenderTarget(RT); renderer.render(phong, camK); renderer.setRenderTarget(rt); renderer.xr.enabled = xr; }
 // bước kế tiếp: bài có hướng dẫn thì chiếu mẫu thao tác và hiện vòng sáng ở chỗ cần khám, bài tự làm thì không
-const benKham = () => S.cho === 'dd1' ? (S.benTruoc === 'R' ? 'L' : S.benTruoc === 'L' ? 'R' : 'R') : null;
+const daLam = id => S.lam[id] ??= new Set(), buocChua = id => Math.max(0, THAO_TAC[id].findIndex((_, i) => !daLam(id).has(i))), benKham = () => S.cho === 'dd1' ? (S.buocTT ? 'L' : 'R') : null;
+const buocO = (id, u) => THAO_TAC[id].findIndex((b, i) => !daLam(id).has(i) && b.v.includes(u.vt) && (id !== 'dd1' || (i ? 'L' : 'R') === u.ben)); // bước chưa làm của một việc khám tại vùng vừa chạm
+const viecO = vt => DL.viec.filter(v => THAO_TAC[v.id]?.some(b => b.v.includes(vt)) || (v.id === 'ho2' && (vt === 'nguc' || vt === 'bung')));
 function chuanBi() { const id = S.cho; if (!id) return; if (id === 'tc6') { if (S.hd) moKinh(id, 0, 'Véo da bụng'); return; } if (!S.hd) return; KH.batDau(id, S.buocTT, { mau: true, hd: true, ben: benKham() }); moKinh(id, S.buocTT, ''); }
 function toiGiuong() { camera.getWorldPosition(_p); if (_p.z < -.9 && _p.x < .3) return; if (renderer.xr.isPresenting) { camera.getWorldDirection(_f); xoay(-Math.atan2(-_f.x, -_f.z)); } else { nhin[0] = -.13; nhin[1] = -.24; } camera.updateMatrixWorld(); rig.updateMatrixWorld(true); camera.getWorldPosition(_p); const xr = renderer.xr.isPresenting; rig.position.x += (xr ? -.3 : -.05) - _p.x; rig.position.z += (xr ? -1.12 : -.62) - _p.z; } // đưa người khám tới sát giường
 
@@ -263,17 +269,20 @@ function capNhatTay(dt) { if (!banTay) return; const hien = tayK.visible && !!BT
   const m = MOC[BT.tuThe]; if (m === 'kep') { banTay.getObjectByName('dau1').getWorldPosition(_x); banTay.getObjectByName('dau2').getWorldPosition(_z); _x.add(_z).multiplyScalar(.5); } else banTay.getObjectByName(m).getWorldPosition(_x); banTay.position.add(_z.copy(BT.P).sub(_x)); }
 let CX = null, tayTat = 0;
 const loiKT = id => { S.loiKT[id] = (S.loiKT[id] || 0) + 1; };
-function saiVung(b) { loiKT(S.cho); S.tin = [false, S.hd && b ? `Chưa đúng vùng. Bước này làm ở ${tenVung(b.v)}${b.khac ? ', bên còn lại' : ''}.` : 'Chưa đúng vùng cần khám cho việc này.']; ve(); }
-function nhanTre(k, d) { // bóp cò (hoặc nhấn chuột) lên một vùng cơ thể trẻ
-  if (S?.buoc !== 'kham') return; const u = k.vt.userData;
-  if (!S.cho) { S.tin = [false, 'Hãy chọn việc khám trước.']; return ve(); }
-  const b = THAO_TAC[S.cho][S.buocTT]; if (b.k === 'veo') return k.veo ? batDauVeo(k, d) : saiVung(b);
-  if (!b.v.includes(u.vt) || (b.khac && u.ben === S.benTruoc)) return saiVung(b);
-  if (CX) return; const id = S.cho; CX = { d, vt: k.vt, t: 0, b, can: KH.thoiGian(id, S.buocTT) }; const g = b.k === 'giu'; tayK.visible = g; tayK.position.copy(k.diem); camera.getWorldPosition(_p); tayK.lookAt(_p); tayTat = 0; BT.tuThe = null; vongNen.visible = vongDay.visible = g; vongDay.scale.setScalar(.01);
+function nhanTre(k, d) { // bóp cò (hoặc nhấn chuột) lên một vùng cơ thể trẻ: vùng nào trước cũng được
+  if (S?.buoc !== 'kham' || CX || VEO.gd) return; const u = k.vt.userData; let i = -1;
+  if (S.cho === 'tc6' && u.vt === 'bung') { if (k.veo) batDauVeo(k, d); return; }
+  if (S.cho && S.cho !== 'tc6') i = buocO(S.cho, u);
+  if (i < 0) { // chạm vùng khác với việc đang chọn: chuyển sang các việc khám làm được ở vùng này
+    if (S.cho === 'dd1' && u.vt === 'chan') { S.tin = [true, 'Bàn chân này đã ấn, còn bàn chân bên kia.']; return ve(); }
+    const ds = viecO(u.vt), con = ds.filter(v => !S.da[v.id]); if (con.length === 1 && THAO_TAC[con[0].id] && con[0].id !== 'tc6') { S.cho = con[0].id; S.nhomXem = con[0].nhom; i = buocO(S.cho, u); }
+    if (i < 0) { S.cho = null; vach.visible = false; KH.dung(); dongKinh(); S.vung = u.vt; S.tin = null; return ve(); } }
+  S.vung = null; S.buocTT = i; const b = THAO_TAC[S.cho][i];
+  const id = S.cho; CX = { d, vt: k.vt, t: 0, b, can: KH.thoiGian(id, S.buocTT) }; const g = b.k === 'giu'; tayK.visible = g; tayK.position.copy(k.diem); camera.getWorldPosition(_p); tayK.lookAt(_p); tayTat = 0; BT.tuThe = null; vongNen.visible = vongDay.visible = g; vongDay.scale.setScalar(.01);
   KH.moiGoi(null); KH.batDau(id, S.buocTT, { hd: S.hd, ben: id === 'dd1' ? u.ben : null }); moKinh(id, S.buocTT, ''); S.tin = null; ve();
 }
-function ketBuoc() { const id = S.cho; S.benTruoc = CX.vt.userData.ben; S.buocTT++; CX = null; tayTat = .2; KH.xong();
-  if (S.buocTT >= THAO_TAC[id].length) { S.da[id] = ketQua(id); noi(loiMe(S.da[id])); S.cho = null; S.tin = [true, 'Đã khám xong. Kết quả ghi ở bảng.']; if (K) { K.chot = S.da[id].length > 70 ? viec(id).ten : S.da[id]; K.het = 6; } } ve(); }
+function ketBuoc() { const id = S.cho; daLam(id).add(S.buocTT); CX = null; const het = daLam(id).size >= THAO_TAC[id].length; if (!het) S.buocTT = buocChua(id); tayTat = .2; KH.xong();
+  if (het) { S.da[id] = ketQua(id); noi(loiMe(S.da[id])); S.cho = null; S.tin = [true, 'Đã khám xong. Kết quả ghi ở bảng.']; if (K) { K.chot = S.da[id].length > 70 ? viec(id).ten : S.da[id]; K.het = 6; } } ve(); }
 function nhaTre() { if (VEO.gd === 'giu') return thaVeo(); if (!CX) return; if (CX.b.k === 'giu') { loiKT(S.cho); S.tin = [false, 'Thả tay quá sớm. Giữ cò đến khi vòng tròn đầy rồi mới thả.']; } if (CX.b.k === 'bam') return; CX = null; tayTat = .2; KH.dung(); if (S.hd) chuanBi(); else dongKinh(); ve(); }
 
 // véo da bụng: vị trí, hướng nếp véo, thời gian giữ do người học tự làm; nếp da mất nhanh hay chậm theo ca

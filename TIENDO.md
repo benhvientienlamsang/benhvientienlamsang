@@ -389,3 +389,4 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Dấu hiệu nay nhìn thấy được: mắt trũng, chấm xuất huyết cẳng tay, máu mũi, chảy nước mũi, phỏng nước tay chân, loét miệng, lòng bàn tay (ngửa được).
 - Thời gian giữ cò đổi theo diễn hoạt (3,5 đến 5 giây). Đã thử bằng lệnh: 10 bài chạy hết, 100 điểm khi làm đúng; sai vùng, thả sớm vẫn bị bắt. Chưa thử trong kính.
 - [CHỜ DUYỆT] Hình dấu hiệu và cách đặt tay do Claude dựng.
+- 31/12/2026, theo ý thầy: khám chỗ nào trước cũng được. Chạm vùng nào trên trẻ thì bảng hiện các việc khám ở vùng đó; các bước trong một việc làm theo thứ tự tùy ý; bỏ lỗi "Chưa đúng vùng"; bài có hướng dẫn sang phân loại được bất cứ lúc nào. Cuối bài có trang "Bảng kiểm" theo quy trình IMCI: đạt, chưa đạt ngay lần đầu, chưa đủ, chưa làm; thứ tự làm chỉ ghi lại, không tính điểm. Thang điểm giữ nguyên.
