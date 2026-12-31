@@ -390,3 +390,11 @@ Tệp .blend và tệp tải thô để ngoài repo, trong hai thư mục `blend
 - Thời gian giữ cò đổi theo diễn hoạt (3,5 đến 5 giây). Đã thử bằng lệnh: 10 bài chạy hết, 100 điểm khi làm đúng; sai vùng, thả sớm vẫn bị bắt. Chưa thử trong kính.
 - [CHỜ DUYỆT] Hình dấu hiệu và cách đặt tay do Claude dựng.
 - 31/12/2026, theo ý thầy: khám chỗ nào trước cũng được. Chạm vùng nào trên trẻ thì bảng hiện các việc khám ở vùng đó; các bước trong một việc làm theo thứ tự tùy ý; bỏ lỗi "Chưa đúng vùng"; bài có hướng dẫn sang phân loại được bất cứ lúc nào. Cuối bài có trang "Bảng kiểm" theo quy trình IMCI: đạt, chưa đạt ngay lần đầu, chưa đủ, chưa làm; thứ tự làm chỉ ghi lại, không tính điểm. Thang điểm giữ nguyên.
+
+## 31/12/2026: IMCI chọn chỗ khám, niêm mạc mắt; nội soi dễ điều khiển, chỉnh camera
+- IMCI: việc khám nhiều chỗ (phỏng nước, sốt xuất huyết, sởi, cổ và thóp, phù) hiện hàng nút chọn chỗ khám; chọn xong khung phóng to tới ngay chỗ đó, khám xong một chỗ thì quay lại hàng nút. Phỏng nước báo kết quả riêng từng chỗ. Chưa khám được mông vì trẻ nằm ngửa, mặc quần.
+- IMCI: thêm việc `tm2` nhìn niêm mạc mắt (kéo mi dưới), đưa vào bảng kiểm của cả 10 ca. `tm1` và `tm2`: người học tự nhận định bình thường (hồng), bất thường (nhợt, rất nhợt), có hình màu đối chiếu. Nhận định sai ở bài tự làm hiện trong bảng kiểm, không trừ điểm. Phân loại thiếu máu vẫn theo lòng bàn tay như tài liệu bộ môn. [CHỜ DUYỆT] lời mô tả ba mức màu do Claude viết; chưa có ca nào rất nhợt.
+- Nội soi: kiểu điều khiển "Dễ" (mặc định): bóp cò thì dụng cụ tự qua trocar, sau đó đầu dụng cụ đi cùng chiều tay trên màn hình, gần đích thì chậm lại, không ra khỏi hình, đầu đốt nằm trong vòng xanh là tính chạm mạc treo. Kiểu "Như thật" giữ cách cũ (đảo chiều quanh trocar).
+- Nội soi: chỉnh camera bằng cần gạt (phải: dịch hình; trái: gần, xa, xoay ống kính 30 độ; bấm cần phải: đặt lại) hoặc bảng bên phải màn hình (chĩa rồi bóp cò, chuột bấm được). Trocar camera đặt trên rốn, tại rốn hoặc dưới rốn (cách 3 cm, số này do Claude chọn). Độ cao bàn: giữ nút bên rồi gạt cần.
+- Hai lời hướng dẫn mới của kiểu Dễ và lời bước 4 chưa có giọng đọc, chỉ hiện chữ.
+- Đã thử bằng lệnh và tay cầm giả lập: 10 bài IMCI 100 điểm khi làm đúng; nội soi kiểu Dễ đi hết các bước, mạc treo còn 0%. CHƯA thử trong kính.
